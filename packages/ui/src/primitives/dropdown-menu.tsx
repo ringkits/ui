@@ -49,7 +49,7 @@ function DropdownMenuContent({
             data-slot="dropdown-menu-content"
             className={mergeStateClassName(className, [
               // Layout
-              'z-[var(--rui-z-popover)] max-h-(--available-height) max-w-(--available-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto',
+              'z-[var(--rui-z-popover)] max-h-(--available-height) w-max min-w-32 max-w-(--available-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto',
               // Surface
               'rounded-[var(--rui-component-menu-popup-radius)] bg-popover',
               // Spacing

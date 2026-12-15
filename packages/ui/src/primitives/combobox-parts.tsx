@@ -117,7 +117,7 @@ function ComboboxContent({
             data-chips={!!anchor}
             className={mergeStateClassName(className, [
               // Layout
-              'group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) overflow-hidden',
+              'group/combobox-content relative max-h-(--available-height) w-max min-w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden',
               // Surface
               'rounded-[var(--rui-component-menu-popup-radius)] bg-popover',
               // Typography

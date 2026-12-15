@@ -57,7 +57,7 @@ function ContextMenuContent({
             data-slot="context-menu-content"
             className={mergeStateClassName(className, [
               // Layout
-              'z-[var(--rui-z-popover)] max-h-(--available-height) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto',
+              'z-[var(--rui-z-popover)] max-h-(--available-height) w-max min-w-36 max-w-(--available-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto',
               // Surface
               'rounded-[var(--rui-component-menu-popup-radius)] bg-popover',
               // Spacing

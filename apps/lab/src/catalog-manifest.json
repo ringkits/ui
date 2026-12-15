@@ -404,7 +404,7 @@
     }
   ],
   "total": 97,
-  "stories": 1216,
+  "stories": 1217,
   "entries": [
     {
       "layer": "basic",
@@ -738,7 +738,7 @@
       "demo": "SelectDemo",
       "demoFile": "packages/ui/src/basic/catalog.tsx",
       "demoExport": "SelectDemo",
-      "stories": 12,
+      "stories": 13,
       "collection": "components",
       "category": "selection"
     },

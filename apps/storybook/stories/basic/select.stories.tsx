@@ -93,3 +93,22 @@ export const ToolbarSize: Story = {
   name: "尺寸 · 工具栏",
   render: () => <div className="flex items-center gap-2"><Select defaultValue="local" items={[{ value: 'local', label: '本地' }]}><SelectTrigger size="xs" aria-label="工具栏位置"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="local">本地</SelectItem></SelectContent></Select><Button>执行</Button></div>,
 };
+
+export const CompactFilter: Story = {
+  name: "应用单选 · 紧凑筛选",
+  render: () => (
+    <SelectInput
+      aria-label="筛选工具"
+      size="sm"
+      defaultValue="all"
+      options={[
+        { value: 'all', label: '全部 AI 工具' },
+        { value: 'claude-code', label: 'Claude Code' },
+        { value: 'codex', label: 'Codex' },
+        { value: 'cursor', label: 'Cursor' },
+        { value: 'rainbot', label: 'Rainbot' },
+        { value: 'weavelynx', label: 'WeaveLynx' },
+      ]}
+    />
+  ),
+};

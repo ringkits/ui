@@ -1471,6 +1471,11 @@
         "name": "ToolbarSize",
         "title": "尺寸 · 工具栏",
         "line": 92
+      },
+      {
+        "name": "CompactFilter",
+        "title": "应用单选 · 紧凑筛选",
+        "line": 97
       }
     ]
   },
