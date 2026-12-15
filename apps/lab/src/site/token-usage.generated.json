@@ -103,6 +103,7 @@
         "--rui-component-button-destructive-bg-hover",
         "--rui-component-button-destructive-bg-pressed",
         "--rui-component-button-destructive-bg-rest",
+        "--rui-component-button-destructive-border",
         "--rui-component-button-destructive-fg",
         "--rui-component-button-font-size",
         "--rui-component-button-ghost-bg-expanded",
@@ -1415,7 +1416,7 @@
         "--rui-floating-fill",
         "--rui-focus",
         "--rui-focus-width",
-        "--rui-radius-lg",
+        "--rui-radius-surface",
         "--rui-success",
         "--rui-surface-floating-edge",
         "--rui-text",
@@ -3207,6 +3208,12 @@
       }
     ],
     "--rui-component-button-destructive-bg-rest": [
+      {
+        "id": "button",
+        "name": "Button"
+      }
+    ],
+    "--rui-component-button-destructive-border": [
       {
         "id": "button",
         "name": "Button"
@@ -7540,10 +7547,6 @@
         "name": "Terminal 终端"
       },
       {
-        "id": "toast",
-        "name": "Toast"
-      },
-      {
         "id": "toolbar",
         "name": "Toolbar 工具栏"
       },
@@ -7720,6 +7723,10 @@
       {
         "id": "settings-section",
         "name": "SettingsSection 设置分组"
+      },
+      {
+        "id": "toast",
+        "name": "Toast"
       },
       {
         "id": "tree-select",

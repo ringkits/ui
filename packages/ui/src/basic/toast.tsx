@@ -179,6 +179,7 @@ function ToastList({
       );
     const action = toast.data?.action;
     const showClose = toast.data?.closeButton ?? closeButton;
+    const hasBody = Boolean(toast.description || action || toast.actionProps);
     return (
       <ToastPrimitive.Root
         key={toast.id}
@@ -187,17 +188,22 @@ function ToastList({
         data-slot="toast"
         data-stack-behind={index > 0 || undefined}
         className={cn(
-          'relative rounded-lg px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)] text-popover-foreground outline-none data-limited:hidden',
+          'relative rounded-surface px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)] text-popover-foreground outline-none data-limited:hidden',
           popupSurfaceClassName,
           focusRingBorderlessClassName,
         )}
       >
         <ToastPrimitive.Content
           data-slot="toast-content"
-          className="flex items-start gap-[var(--rui-content-gap-sm)]"
+          className={cn(
+            'flex gap-[var(--rui-content-gap-sm)]',
+            hasBody ? 'items-start' : 'items-center',
+          )}
         >
-          <div className="shrink-0 pt-0.5">{toast.data?.icon ?? icon}</div>
-          <div className="min-w-0 flex-1 space-y-0.5">
+          <div className={cn('flex shrink-0 items-center', hasBody && 'pt-0.5')}>
+            {toast.data?.icon ?? icon}
+          </div>
+          <div className={cn('min-w-0 flex-1', hasBody && 'space-y-0.5')}>
             {toast.title && <ToastPrimitive.Title className="text-sm font-medium leading-snug" />}
             {toast.description && (
               <ToastPrimitive.Description className="break-words text-xs leading-normal text-muted-foreground" />
@@ -221,7 +227,13 @@ function ToastList({
           {showClose && (
             <ToastPrimitive.Close
               aria-label={closeLabel}
-              render={<Button variant="ghost" size="icon-xs" />}
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  className={hasBody ? '-mt-0.5' : undefined}
+                />
+              }
             >
               <X aria-hidden="true" />
             </ToastPrimitive.Close>

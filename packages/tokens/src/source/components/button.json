@@ -147,6 +147,14 @@
     "$type": "color",
     "$value": "{themes.dark.button-destructive-bg-rest}"
   },
+  "destructive-border": {
+    "$type": "color",
+    "$description": "Destructive button edge; keeps soft destructive fills crisp without a transparent border moat.",
+    "$value": "{themes.dark.danger}",
+    "$extensions": {
+      "ring": { "css": "color-mix(in srgb, {themes.dark.danger} 25%, transparent)" }
+    }
+  },
   "destructive-fg": {
     "$type": "color",
     "$value": "{themes.dark.danger}"

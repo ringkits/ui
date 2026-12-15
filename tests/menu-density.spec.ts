@@ -103,3 +103,30 @@ for (const theme of ['dark', 'light'])
       expect(runtimeErrors).toEqual([]);
     });
   }
+
+test('dropdown menu expands beyond a narrow trigger so short labels stay single-line', async ({
+  page,
+}) => {
+  const storybook = process.env.RING_STORYBOOK_URL ?? 'http://127.0.0.1:6007';
+  const label = 'Download JSONL archive bundle';
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(
+    `${storybook}/iframe.html?id=基础-dropdown-menu--playground&viewMode=story&globals=theme:light;density:compact&args=open:true;itemLabel:${encodeURIComponent(label)}`,
+  );
+  const trigger = page.getByRole('button', { name: '任务操作', exact: true });
+  const popup = page.locator('[data-slot="dropdown-menu-content"]');
+  const item = page.getByRole('menuitem', { name: label, exact: true });
+  await expect(item).toBeVisible();
+  const [triggerBox, popupBox, itemBox] = await Promise.all([
+    trigger.boundingBox(),
+    popup.boundingBox(),
+    item.boundingBox(),
+  ]);
+  expect(triggerBox).not.toBeNull();
+  expect(popupBox).not.toBeNull();
+  expect(itemBox).not.toBeNull();
+  expect(popupBox!.width).toBeGreaterThan(triggerBox!.width + 40);
+  expect(popupBox!.width).toBeGreaterThan(160);
+  expect(Math.round(itemBox!.height)).toBe(32);
+  expect(await popup.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+});
