@@ -126,7 +126,7 @@ function SelectContent({
             data-align-trigger={alignItemWithTrigger}
             className={mergeStateClassName(className, [
               // Layout
-              'relative isolate z-[var(--rui-z-popover)] max-h-(--available-height) max-w-(--available-width) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto',
+              'relative isolate z-[var(--rui-z-popover)] max-h-(--available-height) w-max min-w-[min(var(--available-width),max(--spacing(36),var(--anchor-width)))] max-w-(--available-width) wrap-anywhere origin-(--transform-origin) overflow-x-hidden overflow-y-auto',
               // Surface
               'rounded-[var(--rui-component-menu-popup-radius)] bg-popover',
               // Typography

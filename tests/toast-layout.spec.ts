@@ -89,6 +89,8 @@ test('long unbroken title and description leave room for the close button', asyn
   await expect(toast).toContainText(title);
   await expect(toast).toContainText(description);
   expect(await toast.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  // Base UI exposes dismiss actions once the toast stack is expanded.
+  await toast.hover();
   await toast.getByRole('button', { name: '关闭通知' }).click();
   await expect(toast).toBeHidden();
 });

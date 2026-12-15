@@ -56,3 +56,41 @@ test('number options preserve their type, label association, ref focus and form 
   await page.getByRole('button', { name: '提交示例' }).click();
   await expect(page.getByLabel('表单结果')).toHaveText('20');
 });
+
+test('narrow SelectInput popup expands beyond its trigger so checked and multi-word options stay single-line', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(storyUrl('compact-filter', 'light', 'compact'));
+  const trigger = page.getByRole('combobox', { name: '筛选工具', exact: true });
+  await expect(trigger).toBeVisible();
+  const triggerBox = (await trigger.boundingBox())!;
+  await trigger.click();
+
+  const popup = page.locator('[data-slot="select-content"]');
+  const checked = page.getByRole('option', { name: '全部 AI 工具', exact: true });
+  const multiWord = page.getByRole('option', { name: 'Claude Code', exact: true });
+  await expect(checked).toBeVisible();
+  await expect(multiWord).toBeVisible();
+
+  const [popupBox, checkedBox, multiWordBox] = await Promise.all([
+    popup.boundingBox(),
+    checked.boundingBox(),
+    multiWord.boundingBox(),
+  ]);
+  expect(popupBox!.width).toBeGreaterThan(triggerBox.width);
+  expect(Math.round(checkedBox!.height)).toBe(32);
+  expect(Math.round(multiWordBox!.height)).toBe(32);
+  expect(await popup.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  await page.keyboard.press('Escape');
+
+  // Wide triggers still keep the popup at least as wide as the trigger.
+  await page.goto(storyUrl('default', 'light', 'compact'));
+  const wideTrigger = page.getByRole('combobox', { name: '选择执行位置', exact: true });
+  const wideTriggerBox = (await wideTrigger.boundingBox())!;
+  await wideTrigger.click();
+  const widePopup = page.locator('[data-slot="select-content"]');
+  await expect(widePopup).toBeVisible();
+  const widePopupBox = (await widePopup.boundingBox())!;
+  expect(widePopupBox.width).toBeGreaterThanOrEqual(wideTriggerBox.width - 1);
+});

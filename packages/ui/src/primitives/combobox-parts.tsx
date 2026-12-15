@@ -117,7 +117,7 @@ function ComboboxContent({
             data-chips={!!anchor}
             className={mergeStateClassName(className, [
               // Layout
-              'group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) overflow-hidden',
+              'group/combobox-content relative max-h-(--available-height) w-max min-w-[min(var(--available-width),var(--anchor-width))] max-w-(--available-width) wrap-anywhere origin-(--transform-origin) overflow-hidden',
               // Surface
               'rounded-[var(--rui-component-menu-popup-radius)] bg-popover',
               // Typography
@@ -127,7 +127,7 @@ function ComboboxContent({
               // Motion
               popupMotionClassName,
               // Component state
-              'data-[chips=true]:min-w-(--anchor-width)',
+              'data-[chips=true]:min-w-[min(var(--available-width),var(--anchor-width))]',
               // Child and composition rules
               '*:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-[var(--rui-control-height)] *:data-[slot=input-group]:border-[var(--rui-component-input-border-rest)]/30 *:data-[slot=input-group]:bg-input/30',
               '*:data-[slot=input-group]:shadow-none',

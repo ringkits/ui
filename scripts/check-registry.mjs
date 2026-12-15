@@ -23,17 +23,26 @@ for (const meta of registry.items) {
   const item = JSON.parse(await readFile(path.join(registryDir, `${meta.name}.json`), 'utf8'));
   assert.equal(item.name, meta.name);
   assert.ok(Array.isArray(item.files));
+  // Page recipes import the published packages. Individual components must stand alone.
+  const pageBlock = item.type === 'registry:block';
+  const ringPackages = pageBlock ? ['@ringkits/tokens', '@ringkits/ui'] : [];
+  for (const pkg of ringPackages) assert.ok(item.dependencies?.includes(pkg), `${item.name} must declare ${pkg}`);
   for (const dep of item.dependencies || []) {
+    if (ringPackages.includes(dep)) continue;
     assert.ok(!dep.startsWith('@ringkits/'), `${item.name} must not depend on npm package ${dep}`);
   }
   for (const file of item.files) {
     assert.ok(file.target, `${item.name}:${file.path} missing target`);
     if (/\.(?:ts|tsx)$/.test(file.target) && !file.target.endsWith('.d.ts')) {
-      assert.doesNotMatch(
-        file.content,
-        /from\s+['"]@ringkits\//,
-        `${item.name}:${file.target} still imports @ringkits/*`,
-      );
+      if (pageBlock) {
+        assert.match(file.content, /from\s+['"]@ringkits\/ui\/(?:basic|complex)['"]/);
+      } else {
+        assert.doesNotMatch(
+          file.content,
+          /from\s+['"]@ringkits\//,
+          `${item.name}:${file.target} still imports @ringkits/*`,
+        );
+      }
       assert.doesNotMatch(
         file.content,
         /from\s+['"]\.\.?\/[^'"]+\.js['"]/,
@@ -195,6 +204,8 @@ try {
     [
       shadcnBin,
       'add',
+      '@ringkits/account-menu',
+      '@ringkits/appearance-menu',
       '@ringkits/button',
       '@ringkits/button-group',
       '@ringkits/confirm-popover',
@@ -226,6 +237,8 @@ try {
   );
 
   const expectedCopied = [
+    'src/components/ui/account-menu.tsx',
+    'src/components/ui/appearance-menu.tsx',
     'src/components/ui/button.tsx',
     'src/components/ui/button-group.tsx',
     'src/components/ui/confirm-popover.tsx',
@@ -251,6 +264,8 @@ try {
     path.join(consumer, 'src/App.tsx'),
     [
       "import { RingThemeProvider } from '@/lib/ring-ui/theme';",
+      "import { AccountMenu } from '@/components/ui/account-menu';",
+      "import { AppearanceMenu } from '@/components/ui/appearance-menu';",
       "import { Button } from '@/components/ui/button';",
       "import { ButtonGroup } from '@/components/ui/button-group';",
       "import { ConfirmPopover } from '@/components/ui/confirm-popover';",
@@ -259,6 +274,8 @@ try {
       'export function App() {',
       '  return (',
       '    <RingThemeProvider root mode="dark">',
+      '      <AccountMenu user={{ name: "Example" }} model={[]} appearance={{ mode: "dark" }} />',
+      '      <AppearanceMenu inline density={0.36} onDensityChange={(value) => value.toFixed(2)} />',
       '      <Button variant="default">Save</Button>',
       '      <ButtonGroup mode="split" label="保存" actionLabel="保存草稿" menuLabel="更多操作"',
       '        items={[{ id: "copy", label: "保存副本" }]} onAction={() => {}} />',
@@ -277,6 +294,20 @@ try {
     stdio: 'inherit',
   });
   console.log('Real shadcn CLI install + TypeScript compilation passed.');
+
+  // Compile the two page recipes separately against the built workspace packages.
+  for (const item of itemMap.values()) {
+    if (item.type !== 'registry:block') continue;
+    for (const file of item.files) {
+      const target = path.join(consumer, 'src', path.basename(file.target));
+      await writeFile(target, file.content);
+    }
+  }
+  await runAsync(process.execPath, [tscBin, '-p', path.join(consumer, 'tsconfig.json')], {
+    cwd: consumer,
+    stdio: 'inherit',
+  });
+  console.log('Page block compilation passed.');
 } finally {
   server.close();
   await rm(consumer, { recursive: true, force: true });
