@@ -294,6 +294,14 @@ export const demoLoaders = {
     import('../../../../packages/ui/src/complex/catalog').then((module) => ({
       default: module.UserDemo,
     })),
+  'account-menu': () =>
+    import('../../../../packages/ui/src/complex/catalog').then((module) => ({
+      default: module.AccountMenuDemo,
+    })),
+  'appearance-menu': () =>
+    import('../../../../packages/ui/src/complex/catalog').then((module) => ({
+      default: module.AppearanceMenuDemo,
+    })),
   'confirm-popover': () =>
     import('../../../../packages/ui/src/complex/catalog').then((module) => ({
       default: module.ConfirmPopoverDemo,

@@ -1,7 +1,7 @@
 {
   "counts": {
     "basic": 63,
-    "complex": 32,
+    "complex": 34,
     "content": 2
   },
   "collections": [
@@ -9,7 +9,7 @@
       "id": "components",
       "label": "组件",
       "description": "按使用目的选择控件与工作流组件。",
-      "count": 97,
+      "count": 99,
       "categories": [
         {
           "id": "actions",
@@ -48,7 +48,7 @@
           "id": "selection",
           "label": "选择与调节",
           "description": "勾选、单选、检索选择与参数调节。",
-          "count": 14,
+          "count": 15,
           "components": [
             "checkbox",
             "radio-group",
@@ -63,14 +63,15 @@
             "knob",
             "tree-select",
             "cascader",
-            "transfer"
+            "transfer",
+            "appearance-menu"
           ]
         },
         {
           "id": "navigation",
           "label": "导航与菜单",
           "description": "切换视图、菜单操作与页面定位。",
-          "count": 11,
+          "count": 12,
           "components": [
             "breadcrumb",
             "tabs",
@@ -78,6 +79,7 @@
             "dropdown-menu",
             "context-menu",
             "menubar",
+            "account-menu",
             "sidebar",
             "pagination",
             "stepper",
@@ -403,8 +405,8 @@
       ]
     }
   ],
-  "total": 97,
-  "stories": 1216,
+  "total": 99,
+  "stories": 1231,
   "entries": [
     {
       "layer": "basic",
@@ -1427,6 +1429,34 @@
       "stories": 13,
       "collection": "components",
       "category": "content"
+    },
+    {
+      "layer": "complex",
+      "id": "account-menu",
+      "name": "AccountMenu 账号菜单",
+      "description": "面向侧栏底栏与顶栏的可折叠账号触发器与声明式浮动菜单。",
+      "storyId": "复杂-accountmenu-账号菜单--playground",
+      "sourceFile": "packages/ui/src/complex/catalog.tsx",
+      "demo": "AccountMenuDemo",
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "AccountMenuDemo",
+      "stories": 9,
+      "collection": "components",
+      "category": "navigation"
+    },
+    {
+      "layer": "complex",
+      "id": "appearance-menu",
+      "name": "AppearanceMenu 外观菜单",
+      "description": "受控/非受控的主题模式、表面风格、密度与缩放倍率切换器。",
+      "storyId": "复杂-appearancemenu-外观菜单--playground",
+      "sourceFile": "packages/ui/src/complex/catalog.tsx",
+      "demo": "AppearanceMenuDemo",
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "AppearanceMenuDemo",
+      "stories": 6,
+      "collection": "components",
+      "category": "selection"
     },
     {
       "layer": "complex",

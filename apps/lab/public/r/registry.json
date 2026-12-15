@@ -58,6 +58,28 @@
       ]
     },
     {
+      "name": "account-menu",
+      "type": "registry:ui",
+      "title": "AccountMenu 账号菜单",
+      "description": "面向侧栏底栏与顶栏的可折叠账号触发器与声明式浮动菜单。",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/appearance-menu",
+        "@ringkits/avatar",
+        "@ringkits/badge",
+        "@ringkits/dropdown-menu",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils",
+        "@ringkits/tooltip"
+      ]
+    },
+    {
       "name": "activity-timeline",
       "type": "registry:ui",
       "title": "ActivityTimeline 活动时间线",
@@ -100,6 +122,27 @@
         "@ringkits/ring-styles",
         "@ringkits/ring-theme",
         "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "appearance-menu",
+      "type": "registry:ui",
+      "title": "AppearanceMenu 外观菜单",
+      "description": "受控/非受控的主题模式、表面风格、密度与缩放倍率切换器。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/dropdown-menu",
+        "@ringkits/popover",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils",
+        "@ringkits/separator",
+        "@ringkits/theme-parameter",
+        "@ringkits/toggle-group"
       ]
     },
     {

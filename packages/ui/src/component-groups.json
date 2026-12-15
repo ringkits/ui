@@ -260,7 +260,8 @@
             "knob",
             "tree-select",
             "cascader",
-            "transfer"
+            "transfer",
+            "appearance-menu"
           ]
         },
         {
@@ -274,6 +275,7 @@
             "dropdown-menu",
             "context-menu",
             "menubar",
+            "account-menu",
             "sidebar",
             "pagination",
             "stepper",

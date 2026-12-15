@@ -23,6 +23,8 @@ export * from './terminal.js';
 export * from './rich-text-editor.js';
 export * from './confirm-popover.js';
 export * from './user.js';
+export * from './account-menu.js';
+export * from './appearance-menu.js';
 export * from './banner.js';
 export * from './toolbar.js';
 export * from './inline-edit.js';
