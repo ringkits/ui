@@ -4,6 +4,7 @@ import {
   ArrowUpLeft,
   BarChart3,
   Columns3,
+  Blocks,
   CalendarDays,
   Inbox,
   LayoutDashboard,
@@ -73,6 +74,7 @@ const sections = [
     label: '管理',
     items: [
       { label: '服务方案', path: '/landing', icon: Store },
+      { label: '组件总览', path: '/components', icon: Blocks },
       { label: '设置', path: '/dashboard/settings', icon: Settings2 },
     ],
   },

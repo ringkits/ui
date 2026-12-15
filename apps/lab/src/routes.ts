@@ -1,5 +1,6 @@
 const workspacePaths = [
   'templates',
+  'templates/components',
   'templates/operations',
   'templates/analytics',
   'templates/projects',

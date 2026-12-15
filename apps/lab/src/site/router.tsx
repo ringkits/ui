@@ -20,6 +20,7 @@ const Landing = lazy(() =>
   import('../templates/landing/Landing').then((m) => ({ default: m.Landing })),
 );
 
+const ComponentOverview = lazy(() => import('../templates/examples/ComponentOverview'));
 const Operations = lazy(() =>
   import('../templates/examples/Operations').then((m) => ({ default: m.OperationsExample })),
 );
@@ -81,6 +82,7 @@ export function SiteRouter() {
           <Route path="/docs/*" element={<Docs />} />
           <Route path="/templates" element={<Workspace />}>
             <Route index element={<Templates />} />
+            <Route path="components" element={<ComponentOverview />} />
             <Route path="operations" element={<Operations />} />
             <Route path="analytics" element={<Analytics />} />
             <Route path="projects" element={<Projects />} />
