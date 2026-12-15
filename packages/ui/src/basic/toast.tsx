@@ -203,10 +203,10 @@ function ToastList({
           <div className={cn('flex shrink-0 items-center', hasBody && 'pt-0.5')}>
             {toast.data?.icon ?? icon}
           </div>
-          <div className={cn('min-w-0 flex-1', hasBody && 'space-y-0.5')}>
+          <div className={cn('min-w-0 flex-1 wrap-anywhere', hasBody && 'space-y-0.5')}>
             {toast.title && <ToastPrimitive.Title className="text-sm font-medium leading-snug" />}
             {toast.description && (
-              <ToastPrimitive.Description className="break-words text-xs leading-normal text-muted-foreground" />
+              <ToastPrimitive.Description className="text-xs leading-normal text-muted-foreground" />
             )}
             {(action || toast.actionProps) && (
               <ToastPrimitive.Action

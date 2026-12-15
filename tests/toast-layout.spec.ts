@@ -21,7 +21,9 @@ test('single-line toast uses surface radius and centers icon, title, and close b
 
   const centers = await toast.evaluate((node) => {
     const icon = node.querySelector('svg')!.getBoundingClientRect();
-    const title = node.querySelector('[data-slot="toast-content"] > div:nth-child(2)')!.getBoundingClientRect();
+    const title = node
+      .querySelector('[data-slot="toast-content"] > div:nth-child(2)')!
+      .getBoundingClientRect();
     const close = node.querySelector('button[aria-label="关闭通知"]')!.getBoundingClientRect();
     return {
       icon: icon.top + icon.height / 2,
@@ -52,8 +54,12 @@ test('multi-line toast with description aligns icon and close button to the firs
 
   const layout = await toast.evaluate((node) => {
     const icon = node.querySelector('svg')!.getBoundingClientRect();
-    const title = node.querySelector('[data-slot="toast-content"] > div:nth-child(2) > :first-child')!.getBoundingClientRect();
-    const body = node.querySelector('[data-slot="toast-content"] > div:nth-child(2)')!.getBoundingClientRect();
+    const title = node
+      .querySelector('[data-slot="toast-content"] > div:nth-child(2) > :first-child')!
+      .getBoundingClientRect();
+    const body = node
+      .querySelector('[data-slot="toast-content"] > div:nth-child(2)')!
+      .getBoundingClientRect();
     const close = node.querySelector('button[aria-label="关闭通知"]')!.getBoundingClientRect();
     return {
       iconCenter: icon.top + icon.height / 2,
@@ -65,4 +71,24 @@ test('multi-line toast with description aligns icon and close button to the firs
   expect(Math.abs(layout.iconCenter - layout.titleCenter)).toBeLessThanOrEqual(2);
   expect(Math.abs(layout.closeCenter - layout.titleCenter)).toBeLessThanOrEqual(2.5);
   expect(layout.closeCenter).toBeLessThan(layout.bodyCenter);
+});
+
+test('long unbroken title and description leave room for the close button', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 });
+  const title = 'A'.repeat(90);
+  const description = 'B'.repeat(120);
+  await page.goto(
+    storybook +
+      '/iframe.html?id=基础-toast--playground&viewMode=story&globals=theme:light;density:compact&args=title:' +
+      title +
+      ';description:' +
+      description,
+  );
+  await page.getByRole('button', { name: '显示通知' }).click();
+  const toast = page.locator('[data-slot="toast"]').first();
+  await expect(toast).toContainText(title);
+  await expect(toast).toContainText(description);
+  expect(await toast.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  await toast.getByRole('button', { name: '关闭通知' }).click();
+  await expect(toast).toBeHidden();
 });

@@ -982,6 +982,32 @@
     }
   },
   {
+    "id": "appearance-menu",
+    "name": "外观菜单",
+    "category": "选择与调节",
+    "purpose": "切换主题与表面风格，连续调节密度和缩放。",
+    "preview": "appearance-menu",
+    "ring": "有 Appearance Menu",
+    "sources": {
+      "base": {
+        "label": "组合 Slider",
+        "url": "https://base-ui.com/react/components/slider"
+      },
+      "nuxt": {
+        "label": "组合 Slider",
+        "url": "https://ui.nuxt.com/docs/components/slider"
+      },
+      "react": {
+        "label": "组合 Slider",
+        "url": "https://primereact.dev/docs/styled/components/slider"
+      },
+      "vue": {
+        "label": "组合 Slider",
+        "url": "https://primevue.dev/slider/"
+      }
+    }
+  },
+  {
     "id": "knob",
     "name": "旋钮",
     "category": "选择与调节",
@@ -1351,6 +1377,36 @@
       },
       "vue": {
         "label": "有 Menu",
+        "url": "https://primevue.dev/menu/"
+      }
+    }
+  },
+  {
+    "id": "account-menu",
+    "name": "账号菜单",
+    "category": "导航与查找",
+    "purpose": "从账号入口访问分组操作和外观设置。",
+    "preview": "account-menu",
+    "ring": "有 Account Menu",
+    "sources": {
+      "base": {
+        "label": "组合 Menu",
+        "url": "https://base-ui.com/react/components/menu"
+      },
+      "affect": {
+        "label": "组合 Dropdown Menu",
+        "url": "https://www.affectui.com/components/dropdown-menu"
+      },
+      "nuxt": {
+        "label": "组合 DropdownMenu",
+        "url": "https://ui.nuxt.com/docs/components/dropdown-menu"
+      },
+      "react": {
+        "label": "组合 Menu",
+        "url": "https://primereact.dev/docs/styled/components/menu"
+      },
+      "vue": {
+        "label": "组合 Menu",
         "url": "https://primevue.dev/menu/"
       }
     }

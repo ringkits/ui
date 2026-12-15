@@ -11,6 +11,16 @@ export type ThemeScale = {
   motion?: number;
 };
 
+export function densityPosition(density: ThemeDensity): number {
+  return typeof density === 'number'
+    ? Math.max(0, Math.min(1, density))
+    : density === 'dense'
+      ? 0
+      : density === 'comfortable'
+        ? 1
+        : 0.5;
+}
+
 export function densityValues(density: ThemeDensity): Record<string, string> {
   if (typeof density !== 'number') return themeTokens.densityValues[density];
   if (!Number.isFinite(density)) throw new RangeError('Theme density must be a finite number.');

@@ -13,6 +13,8 @@ import {
   Globe,
   Hammer,
   Italic,
+  KeyRound,
+  LogOut,
   Mail,
   MoreHorizontal,
   PackageCheck,
@@ -24,6 +26,7 @@ import {
   Terminal,
   Trash2,
   Undo2,
+  UserRound,
 } from 'lucide-react';
 import { Button } from '../primitives/button.js';
 import { Badge } from '../primitives/badge.js';
@@ -43,7 +46,11 @@ import { TerminalPrompt, type TerminalPromptEntry } from './terminal-prompt.js';
 import { TerminalSessionDemo } from './terminal-session-demo.js';
 import { ConfirmPopover } from './confirm-popover.js';
 import { User } from './user.js';
+import { AccountMenu, type AccountMenuItem } from './account-menu.js';
+import { AppearanceMenu } from './appearance-menu.js';
 import { Banner } from './banner.js';
+import { densityPosition } from '../theme-geometry.js';
+import { Theme, useRingTheme, type ThemeMode, type ThemeSurfaceStyle } from '../theme.js';
 import { Toolbar, type ToolbarGroup } from './toolbar.js';
 import { InlineEdit } from './inline-edit.js';
 import { OverlayProvider, useOverlay } from './overlay-provider.js';
@@ -255,6 +262,108 @@ export function UserDemo() {
         </p>
       )}
     </div>
+  );
+}
+
+function useDemoAppearance() {
+  const theme = useRingTheme();
+  const [localMode, setMode] = useState<ThemeMode>();
+  const [localSurface, setSurfaceStyle] = useState<ThemeSurfaceStyle>();
+  const mode = localMode ?? theme?.mode ?? 'dark';
+  const surfaceStyle = localSurface ?? theme?.surfaceStyle ?? 'card';
+  return { theme, mode, setMode, surfaceStyle, setSurfaceStyle };
+}
+
+export function AccountMenuDemo() {
+  const [message, setMessage] = useState('');
+  const { mode, setMode, surfaceStyle, setSurfaceStyle } = useDemoAppearance();
+  const model: AccountMenuItem[] = [
+    {
+      key: 'account',
+      label: '账号',
+      items: [
+        {
+          key: 'profile',
+          label: '个人资料',
+          icon: <UserRound aria-hidden="true" />,
+          command: () => setMessage('已打开个人资料（本地示例）。'),
+        },
+        {
+          key: 'security',
+          label: '安全与密钥',
+          icon: <KeyRound aria-hidden="true" />,
+          badge: '2',
+          command: () => setMessage('已查看安全与密钥（本地示例）。'),
+        },
+        {
+          key: 'settings',
+          label: '工作区设置',
+          icon: <Settings aria-hidden="true" />,
+          shortcut: '⌘,',
+          command: () => setMessage('已打开工作区设置（本地示例）。'),
+        },
+      ],
+    },
+    { key: 'sep-1', separator: true },
+    {
+      key: 'sign-out',
+      label: '退出登录',
+      icon: <LogOut aria-hidden="true" />,
+      severity: 'danger',
+      command: () => setMessage('已触发退出登录（本地示例）。'),
+    },
+  ];
+  return (
+    <div className="grid w-[var(--rui-container-2xs)] max-w-full gap-[var(--rui-content-gap-sm)]">
+      <Theme mode={mode} surfaceStyle={surfaceStyle}>
+        <AccountMenu
+          user={{
+            name: '林明',
+            subtitle: 'lin.ming@ringkits.dev',
+            badge: '管理员',
+            status: 'online',
+          }}
+          model={model}
+          appearance={{
+            mode,
+            onModeChange: setMode,
+            surfaceStyle,
+            onSurfaceStyleChange: setSurfaceStyle,
+          }}
+        />
+      </Theme>
+      {message && (
+        <p role="status" className="text-xs text-muted-foreground">
+          {message}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function AppearanceMenuDemo() {
+  const { theme, mode, setMode, surfaceStyle, setSurfaceStyle } = useDemoAppearance();
+  const [localDensity, setDensity] = useState<number>();
+  const density = localDensity ?? densityPosition(theme?.density ?? 'compact');
+  return (
+    <Theme mode={mode} surfaceStyle={surfaceStyle} density={density}>
+      <div className="flex items-center gap-[var(--rui-content-gap-sm)]">
+        <AppearanceMenu
+          mode={mode}
+          onModeChange={setMode}
+          surfaceStyle={surfaceStyle}
+          onSurfaceStyleChange={setSurfaceStyle}
+          density={density}
+          onDensityChange={setDensity}
+          sections={['mode', 'surface', 'density']}
+          triggerVariant="outline"
+          showReset
+        />
+        <span role="status" className="sr-only">
+          {mode} · {surfaceStyle} · {density}
+        </span>
+      </div>
+    </Theme>
   );
 }
 
@@ -1072,6 +1181,18 @@ export const complexCatalog: ComplexCatalogEntry[] = [
     name: 'User 用户',
     description: '头像、主辅文字、状态和独立宿主操作的紧凑组合。',
     component: UserDemo,
+  },
+  {
+    id: 'account-menu',
+    name: 'AccountMenu 账号菜单',
+    description: '从侧栏或顶栏打开账号操作，侧栏折叠时只显示头像。',
+    component: AccountMenuDemo,
+  },
+  {
+    id: 'appearance-menu',
+    name: 'AppearanceMenu 外观菜单',
+    description: '切换明暗与表面风格，按需调节密度和缩放。',
+    component: AppearanceMenuDemo,
   },
   {
     id: 'confirm-popover',

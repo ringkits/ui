@@ -61,7 +61,8 @@ test('pointer adjusts event end time',async({page})=>{
  const box=await handle.boundingBox();if(!box)throw new Error('Missing resize handle');
  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
  await page.mouse.move(box.x+box.width/2,box.y+box.height/2+34,{steps:15});await page.mouse.up();
- await page.getByText('工作区评审',{exact:true}).click();
+ await expect(event).toHaveCount(1);
+ await event.click();
  await expect(page.getByLabel('结束（UTC）',{exact:true})).not.toHaveValue('2026-09-08T10:00');
 });
 test('Controls switch views and recover a failed save on the same story',async({page})=>{

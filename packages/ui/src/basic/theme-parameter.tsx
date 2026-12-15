@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { densityPosition, type ThemeDensity } from '../theme-geometry.js';
 import { NumberField } from '@base-ui/react/number-field';
 import { Input } from '../primitives/input.js';
 import { Slider } from '../primitives/slider.js';
@@ -15,6 +16,32 @@ export const themeScaleParameters = [
   { key: 'motion', label: '动效时长倍率', min: 0, max: 2 },
 ] as const;
 
+export function ThemeDensityParameter({
+  value,
+  onChange,
+  inline,
+  disabled,
+}: {
+  value: ThemeDensity;
+  onChange: (density: number) => void;
+  inline?: boolean;
+  disabled?: boolean;
+}) {
+  return (
+    <ThemeParameter
+      label="界面密度"
+      percentage
+      inline={inline}
+      disabled={disabled}
+      value={densityPosition(value)}
+      onChange={onChange}
+      min={0}
+      max={1}
+      largeStep={0.1}
+    />
+  );
+}
+
 /** Internal theme-editor composition; NumberField owns parsing, drafts and keyboard stepping. */
 export function ThemeParameter({
   label,
@@ -27,6 +54,7 @@ export function ThemeParameter({
   unit,
   inline = false,
   percentage = false,
+  disabled = false,
 }: {
   label: string;
   value: number;
@@ -38,6 +66,7 @@ export function ThemeParameter({
   unit?: string;
   inline?: boolean;
   percentage?: boolean;
+  disabled?: boolean;
 }) {
   const id = useId();
   const fractionalDigits = step >= 1 ? 0 : 2;
@@ -47,12 +76,14 @@ export function ThemeParameter({
   useEffect(() => {
     if (pendingRef.current === null && rafRef.current === null) setDraft(value);
   }, [value]);
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    if (disabled) setDraft(value);
+    return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    },
-    [],
-  );
+      rafRef.current = null;
+      pendingRef.current = null;
+    };
+  }, [disabled]);
   const fieldLabel = (
     <label
       id={`${id}-label`}
@@ -64,6 +95,7 @@ export function ThemeParameter({
   );
   return (
     <NumberField.Root
+      disabled={disabled}
       className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1"
       data-slot="theme-parameter"
       value={draft}
@@ -113,6 +145,7 @@ export function ThemeParameter({
         )}
       </div>
       <Slider
+        disabled={disabled}
         className={cn(
           'py-2 [&_[data-slot=slider-track]]:bg-[var(--rui-border-strong)]',
           inline ? 'col-start-1 row-start-2' : 'col-span-2',

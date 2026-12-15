@@ -22,10 +22,10 @@ import {
 import {
   readThemeColors,
   readThemeDensity,
-  densityPosition,
   type ThemeDensity,
 } from './theme-preferences';
 import {
+  ThemeDensityParameter,
   ThemeParameter,
   themeScaleParameters,
   defaultThemeRadiusRem,
@@ -129,7 +129,6 @@ export function ThemeControlPanel({
   const [internalEditing, setInternalEditing] = useState(false);
   const editing = controlledEditing ?? internalEditing;
   const setEditing = onEditingChange ?? setInternalEditing;
-  const position = densityPosition(density);
   return (
     <div className="min-w-0 p-3">
       {editing ? (
@@ -164,15 +163,7 @@ export function ThemeControlPanel({
               </Button>
             </div>
           </div>
-          <ThemeParameter
-            label="界面密度"
-            percentage
-            value={position}
-            onChange={onDensityChange}
-            min={0}
-            max={1}
-            largeStep={0.1}
-          />
+          <ThemeDensityParameter value={density} onChange={onDensityChange} />
           {themeScaleParameters.map(({ key, ...field }) => (
             <ThemeParameter
               key={key}
@@ -286,15 +277,7 @@ export function ThemeControlPanel({
               })}
             </div>
           </div>
-          <ThemeParameter
-            label="界面密度"
-            percentage
-            value={position}
-            onChange={onDensityChange}
-            min={0}
-            max={1}
-            largeStep={0.1}
-          />
+          <ThemeDensityParameter value={density} onChange={onDensityChange} />
           <div className="grid grid-cols-2 gap-1 border-t border-border pt-2 [&>*]:justify-start">
             <Button
               variant="ghost"

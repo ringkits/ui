@@ -61,7 +61,9 @@ for (const theme of ['dark', 'light'])
       await expect(popup).toHaveCSS('padding-right', '4px');
       const geometry = await popup.evaluate((n) => {
         const edge = n.getBoundingClientRect();
-        const divider = n.querySelector('[data-slot=dropdown-menu-separator]')!.getBoundingClientRect();
+        const divider = n
+          .querySelector('[data-slot=dropdown-menu-separator]')!
+          .getBoundingClientRect();
         const style = getComputedStyle(n);
         return {
           left:
@@ -129,4 +131,23 @@ test('dropdown menu expands beyond a narrow trigger so short labels stay single-
   expect(popupBox!.width).toBeGreaterThan(160);
   expect(Math.round(itemBox!.height)).toBe(32);
   expect(await popup.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+});
+
+test('unbroken menu labels wrap on narrow screens', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 });
+  const storybook = process.env.RING_STORYBOOK_URL ?? 'http://127.0.0.1:6007';
+  const label = 'A'.repeat(90);
+  await page.goto(
+    storybook +
+      '/iframe.html?id=基础-dropdown-menu--playground&viewMode=story&globals=theme:light;density:compact&args=open:true;itemLabel:' +
+      label,
+  );
+  const popup = page.locator('[data-slot="dropdown-menu-content"]');
+  await expect(popup.getByRole('menuitem', { name: label })).toBeVisible();
+  expect(
+    await popup.evaluate(
+      (el) =>
+        el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth,
+    ),
+  ).toBe(true);
 });

@@ -23,10 +23,10 @@ import {
 import { CodeBlock } from '@ringkits/ui/content';
 import {
   defaultThemeRadiusRem,
+  ThemeDensityParameter,
   ThemeParameter,
   themeScaleParameters,
 } from '../../../../../packages/ui/src/basic/theme-parameter';
-import { densityPosition } from '../../theme-preferences';
 import {
   colorFields,
   easings,
@@ -290,14 +290,9 @@ export function ThemeEditor({
         </TabsContent>
         <TabsContent value="样式" className="rui-surface-enter">
           <Stack>
-            <ThemeParameter
+            <ThemeDensityParameter
               inline
-              percentage
-              label="界面密度"
-              min={0}
-              max={1}
-              largeStep={0.1}
-              value={densityPosition(theme.density)}
+              value={theme.density}
               onChange={(density) => update({ density })}
             />
             {themeScaleParameters

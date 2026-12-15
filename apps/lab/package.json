@@ -1,6 +1,6 @@
 {
   "name": "@ringkits/lab",
-  "version": "0.8.3",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,8 +13,8 @@
     "storybook": "10.6.0"
   },
   "dependencies": {
-    "@ringkits/tokens": "0.8.3",
-    "@ringkits/ui": "0.8.3",
+    "@ringkits/tokens": "0.9.0",
+    "@ringkits/ui": "0.9.0",
     "lucide-react": "1.41.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",

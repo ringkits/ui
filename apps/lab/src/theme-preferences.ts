@@ -3,15 +3,7 @@ import type { ThemeColors, ThemeMode } from '@ringkits/ui/basic';
 export type { ThemeDensity } from '@ringkits/ui/basic';
 import type { ThemeDensity } from '@ringkits/ui/basic';
 
-export function densityPosition(density: ThemeDensity): number {
-  return typeof density === 'number'
-    ? density
-    : density === 'dense'
-      ? 0
-      : density === 'comfortable'
-        ? 1
-        : 0.5;
-}
+export { densityPosition } from '../../../packages/ui/src/theme-geometry';
 
 export function readThemeDensity(): ThemeDensity {
   try {

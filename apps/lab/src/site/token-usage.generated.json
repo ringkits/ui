@@ -1726,6 +1726,81 @@
         "--rui-warning"
       ]
     },
+    "account-menu": {
+      "materials": [
+        "control"
+      ],
+      "componentTokens": [
+        "--rui-component-button-outline-bg-expanded",
+        "--rui-component-button-outline-bg-hover",
+        "--rui-component-button-outline-bg-rest",
+        "--rui-component-button-outline-border",
+        "--rui-component-menu-item-padding-x"
+      ],
+      "semanticTokens": [
+        "--rui-bg",
+        "--rui-border-strong",
+        "--rui-cell-padding-y",
+        "--rui-compact-surface-padding-x",
+        "--rui-compact-surface-padding-y",
+        "--rui-container-2xs",
+        "--rui-container-3xs",
+        "--rui-container-xs",
+        "--rui-content-gap-sm",
+        "--rui-control-elevation",
+        "--rui-control-height",
+        "--rui-control-height-lg",
+        "--rui-control-height-xl",
+        "--rui-danger",
+        "--rui-focus",
+        "--rui-focus-width",
+        "--rui-hover",
+        "--rui-icon-size",
+        "--rui-motion-duration",
+        "--rui-motion-easing-emphasized",
+        "--rui-motion-easing-spring",
+        "--rui-motion-press-distance",
+        "--rui-motion-press-scale",
+        "--rui-opacity-disabled",
+        "--rui-radius-control",
+        "--rui-radius-full",
+        "--rui-radius-surface",
+        "--rui-space-1",
+        "--rui-space-2",
+        "--rui-success",
+        "--rui-surface",
+        "--rui-surface-edge",
+        "--rui-surface-fill",
+        "--rui-text",
+        "--rui-text-muted",
+        "--rui-warning"
+      ]
+    },
+    "appearance-menu": {
+      "materials": [
+        "panel"
+      ],
+      "componentTokens": [],
+      "semanticTokens": [
+        "--rui-compact-surface-padding-x",
+        "--rui-compact-surface-padding-y",
+        "--rui-container-2xs",
+        "--rui-container-3xs",
+        "--rui-content-gap",
+        "--rui-content-gap-sm",
+        "--rui-motion-duration",
+        "--rui-motion-easing-emphasized",
+        "--rui-panel-backdrop",
+        "--rui-radius-surface",
+        "--rui-space-2",
+        "--rui-sunken",
+        "--rui-surface-edge",
+        "--rui-surface-elevation",
+        "--rui-surface-fill",
+        "--rui-text",
+        "--rui-text-muted"
+      ]
+    },
     "confirm-popover": {
       "materials": [],
       "componentTokens": [],
@@ -2505,6 +2580,10 @@
     ],
     "--rui-bg": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "chart",
         "name": "Chart 图表"
       },
@@ -2757,6 +2836,10 @@
     ],
     "--rui-border-strong": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "checkbox",
         "name": "Checkbox"
       },
@@ -2927,6 +3010,10 @@
     ],
     "--rui-cell-padding-y": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "banner",
         "name": "Banner 通知条"
       },
@@ -3053,8 +3140,16 @@
     ],
     "--rui-compact-surface-padding-x": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "alert",
         "name": "Alert"
+      },
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
       },
       {
         "id": "chart",
@@ -3103,8 +3198,16 @@
     ],
     "--rui-compact-surface-padding-y": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "alert",
         "name": "Alert"
+      },
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
       },
       {
         "id": "chart",
@@ -3291,11 +3394,19 @@
     ],
     "--rui-component-button-outline-bg-expanded": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "button",
         "name": "Button"
       }
     ],
     "--rui-component-button-outline-bg-hover": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
       {
         "id": "button",
         "name": "Button"
@@ -3313,6 +3424,10 @@
     ],
     "--rui-component-button-outline-bg-rest": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "button",
         "name": "Button"
       },
@@ -3326,6 +3441,10 @@
       }
     ],
     "--rui-component-button-outline-border": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
       {
         "id": "button",
         "name": "Button"
@@ -4039,6 +4158,10 @@
     ],
     "--rui-component-menu-item-padding-x": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "cascader",
         "name": "Cascader 级联选择"
       },
@@ -4401,6 +4524,14 @@
     ],
     "--rui-container-2xs": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
+      },
+      {
         "id": "confirm-popover",
         "name": "ConfirmPopover 锚点确认"
       },
@@ -4414,6 +4545,14 @@
       }
     ],
     "--rui-container-3xs": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
+      },
       {
         "id": "composition",
         "name": "Composition / 页面积木"
@@ -4459,6 +4598,10 @@
     ],
     "--rui-container-xs": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "composition",
         "name": "Composition / 页面积木"
       },
@@ -4468,6 +4611,10 @@
       }
     ],
     "--rui-content-gap": [
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
+      },
       {
         "id": "chart",
         "name": "Chart 图表"
@@ -4534,6 +4681,14 @@
       }
     ],
     "--rui-content-gap-sm": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
+      },
       {
         "id": "banner",
         "name": "Banner 通知条"
@@ -4803,6 +4958,10 @@
     ],
     "--rui-control-elevation": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "badge",
         "name": "Badge"
       },
@@ -4868,6 +5027,10 @@
       }
     ],
     "--rui-control-height": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
       {
         "id": "button",
         "name": "Button"
@@ -4946,6 +5109,10 @@
       }
     ],
     "--rui-control-height-lg": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
       {
         "id": "button",
         "name": "Button"
@@ -5042,6 +5209,10 @@
       }
     ],
     "--rui-control-height-xl": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
       {
         "id": "button",
         "name": "Button"
@@ -5146,6 +5317,10 @@
       }
     ],
     "--rui-danger": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
       {
         "id": "activity-timeline",
         "name": "ActivityTimeline 活动时间线"
@@ -5835,6 +6010,10 @@
         "name": "Accordion"
       },
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "activity-timeline",
         "name": "ActivityTimeline 活动时间线"
       },
@@ -6027,6 +6206,10 @@
       {
         "id": "accordion",
         "name": "Accordion"
+      },
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
       },
       {
         "id": "badge",
@@ -6287,6 +6470,10 @@
     ],
     "--rui-hover": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "badge",
         "name": "Badge"
       },
@@ -6386,6 +6573,10 @@
       }
     ],
     "--rui-icon-size": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
       {
         "id": "collapsible",
         "name": "Collapsible"
@@ -6563,6 +6754,14 @@
     ],
     "--rui-motion-duration": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
+      },
+      {
         "id": "badge",
         "name": "Badge"
       },
@@ -6727,6 +6926,14 @@
     ],
     "--rui-motion-easing-emphasized": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
+      },
+      {
         "id": "badge",
         "name": "Badge"
       },
@@ -6817,6 +7024,12 @@
       {
         "id": "tree",
         "name": "Tree 树"
+      }
+    ],
+    "--rui-motion-easing-spring": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
       }
     ],
     "--rui-motion-easing-standard": [
@@ -6915,7 +7128,17 @@
         "name": "Tooltip"
       }
     ],
+    "--rui-motion-press-distance": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      }
+    ],
     "--rui-motion-press-scale": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
       {
         "id": "button",
         "name": "Button"
@@ -6993,6 +7216,10 @@
       {
         "id": "accordion",
         "name": "Accordion"
+      },
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
       },
       {
         "id": "button",
@@ -7185,6 +7412,10 @@
         "name": "Alert"
       },
       {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
+      },
+      {
         "id": "banner",
         "name": "Banner 通知条"
       },
@@ -7347,6 +7578,10 @@
     ],
     "--rui-radius-control": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "file-upload",
         "name": "FileUpload 文件上传"
       },
@@ -7388,6 +7623,10 @@
       }
     ],
     "--rui-radius-full": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
       {
         "id": "avatar",
         "name": "Avatar"
@@ -7673,8 +7912,16 @@
     ],
     "--rui-radius-surface": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "alert",
         "name": "Alert"
+      },
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
       },
       {
         "id": "color-picker",
@@ -7831,6 +8078,10 @@
         "name": "Accordion"
       },
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "banner",
         "name": "Banner 通知条"
       },
@@ -7961,8 +8212,16 @@
     ],
     "--rui-space-2": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "activity-timeline",
         "name": "ActivityTimeline 活动时间线"
+      },
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
       },
       {
         "id": "button-group",
@@ -8221,6 +8480,10 @@
     ],
     "--rui-success": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "activity-timeline",
         "name": "ActivityTimeline 活动时间线"
       },
@@ -8279,7 +8542,17 @@
         "name": "Alert"
       }
     ],
+    "--rui-sunken": [
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
+      }
+    ],
     "--rui-surface": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
       {
         "id": "activity-timeline",
         "name": "ActivityTimeline 活动时间线"
@@ -8423,8 +8696,16 @@
     ],
     "--rui-surface-edge": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "alert",
         "name": "Alert"
+      },
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
       },
       {
         "id": "banner",
@@ -8497,6 +8778,10 @@
         "name": "Alert"
       },
       {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
+      },
+      {
         "id": "banner",
         "name": "Banner 通知条"
       },
@@ -8567,8 +8852,16 @@
     ],
     "--rui-surface-fill": [
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "alert",
         "name": "Alert"
+      },
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
       },
       {
         "id": "banner",
@@ -8797,6 +9090,10 @@
         "name": "Accordion"
       },
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "activity-timeline",
         "name": "ActivityTimeline 活动时间线"
       },
@@ -8807,6 +9104,10 @@
       {
         "id": "alert-dialog",
         "name": "Alert Dialog"
+      },
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
       },
       {
         "id": "badge",
@@ -9067,6 +9368,10 @@
         "name": "Accordion"
       },
       {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
+      {
         "id": "activity-timeline",
         "name": "ActivityTimeline 活动时间线"
       },
@@ -9077,6 +9382,10 @@
       {
         "id": "alert-dialog",
         "name": "Alert Dialog"
+      },
+      {
+        "id": "appearance-menu",
+        "name": "AppearanceMenu 外观菜单"
       },
       {
         "id": "avatar",
@@ -9438,6 +9747,10 @@
       }
     ],
     "--rui-warning": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
       {
         "id": "activity-timeline",
         "name": "ActivityTimeline 活动时间线"
