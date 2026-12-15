@@ -79,6 +79,9 @@
   border-color: var(--rui-color-border);
   background-color: transparent;
 }
+[data-rui-color][data-slot='button'][data-variant='secondary'] {
+  --rui-component-button-secondary-border: var(--rui-color-border);
+}
 [data-rui-color][data-slot='button'][data-variant='secondary'],
 [data-rui-color][data-slot='badge'][data-variant='secondary'] {
   color: var(--rui-color-text);

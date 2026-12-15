@@ -129,6 +129,7 @@
         "--rui-component-button-secondary-bg-hover",
         "--rui-component-button-secondary-bg-pressed",
         "--rui-component-button-secondary-bg-rest",
+        "--rui-component-button-secondary-border",
         "--rui-component-button-secondary-fg"
       ],
       "semanticTokens": [
@@ -3406,6 +3407,12 @@
       }
     ],
     "--rui-component-button-secondary-bg-rest": [
+      {
+        "id": "button",
+        "name": "Button"
+      }
+    ],
+    "--rui-component-button-secondary-border": [
       {
         "id": "button",
         "name": "Button"

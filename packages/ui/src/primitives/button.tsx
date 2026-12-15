@@ -74,7 +74,7 @@ const buttonVariants = cva(
           'disabled:bg-[var(--rui-component-button-outline-bg-rest)]',
         ].join(' '),
         secondary: [
-          'border-transparent bg-[var(--rui-component-button-secondary-bg-rest)] text-[var(--rui-component-button-secondary-fg)]',
+          'border-[var(--rui-component-button-secondary-border)] bg-[var(--rui-component-button-secondary-bg-rest)] text-[var(--rui-component-button-secondary-fg)]',
           controlSurfaceElevationClassName,
           'hover:bg-[var(--rui-component-button-secondary-bg-hover)]',
           'active:not-aria-[haspopup]:bg-[var(--rui-component-button-secondary-bg-pressed)]',

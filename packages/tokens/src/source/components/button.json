@@ -78,7 +78,7 @@
   },
   "outline-border": {
     "$type": "color",
-    "$value": "{themes.dark.border}"
+    "$value": "{themes.dark.border-control}"
   },
   "outline-fg": {
     "$type": "color",
@@ -99,6 +99,13 @@
   "secondary-bg-expanded": {
     "$type": "color",
     "$value": "{themes.dark.hover}"
+  },
+  "secondary-border": {
+    "$type": "color",
+    "$value": "{themes.dark.border-control}",
+    "$extensions": {
+      "ring": { "css": "color-mix(in srgb, {themes.dark.border-control} 75%, transparent)" }
+    }
   },
   "secondary-fg": {
     "$type": "color",

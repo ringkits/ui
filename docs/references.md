@@ -545,3 +545,7 @@ Ring 采用现有 Base UI Collapsible 的高度测量、过渡生命周期与键
 ## 设计系统文档（2026-12-09）
 
 参考 AffectUI 浅色总览的专题入口、用户提供的手机导航截图，以及焦点专题对输入框和内部按钮的分别演示。在 1440px Chromium 和 390px WebKit 检查了 Ring UI 的深浅主题。Ring UI 复用现有文档框架和 Drawer，将表面、尺度、焦点归入三个专题，用本库组件演示连续密度、嵌套圆角和键盘操作。总览图形使用 Ring UI 自身的表面、边界和焦点变量绘制。[AffectUI 设计系统](https://www.affectui.com/design-system) · [AffectUI 焦点](https://www.affectui.com/design-system/focus)
+
+## 按钮边界（2026-12-14）
+
+对照 Ring UI 0.8.2 的 Button 和 Button Group 文档预览，在 1440px Chrome 下检查了紧凑密度的深浅主题。secondary 保留底色，增加比 outline 更淡的描边，ghost 保持透明。分页数字两侧各保留一条分隔线。未在 Endpoint Web 的实际工具栏中复核。

@@ -70,6 +70,7 @@ function ButtonGroupText({ className, render, ...props }: useRender.ComponentPro
     render,
     state: {
       slot: 'button-group-text',
+      variant: 'outline',
     },
   });
 }

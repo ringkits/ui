@@ -20,8 +20,9 @@ import { Button } from '@ringkits/ui/basic';
 | 用途 | Ring UI | 外观 |
 | --- | --- | --- |
 | 执行主操作 | `variant="default"` | 实心 |
-| 同组次要操作 | `variant="outline"` 或 `"secondary"` | 描边或浅底 |
-| 工具栏、取消、重置 | `variant="ghost"` | 静止时透明，悬停和键盘聚焦有反馈 |
+| 筛选、排序、清空 | `variant="outline"` | 用清晰的描边区分相邻操作 |
+| 保存副本等次要操作 | `variant="secondary"` | 浅底配较淡的描边 |
+| 低优先级操作 | `variant="ghost"` | 静止时透明，悬停和键盘聚焦有反馈 |
 | 前往另一个地址 | `<Button href="…">` | 链接语义，支持在新标签页打开 |
 
 `link` 只改变样式。带图标的命令仍然使用 Button；可用 `size="icon-sm"` 设置图标按钮尺寸。

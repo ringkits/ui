@@ -4,6 +4,19 @@ import { expect, test, type Page } from '@playwright/test';
 
 const prefix = '基础-button-group';
 
+test('outlined pagination has one visible divider on each side of the page count', async ({ page }) => {
+  await page.goto('/docs/components/button-group');
+  const count = page.getByTestId('site-component-preview').locator('[data-slot="button-group-text"]').first();
+  await expect(count).toBeVisible();
+  const edges = await count.evaluate((node) =>
+    [node.previousElementSibling!, node, node.nextElementSibling!].map((item) => {
+      const style = getComputedStyle(item);
+      return [style.borderInlineStartWidth, style.borderInlineEndWidth];
+    }),
+  );
+  expect(edges).toEqual([['1px', '1px'], ['0px', '1px'], ['0px', '1px']]);
+});
+
 async function open(page: Page, story = 'split-button-default', globals = 'theme:dark;density:compact') {
   await page.goto(`http://127.0.0.1:6007/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`);
   await expectStoryArgs(page);

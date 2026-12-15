@@ -1,6 +1,6 @@
 {
   "name": "@ringkits/storybook",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,8 +9,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ringkits/ui": "0.8.2",
-    "@ringkits/tokens": "0.8.2",
+    "@ringkits/ui": "0.8.3",
+    "@ringkits/tokens": "0.8.3",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "lucide-react": "1.41.0"

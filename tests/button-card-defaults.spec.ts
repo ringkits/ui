@@ -37,6 +37,22 @@ for (const theme of ['dark', 'light'])
         const preview = page.getByTestId('site-component-preview').locator('.site-preview-content');
         const save = preview.getByRole('button', { name: '保存更改', exact: true });
         await expect(save).toBeVisible({ timeout: 15_000 });
+        // All three variants reserve 1px, even when the edge is fully transparent.
+        const edgeAlpha = async (variant: string) => {
+          const button = page.locator(`[data-example-preview="${variant}"] [data-slot="button"]`);
+          await expect(button).toHaveCSS('border-top-width', '1px');
+          await expect(button).toHaveCSS('border-top-style', 'solid');
+          return button.evaluate((element) => {
+            const context = document.createElement('canvas').getContext('2d')!;
+            context.fillStyle = getComputedStyle(element).borderTopColor;
+            context.fillRect(0, 0, 1, 1);
+            return context.getImageData(0, 0, 1, 1).data[3];
+          });
+        };
+        const secondary = await edgeAlpha('Secondary');
+        expect(secondary).toBeGreaterThan(0);
+        expect(await edgeAlpha('Outline')).toBeGreaterThan(secondary);
+        expect(await edgeAlpha('Ghost')).toBe(0);
         const rest = await save.evaluate((el) => {
           const probe = document.createElement('div');
           probe.style.backgroundColor = 'var(--rui-component-button-primary-bg-rest)';

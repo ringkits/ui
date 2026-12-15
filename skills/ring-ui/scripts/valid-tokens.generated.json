@@ -94,6 +94,7 @@
   "--rui-component-button-secondary-bg-hover",
   "--rui-component-button-secondary-bg-pressed",
   "--rui-component-button-secondary-bg-rest",
+  "--rui-component-button-secondary-border",
   "--rui-component-button-secondary-fg",
   "--rui-component-card-padding-x",
   "--rui-component-card-padding-y",
