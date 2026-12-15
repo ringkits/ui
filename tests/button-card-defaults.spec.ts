@@ -52,6 +52,7 @@ for (const theme of ['dark', 'light'])
         const secondary = await edgeAlpha('Secondary');
         expect(secondary).toBeGreaterThan(0);
         expect(await edgeAlpha('Outline')).toBeGreaterThan(secondary);
+        expect(await edgeAlpha('Destructive')).toBeGreaterThan(0);
         expect(await edgeAlpha('Ghost')).toBe(0);
         const rest = await save.evaluate((el) => {
           const probe = document.createElement('div');
@@ -170,3 +171,35 @@ for (const theme of ['dark', 'light'])
       },
     );
   }
+
+for (const theme of ['dark', 'light'] as const) {
+  test(`tactile destructive button uses a tinted edge without a dark bottom inset ridge: ${theme}`, async ({
+    page,
+  }) => {
+    await page.addInitScript((mode) => {
+      localStorage.setItem('ring-theme', mode);
+      localStorage.setItem('ring-density', 'compact');
+      localStorage.setItem('ring-theme-adjustments', JSON.stringify({ surfaceStyle: 'tactile' }));
+    }, theme);
+    await page.goto('/docs/components/button');
+    const destructive = page.locator('[data-example-preview="Destructive"] [data-slot="button"]');
+    await expect(destructive).toBeVisible({ timeout: 15_000 });
+    const metrics = await destructive.evaluate((element) => {
+      const style = getComputedStyle(element);
+      const context = document.createElement('canvas').getContext('2d')!;
+      context.fillStyle = style.borderTopColor;
+      context.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
+      return {
+        borderWidth: style.borderTopWidth,
+        borderColor: { r, g, b, a },
+        boxShadow: style.boxShadow,
+      };
+    });
+    expect(metrics.borderWidth).toBe('1px');
+    expect(metrics.borderColor.a).toBeGreaterThan(0);
+    expect(metrics.borderColor.r).toBeGreaterThan(metrics.borderColor.b);
+    expect(metrics.boxShadow).not.toBe('none');
+    expect(metrics.boxShadow).not.toMatch(/0px -1px 0px[^,]*inset|inset[^,]*0px -1px 0px/);
+  });
+}

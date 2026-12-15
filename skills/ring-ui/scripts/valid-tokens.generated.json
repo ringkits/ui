@@ -68,6 +68,7 @@
   "--rui-component-button-destructive-bg-hover",
   "--rui-component-button-destructive-bg-pressed",
   "--rui-component-button-destructive-bg-rest",
+  "--rui-component-button-destructive-border",
   "--rui-component-button-destructive-fg",
   "--rui-component-button-font-size",
   "--rui-component-button-ghost-bg-expanded",

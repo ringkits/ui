@@ -853,7 +853,7 @@
     "$type": "shadow",
     "$value": [
       {
-        "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.24 },
+        "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.08 },
         "offsetX": { "value": 0, "unit": "px" },
         "offsetY": { "value": 1, "unit": "px" },
         "blur": { "value": 0, "unit": "px" },
@@ -861,15 +861,7 @@
         "inset": true
       },
       {
-        "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.28 },
-        "offsetX": { "value": 0, "unit": "px" },
-        "offsetY": { "value": -1, "unit": "px" },
-        "blur": { "value": 0, "unit": "px" },
-        "spread": { "value": 0, "unit": "px" },
-        "inset": true
-      },
-      {
-        "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.35 },
+        "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.22 },
         "offsetX": { "value": 0, "unit": "px" },
         "offsetY": { "value": 1, "unit": "px" },
         "blur": { "value": 2, "unit": "px" },

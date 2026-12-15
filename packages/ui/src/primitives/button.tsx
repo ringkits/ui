@@ -89,7 +89,7 @@ const buttonVariants = cva(
           'disabled:bg-[var(--rui-component-button-ghost-bg-rest)]',
         ].join(' '),
         destructive: [
-          'border-transparent bg-[var(--rui-component-button-destructive-bg-rest)] text-[var(--rui-component-button-destructive-fg)]',
+          'border-[var(--rui-component-button-destructive-border)] bg-[var(--rui-component-button-destructive-bg-rest)] text-[var(--rui-component-button-destructive-fg)]',
           controlDestructiveElevationClassName,
           'hover:bg-[var(--rui-component-button-destructive-bg-hover)]',
           'active:not-aria-[haspopup]:bg-[var(--rui-component-button-destructive-bg-pressed)]',
