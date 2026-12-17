@@ -236,3 +236,58 @@ test('createTheme presets, nested Theme scopes and component defaults', async ({
   await page.screenshot({ path: '.dev/composition-theme-api.png', fullPage: true });
   expect(errors).toEqual([]);
 });
+
+test('Inline and Panel.actions keep bare Input and InputGroup controls on one row while honoring explicit widths', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/?page=panel-actions');
+
+  const direct = page.getByTestId('panel-direct-actions');
+  const directInput = direct.getByRole('textbox', { name: '搜索密钥' });
+  const directSelect = direct.getByRole('combobox', { name: '状态筛选' });
+  const directRefresh = direct.getByRole('button', { name: '刷新' });
+  const directCreate = direct.getByRole('button', { name: '创建 API 密钥' });
+  const [inputBox, selectBox, refreshBox, createBox] = await Promise.all([
+    directInput.boundingBox(),
+    directSelect.boundingBox(),
+    directRefresh.boundingBox(),
+    directCreate.boundingBox(),
+  ]);
+  expect(inputBox).not.toBeNull();
+  expect(selectBox).not.toBeNull();
+  expect(refreshBox).not.toBeNull();
+  expect(createBox).not.toBeNull();
+  expect(Math.abs(inputBox!.y - selectBox!.y)).toBeLessThanOrEqual(2);
+  expect(Math.abs(inputBox!.y - refreshBox!.y)).toBeLessThanOrEqual(2);
+  expect(Math.abs(inputBox!.y - createBox!.y)).toBeLessThanOrEqual(2);
+  expect(inputBox!.x + inputBox!.width).toBeLessThan(selectBox!.x);
+
+  const nested = page.getByTestId('panel-nested-inline-actions');
+  const nestedInputBox = (await nested.getByRole('textbox', { name: '嵌套搜索' }).boundingBox())!;
+  const nestedCreateBox = (await nested.getByRole('button', { name: '新建' }).boundingBox())!;
+  expect(Math.abs(nestedInputBox.y - nestedCreateBox.y)).toBeLessThanOrEqual(2);
+  expect(nestedInputBox.x + nestedInputBox.width).toBeLessThan(nestedCreateBox.x);
+
+  const grouped = page.getByTestId('panel-input-group-actions');
+  const groupBox = (await grouped.locator('[data-slot="input-group"]').boundingBox())!;
+  const resetBox = (await grouped.getByRole('button', { name: '重置' }).boundingBox())!;
+  expect(Math.abs(groupBox.y - resetBox.y)).toBeLessThanOrEqual(4);
+  expect(groupBox.x + groupBox.width).toBeLessThan(resetBox.x);
+
+  const explicit = page.getByTestId('panel-explicit-width');
+  const explicitInputBox = (await explicit
+    .getByRole('textbox', { name: '自定义宽度输入' })
+    .boundingBox())!;
+  const explicitButtonBox = (await explicit.getByRole('button', { name: '查询' }).boundingBox())!;
+  expect(explicitInputBox.width).toBeCloseTo(288, 1);
+  expect(Math.abs(explicitInputBox.y - explicitButtonBox.y)).toBeLessThanOrEqual(2);
+
+  await page.setViewportSize({ width: 390, height: 900 });
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    .toBe(true);
+  expect(errors).toEqual([]);
+});
