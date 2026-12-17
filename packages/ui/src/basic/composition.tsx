@@ -48,6 +48,9 @@ export function Inline({
         gaps[gap],
         alignment[align],
         '*:data-[slot=field]:flex-1 *:data-[slot=field]:min-w-[min(100%,var(--rui-container-3xs))]',
+        '[&>:where([data-slot=input].w-full,[data-slot=input-group].w-full,[data-slot=input-date].w-full,[data-slot=input-time].w-full)]:w-[var(--rui-container-3xs)]',
+        '[&>:where([data-slot=input].w-full,[data-slot=input-group].w-full,[data-slot=input-date].w-full,[data-slot=input-time].w-full)]:max-w-full',
+        '[&>:where([data-slot=input].w-full,[data-slot=input-group].w-full,[data-slot=input-date].w-full,[data-slot=input-time].w-full)]:flex-[1_1_var(--rui-container-3xs)]',
         className,
       )}
       {...props}

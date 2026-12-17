@@ -18,6 +18,7 @@ import { TableControlsDemo, TwinEditableTables } from './table-controls.js';
 import { InputGroupStatesExample } from '../../apps/storybook/stories/basic/input-group-states-example.js';
 import { TimelineMarkersExample } from '../../apps/storybook/stories/basic/timeline-markers-example.js';
 import { PanelSlotsExample } from '../../apps/storybook/stories/basic/panel-slots-example.js';
+import { PanelActionsExample } from './panel-actions.js';
 
 const query = new URLSearchParams(location.search);
 const mode = query.get('theme') === 'dark' ? 'dark' : 'light';
@@ -56,6 +57,8 @@ createRoot(document.getElementById('root')!).render(
         <ControlledSearchExample />
       ) : query.get('page') === 'panel-slots' ? (
         <PanelSlotsExample />
+      ) : query.get('page') === 'panel-actions' ? (
+        <PanelActionsExample />
       ) : query.get('page') === 'timeline-markers' ? (
         <TimelineMarkersExample />
       ) : query.get('page') === 'input-group-states' ? (
