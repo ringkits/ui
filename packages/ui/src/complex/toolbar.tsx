@@ -193,7 +193,8 @@ export function Toolbar({
         data-toolbar-item={item.id}
         data-toolbar-roving="true"
         size={revealLabel ? size : size === 'xs' ? 'icon-xs' : 'icon-sm'}
-        variant={item.kind === 'toggle' && item.pressed ? 'secondary' : (item.variant ?? 'ghost')}
+        variant={item.variant ?? 'ghost'}
+        className={item.kind === 'toggle' ? 'rui-toggle' : undefined}
         disabled={itemDisabled}
         aria-label={name}
         aria-pressed={item.kind === 'toggle' ? Boolean(item.pressed) : undefined}

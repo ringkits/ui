@@ -1,6 +1,15 @@
-import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+} from 'react';
 import { MenuIcon, PanelLeftCloseIcon, PanelLeftOpenIcon, XIcon } from 'lucide-react';
 import { tokenMetrics } from '@ringkits/tokens/metrics';
+import { warnLayoutMisuse } from '../lib/layout-context.js';
 import { cn } from '../lib/utils.js';
 import { ScrollArea } from '../primitives/scroll-area.js';
 import { Button } from '../primitives/button.js';
@@ -79,7 +88,7 @@ export function DashboardSidebarHeader({
   return (
     <SidebarHeader
       {...props}
-      className={cn('min-h-[var(--rui-titlebar-height)] justify-center', className)}
+      className={cn('min-h-[var(--rui-titlebar-height)] justify-center px-4', className)}
     />
   );
 }
@@ -140,23 +149,39 @@ export function DashboardPanel({
   );
 }
 
+const DashboardBodyContext = createContext(false);
+
 export function DashboardBody({ className, children, ...props }: ComponentProps<'div'>) {
+  const insideBody = useContext(DashboardBodyContext);
+  if (insideBody) {
+    warnLayoutMisuse(
+      'nested-dashboard-body',
+      '<DashboardPanel> already wraps children in <DashboardBody> when scroll is enabled. Remove the inner <DashboardBody> or set scroll={false} on <DashboardPanel>.',
+    );
+    return (
+      <div {...props} className={cn('min-h-0 min-w-0', className)}>
+        {children}
+      </div>
+    );
+  }
   return (
-    <ScrollArea
-      className="min-h-0 min-w-0 flex-1"
-      viewportProps={
-        {
-          role: 'region',
-          'aria-label': '主内容',
-          tabIndex: 0,
-          'data-slot': 'dashboard-body',
-          ...props,
-          className: cn('min-h-0 min-w-0 overscroll-contain', className),
-        } as ComponentProps<typeof ScrollArea>['viewportProps']
-      }
-    >
-      {children}
-    </ScrollArea>
+    <DashboardBodyContext.Provider value={true}>
+      <ScrollArea
+        className="min-h-0 min-w-0 flex-1"
+        viewportProps={
+          {
+            role: 'region',
+            'aria-label': '主内容',
+            tabIndex: 0,
+            'data-slot': 'dashboard-body',
+            ...props,
+            className: cn('min-h-0 min-w-0 overscroll-contain', className),
+          } as ComponentProps<typeof ScrollArea>['viewportProps']
+        }
+      >
+        {children}
+      </ScrollArea>
+    </DashboardBodyContext.Provider>
   );
 }
 
@@ -283,7 +308,7 @@ export function DashboardNavigationMenu({
   return (
     <nav aria-label="应用导航" {...props}>
       {groups.map((group) => (
-        <SidebarGroup key={group.label}>
+        <SidebarGroup key={group.label} className="first:pt-0">
           <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
           <SidebarMenu>
             {group.items.map((item) => (

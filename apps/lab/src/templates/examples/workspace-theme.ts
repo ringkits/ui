@@ -175,7 +175,7 @@ export function themeExport(theme: WorkspaceTheme) {
       return `[data-theme="${scheme}"] {\n  color-scheme: ${scheme};${lines.length ? '\n' + lines.join('\n') : ''}\n}`;
     })
     .join('\n\n');
-  const react = `import '@ringkits/tokens/css';\nimport '@ringkits/ui/styles.css';\nimport { Button, Page, Panel, RingThemeProvider, type ThemeConfig } from '@ringkits/ui/basic';\n\nconst themes = ${json} satisfies Record<'light' | 'dark', ThemeConfig>;\n\nexport function Workspace({ mode = 'dark' }: { mode?: keyof typeof themes }) {\n  return (\n    <RingThemeProvider root theme={themes[mode]}>\n      <Page inset title="运营工作台">\n        <Panel title="订单" actions={<Button>新建订单</Button>}>\n          暂无待处理订单。\n        </Panel>\n      </Page>\n    </RingThemeProvider>\n  );\n}\n`;
+  const react = `import '@ringkits/tokens/css';\nimport '@ringkits/ui/styles.css';\nimport { Button, Page, Panel, RingThemeProvider, type ThemeConfig } from '@ringkits/ui/basic';\n\nconst themes = ${json} satisfies Record<'light' | 'dark', ThemeConfig>;\n\nexport function Workspace({ mode = 'dark' }: { mode?: keyof typeof themes }) {\n  return (\n    <RingThemeProvider root theme={themes[mode]}>\n      <Page inset>\n        <Page.Header title="运营工作台" />\n        <Page.Content>\n          <Panel>\n            <Panel.Header title="订单" actions={<Button>新建订单</Button>} />\n            <Panel.Content>暂无待处理订单。</Panel.Content>\n          </Panel>\n        </Page.Content>\n      </Page>\n    </RingThemeProvider>\n  );\n}\n`;
   return { json, css, react };
 }
 export function workspaceScheme(mode: ThemeMode): Scheme {

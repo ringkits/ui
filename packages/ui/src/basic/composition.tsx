@@ -1,4 +1,19 @@
-import { createContext, useContext, useId, type ComponentProps, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+} from 'react';
+import {
+  LayoutOwnershipContext,
+  useLayoutOwnership,
+  warnLayoutMisuse,
+} from '../lib/layout-context.js';
 import { cn } from '../lib/utils.js';
 import { panelSurfaceClassName } from '../recipes/index.js';
 import { useThemeDefaults } from '../theme.js';
@@ -16,19 +31,40 @@ export function Stack({
   gap = 'normal',
   inset = false,
   className,
+  children,
   ...props
 }: ComponentProps<'div'> & { gap?: ContentGap; inset?: boolean }) {
-  return (
+  const ownership = useLayoutOwnership();
+  const duplicateInset = inset && ownership.insetOwner !== null;
+  if (duplicateInset) {
+    warnLayoutMisuse(
+      `duplicate-stack-inset:${ownership.insetOwner}`,
+      `<Stack inset> is inside <${ownership.insetOwner}> which already owns content padding. Remove \`inset\` or mark the enclosing Panel/Panel.Content as \`flush\`.`,
+    );
+  }
+  const applyInset = inset && !duplicateInset;
+  const content = (
     <div
       data-slot="stack"
+      data-inset={applyInset || undefined}
       className={cn(
         'flex min-w-0 flex-col',
         gaps[gap],
-        inset && 'p-[var(--rui-content-padding)]',
+        applyInset && 'p-[var(--rui-content-padding)]',
         className,
       )}
       {...props}
-    />
+    >
+      {children}
+    </div>
+  );
+  if (!applyInset) return content;
+  return (
+    <LayoutOwnershipContext.Provider
+      value={{ borderedSurface: ownership.borderedSurface, insetOwner: 'Stack inset' }}
+    >
+      {content}
+    </LayoutOwnershipContext.Provider>
   );
 }
 
@@ -176,60 +212,77 @@ export function PageHeader({
   );
 }
 
-const PageGapContext = createContext<ContentGap>('normal');
-
-function PageContent({ gap, ...props }: ComponentProps<typeof Stack>) {
-  const inheritedGap = useContext(PageGapContext);
-  return <Stack data-slot="page-content" gap={gap ?? inheritedGap} {...props} />;
+interface PageLayout {
+  gap: ContentGap;
+  inContent: boolean;
 }
+const PageContext = createContext<PageLayout>({ gap: 'normal', inContent: false });
 
-type HeaderShortcut = HeaderContent | { title?: undefined; description?: never; actions?: never };
-
-export type PageProps = Omit<ComponentProps<'section'>, 'title'> &
-  HeaderShortcut & { gap?: ContentGap; inset?: boolean };
-
-/** Page owns the outer edge and header-to-content gap; explicit slots never add another content wrapper. */
-function PageRoot({
-  title,
-  description,
-  actions,
-  gap = 'normal',
-  inset = false,
-  children,
-  className,
-  ...props
-}: PageProps) {
+function PageContent({ gap, children, ...props }: ComponentProps<typeof Stack>) {
+  const page = useContext(PageContext);
+  if (page.inContent) {
+    warnLayoutMisuse(
+      'nested-page-content',
+      '<Page.Content> cannot be nested inside another <Page.Content>. Use <Stack> for inner vertical groups.',
+    );
+  }
+  const resolvedGap = gap ?? page.gap;
+  const nextContext = useMemo<PageLayout>(
+    () => ({ gap: resolvedGap, inContent: true }),
+    [resolvedGap],
+  );
   return (
-    <PageGapContext.Provider value={gap}>
-      <section
-        data-slot="page"
-        className={cn(
-          'flex min-w-0 flex-col gap-[var(--rui-component-page-gap)]',
-          inset &&
-            'px-[var(--rui-component-page-padding-x)] py-[var(--rui-component-page-padding-y)]',
-          className,
-        )}
-        {...props}
-      >
-        {title !== undefined ? (
-          <>
-            <PageHeader title={title} description={description} actions={actions} />
-            <PageContent>{children}</PageContent>
-          </>
-        ) : (
-          children
-        )}
-      </section>
-    </PageGapContext.Provider>
+    <PageContext.Provider value={nextContext}>
+      <Stack data-slot="page-content" gap={resolvedGap} {...props}>
+        {children}
+      </Stack>
+    </PageContext.Provider>
   );
 }
 
-/** Grouped names expose each page region; the title shortcut retains the same implementation. */
+export type PageProps = Omit<ComponentProps<'section'>, 'title'> & {
+  gap?: ContentGap;
+  inset?: boolean;
+};
+
+/** Page owns the outer edge and header-to-content gap; compose explicitly with Page.Header and Page.Content. */
+function PageRoot({ gap = 'normal', inset = false, children, className, ...props }: PageProps) {
+  const ownership = useLayoutOwnership();
+  const pageContext = useMemo<PageLayout>(() => ({ gap, inContent: false }), [gap]);
+  const nextOwnership = useMemo(
+    () =>
+      inset ? { borderedSurface: ownership.borderedSurface, insetOwner: 'Page inset' } : ownership,
+    [inset, ownership],
+  );
+  return (
+    <PageContext.Provider value={pageContext}>
+      <LayoutOwnershipContext.Provider value={nextOwnership}>
+        <section
+          data-slot="page"
+          data-inset={inset || undefined}
+          className={cn(
+            'flex min-w-0 flex-col gap-[var(--rui-component-page-gap)]',
+            inset &&
+              'px-[var(--rui-component-page-padding-x)] py-[var(--rui-component-page-padding-y)]',
+            className,
+          )}
+          {...props}
+        >
+          {children}
+        </section>
+      </LayoutOwnershipContext.Provider>
+    </PageContext.Provider>
+  );
+}
+
+/** Grouped names expose each page region as one canonical slot API. */
 export const Page = Object.assign(PageRoot, { Header: PageHeader, Content: PageContent });
 
 interface PanelLayout {
   titleId: string;
   flush: boolean;
+  inContent: boolean;
+  registerHeader: () => () => void;
 }
 const PanelContext = createContext<PanelLayout | null>(null);
 function usePanelLayout(): PanelLayout {
@@ -245,7 +298,8 @@ function PanelHeader({
   className,
   ...props
 }: Omit<ComponentProps<'header'>, 'title'> & HeaderContent) {
-  const { titleId } = usePanelLayout();
+  const { titleId, registerHeader } = usePanelLayout();
+  useEffect(() => registerHeader(), [registerHeader]);
   return (
     <header
       data-slot="panel-header"
@@ -272,22 +326,43 @@ function PanelHeader({
 function PanelContent({
   flush: override,
   className,
+  children,
   ...props
 }: ComponentProps<'div'> & { flush?: boolean }) {
-  const { flush: inherited } = usePanelLayout();
-  const flush = override ?? inherited;
+  const panel = usePanelLayout();
+  if (panel.inContent) {
+    warnLayoutMisuse(
+      'nested-panel-content',
+      '<Panel.Content> cannot be nested inside another <Panel.Content>. Remove the inner <Panel.Content> to avoid double padding.',
+    );
+  }
+  const flush = panel.inContent ? true : (override ?? panel.flush);
+  const innerPanel = useMemo<PanelLayout>(() => ({ ...panel, inContent: true }), [panel]);
+  const innerOwnership = useMemo(
+    () => ({
+      borderedSurface: 'Panel',
+      insetOwner: flush ? null : 'Panel.Content',
+    }),
+    [flush],
+  );
   return (
-    <div
-      data-slot="panel-body"
-      data-flush={flush || undefined}
-      className={cn(
-        'min-w-0',
-        !flush &&
-          'px-[var(--rui-component-panel-body-padding-x)] py-[var(--rui-component-panel-body-padding-y)]',
-        className,
-      )}
-      {...props}
-    />
+    <PanelContext.Provider value={innerPanel}>
+      <LayoutOwnershipContext.Provider value={innerOwnership}>
+        <div
+          data-slot="panel-body"
+          data-flush={flush || undefined}
+          className={cn(
+            'min-w-0',
+            !flush &&
+              'px-[var(--rui-component-panel-body-padding-x)] py-[var(--rui-component-panel-body-padding-y)]',
+            className,
+          )}
+          {...props}
+        >
+          {children}
+        </div>
+      </LayoutOwnershipContext.Provider>
+    </PanelContext.Provider>
   );
 }
 
@@ -307,48 +382,51 @@ function PanelFooter({ children, className, ...props }: ComponentProps<'div'>) {
   );
 }
 
-export type PanelProps = Omit<ComponentProps<'section'>, 'title'> &
-  HeaderShortcut & {
-    footer?: ReactNode;
-    flush?: boolean;
-  };
+export type PanelProps = Omit<ComponentProps<'section'>, 'title'> & {
+  flush?: boolean;
+};
 
-/** Panel owns its accessible title and one content inset; lists, tables and Empty use flush. */
-function PanelRoot({
-  title,
-  description,
-  actions,
-  footer,
-  flush: override,
-  children,
-  className,
-  ...props
-}: PanelProps) {
+const PANEL_OWNERSHIP = { insetOwner: null, borderedSurface: 'Panel' } as const;
+
+/** Panel owns its surface and accessible region; compose explicitly with Panel.Header, Panel.Content and Panel.Footer. */
+function PanelRoot({ flush: override, children, className, ...props }: PanelProps) {
   const titleId = useId();
   const themed = useThemeDefaults('Panel');
   const flush = override ?? themed.flush ?? false;
+  const parentOwnership = useLayoutOwnership();
+  if (parentOwnership.borderedSurface === 'Panel') {
+    warnLayoutMisuse(
+      'nested-panel',
+      'Avoid nesting <Panel> inside another <Panel>. Use <Stack> or <Separator> inside <Panel.Content> instead.',
+    );
+  }
+  const [headerCount, setHeaderCount] = useState(0);
+  const registerHeader = useCallback(() => {
+    setHeaderCount((count) => count + 1);
+    return () => setHeaderCount((count) => Math.max(0, count - 1));
+  }, []);
+  const panelContext = useMemo<PanelLayout>(
+    () => ({ titleId, flush, inContent: false, registerHeader }),
+    [titleId, flush, registerHeader],
+  );
+  const labelledBy =
+    props['aria-labelledby'] ?? (props['aria-label'] || headerCount === 0 ? undefined : titleId);
   return (
-    <PanelContext.Provider value={{ titleId, flush }}>
-      <section
-        data-slot="panel"
-        aria-labelledby={props['aria-label'] ? undefined : titleId}
-        className={cn(
-          'min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)]',
-          panelSurfaceClassName,
-          className,
-        )}
-        {...props}
-      >
-        {title !== undefined ? (
-          <>
-            <PanelHeader title={title} description={description} actions={actions} />
-            <PanelContent>{children}</PanelContent>
-          </>
-        ) : (
-          children
-        )}
-        {footer && <PanelFooter>{footer}</PanelFooter>}
-      </section>
+    <PanelContext.Provider value={panelContext}>
+      <LayoutOwnershipContext.Provider value={PANEL_OWNERSHIP}>
+        <section
+          data-slot="panel"
+          {...props}
+          aria-labelledby={labelledBy}
+          className={cn(
+            'min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)]',
+            panelSurfaceClassName,
+            className,
+          )}
+        >
+          {children}
+        </section>
+      </LayoutOwnershipContext.Provider>
     </PanelContext.Provider>
   );
 }

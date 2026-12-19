@@ -150,32 +150,33 @@ export function OperationsExample() {
   }
   return (
     <>
-      <Page
-        inset
-        title={view === 'orders' ? '订单履约' : '店铺运营'}
-        description="2026 年 11 月 19 日 — 25 日"
-        actions={
-          <Button
-            variant="outline"
-            onClick={() =>
-              downloadCsv('orders.csv', [
-                ['订单', '客户', '商品', '金额', '渠道', '状态'],
-                ...filtered.map((row) => [
-                  row.id,
-                  row.customer,
-                  row.product,
-                  row.amount,
-                  row.channel,
-                  row.status,
-                ]),
-              ])
-            }
-          >
-            <Download />
-            导出当前订单
-          </Button>
-        }
-      >
+      <Page inset>
+        <Page.Header
+          title={view === 'orders' ? '订单履约' : '店铺运营'}
+          description="2026 年 11 月 19 日 — 25 日"
+          actions={
+            <Button
+              variant="outline"
+              onClick={() =>
+                downloadCsv('orders.csv', [
+                  ['订单', '客户', '商品', '金额', '渠道', '状态'],
+                  ...filtered.map((row) => [
+                    row.id,
+                    row.customer,
+                    row.product,
+                    row.amount,
+                    row.channel,
+                    row.status,
+                  ]),
+                ])
+              }
+            >
+              <Download />
+              导出当前订单
+            </Button>
+          }
+        />
+        <Page.Content>
         <Inline>
           <SelectInput
             aria-label="销售渠道"
@@ -233,67 +234,74 @@ export function OperationsExample() {
                   />
                 </Panel.Content>
               </Panel>
-              <Panel title="渠道构成">
-                <Stack>
-                  {channels.map((item) => {
-                    const rows = filtered.filter(
-                      (row) => row.channel === item && row.status !== '已退款',
-                    );
-                    return (
-                      <Inline key={item} className="justify-between border-b pb-3 last:border-0">
-                        <Stack gap="none">
-                          <Text variant="interface">{item}</Text>
-                          <Text variant="caption" tone="muted">
-                            {rows.length} 笔订单
+              <Panel>
+                <Panel.Header title="渠道构成" />
+                <Panel.Content>
+                  <Stack>
+                    {channels.map((item) => {
+                      const rows = filtered.filter(
+                        (row) => row.channel === item && row.status !== '已退款',
+                      );
+                      return (
+                        <Inline key={item} className="justify-between border-b pb-3 last:border-0">
+                          <Stack gap="none">
+                            <Text variant="interface">{item}</Text>
+                            <Text variant="caption" tone="muted">
+                              {rows.length} 笔订单
+                            </Text>
+                          </Stack>
+                          <Text className="font-medium tabular-nums">
+                            {currency(rows.reduce((sum, row) => sum + row.amount, 0))}
                           </Text>
-                        </Stack>
-                        <Text className="font-medium tabular-nums">
-                          {currency(rows.reduce((sum, row) => sum + row.amount, 0))}
-                        </Text>
-                      </Inline>
-                    );
-                  })}
-                </Stack>
+                        </Inline>
+                      );
+                    })}
+                  </Stack>
+                </Panel.Content>
               </Panel>
             </Grid>
           </>
         )}
-        <Panel
-          title="订单工作台"
-          actions={
-            <Button
-              size="sm"
-              disabled={!ready.length}
-              onClick={() => ship(ready.map((row) => row.id))}
-            >
-              <Truck />
-              批量发货{ready.length ? ` (${ready.length})` : ''}
-            </Button>
-          }
-        >
-          <Text
-            role="status"
-            variant="caption"
-            tone="muted"
-            className="min-h-[var(--rui-line-interface)]"
-          >
-            {notice}
-          </Text>
-          <DataTable
-            data={filtered}
-            columns={columns}
-            getRowId={(row) => row.id}
-            caption="销售订单"
-            pageSize={6}
-            globalFilter={query}
-            onGlobalFilterChange={setQuery}
-            searchPlaceholder="搜索订单、客户或商品…"
-            selectable
-            rowSelection={selection}
-            onRowSelectionChange={setSelection}
-            emptyMessage="没有符合条件的订单"
+        <Panel>
+          <Panel.Header
+            title="订单工作台"
+            actions={
+              <Button
+                size="sm"
+                disabled={!ready.length}
+                onClick={() => ship(ready.map((row) => row.id))}
+              >
+                <Truck />
+                批量发货{ready.length ? ` (${ready.length})` : ''}
+              </Button>
+            }
           />
+          <Panel.Content>
+            <Text
+              role="status"
+              variant="caption"
+              tone="muted"
+              className="min-h-[var(--rui-line-interface)]"
+            >
+              {notice}
+            </Text>
+            <DataTable
+              data={filtered}
+              columns={columns}
+              getRowId={(row) => row.id}
+              caption="销售订单"
+              pageSize={6}
+              globalFilter={query}
+              onGlobalFilterChange={setQuery}
+              searchPlaceholder="搜索订单、客户或商品…"
+              selectable
+              rowSelection={selection}
+              onRowSelectionChange={setSelection}
+              emptyMessage="没有符合条件的订单"
+            />
+          </Panel.Content>
         </Panel>
+        </Page.Content>
       </Page>
       <Drawer
         open={Boolean(selected)}

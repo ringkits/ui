@@ -250,26 +250,28 @@ export default function ComponentOverview() {
           <Panel
             hidden={!group.items.some((page) => visible.has(page))}
             key={group.category}
-            title={group.title}
             data-overview-category={group.category}
           >
-            <Grid minColumnWidth="xs" gap="section">
-              {group.items.map((page) => {
-                const id = page.component!.id;
-                return (
-                  <Stack hidden={!visible.has(page)} key={id} gap="small" data-overview-item={id}>
-                    <SiteLink
-                      className="inline-flex w-fit max-w-full items-center gap-1 rounded-sm text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:text-foreground"
-                      href={sitePath('docs/' + page.slug)}
-                    >
-                      {page.title}
-                      <ArrowUpRight aria-hidden="true" className="size-3.5" />
-                    </SiteLink>
-                    <Example id={id} />
-                  </Stack>
-                );
-              })}
-            </Grid>
+            <Panel.Header title={group.title} />
+            <Panel.Content>
+              <Grid minColumnWidth="xs" gap="section">
+                {group.items.map((page) => {
+                  const id = page.component!.id;
+                  return (
+                    <Stack hidden={!visible.has(page)} key={id} gap="small" data-overview-item={id}>
+                      <SiteLink
+                        className="inline-flex w-fit max-w-full items-center gap-1 rounded-sm text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:text-foreground"
+                        href={sitePath('docs/' + page.slug)}
+                      >
+                        {page.title}
+                        <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                      </SiteLink>
+                      <Example id={id} />
+                    </Stack>
+                  );
+                })}
+              </Grid>
+            </Panel.Content>
           </Panel>
         ))}
         {!visible.size && (

@@ -236,3 +236,42 @@ test('createTheme presets, nested Theme scopes and component defaults', async ({
   await page.screenshot({ path: '.dev/composition-theme-api.png', fullPage: true });
   expect(errors).toEqual([]);
 });
+
+test('layout ownership guards neutralize double padding, auto-plain nested SettingsSection, and reset across portals', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (msg) => {
+    if (msg.type() === 'warning') warnings.push(msg.text());
+  });
+  await page.goto('/?page=layout-guards&density=compact');
+
+  // Nested Panel.Content keeps outer padding and zeroes inner padding.
+  await expect(page.getByTestId('outer-panel-body')).toHaveCSS('padding', '12px');
+  await expect(page.getByTestId('inner-panel-body')).toHaveCSS('padding', '0px');
+  await expect(page.getByTestId('inner-panel-body')).toHaveAttribute('data-flush', 'true');
+
+  // Stack inset is neutralized inside a padded Panel.Content, preserved inside a flush Panel.Content.
+  await expect(page.getByTestId('duplicate-stack-inset')).toHaveCSS('padding', '0px');
+  await expect(page.getByTestId('flush-stack-inset')).toHaveCSS('padding', '12px');
+
+  // Panel with header sets aria-labelledby; headerless Panel omits dangling aria-labelledby.
+  await expect(page.getByTestId('panel-nested-content')).toHaveAttribute('aria-labelledby', /.+/);
+  await expect(page.getByTestId('panel-headerless')).not.toHaveAttribute('aria-labelledby');
+
+  // SettingsSection inside Panel automatically resolves to plain; standalone stays outlined.
+  await expect(page.getByTestId('nested-settings')).toHaveAttribute('data-variant', 'plain');
+  await expect(page.getByTestId('standalone-settings')).toHaveAttribute('data-variant', 'outlined');
+
+  // Portal resets layout ownership so Stack inset inside Dialog keeps its padding.
+  await page.getByRole('button', { name: '打开弹层验证作用域' }).click();
+  await expect(page.getByTestId('portal-stack-inset')).toHaveCSS('padding', '12px');
+
+  expect(warnings.some((text) => text.includes('<Panel.Content> cannot be nested'))).toBe(true);
+  expect(warnings.some((text) => text.includes('<Stack inset> is inside <Panel.Content>'))).toBe(
+    true,
+  );
+  expect(errors).toEqual([]);
+});

@@ -66,7 +66,7 @@ export function ThemeEditor({
   onChange: (theme: WorkspaceTheme) => void;
   onScheme: (mode: Scheme) => void;
   onReset: () => void;
-  onComponents: () => void;
+  onComponents?: () => void;
   componentPreview: boolean;
   onApplication: () => void;
   onApply: () => void;
@@ -135,25 +135,27 @@ export function ThemeEditor({
       </Inline>
       <ScrollArea className="min-h-0 flex-1">
         <Stack inset gap="section" className="min-w-0">
-          <ButtonGroup aria-label="预览内容" className="w-full [&>*]:flex-1">
-            <Button
-              size="sm"
-              variant={componentPreview ? 'outline' : 'secondary'}
-              aria-pressed={!componentPreview}
-              onClick={onApplication}
-            >
-              业务页面
-            </Button>
-            <Button
-              size="sm"
-              variant={componentPreview ? 'secondary' : 'outline'}
-              aria-label="选择预览组件"
-              aria-pressed={componentPreview}
-              onClick={onComponents}
-            >
-              组件
-            </Button>
-          </ButtonGroup>
+          {onComponents && (
+            <ButtonGroup aria-label="预览内容" className="w-full [&>*]:flex-1">
+              <Button
+                size="sm"
+                variant={componentPreview ? 'outline' : 'secondary'}
+                aria-pressed={!componentPreview}
+                onClick={onApplication}
+              >
+                业务页面
+              </Button>
+              <Button
+                size="sm"
+                variant={componentPreview ? 'secondary' : 'outline'}
+                aria-label="选择预览组件"
+                aria-pressed={componentPreview}
+                onClick={onComponents}
+              >
+                组件
+              </Button>
+            </ButtonGroup>
+          )}
           <Tabs value={step} onValueChange={(value) => setStep(value as Step)}>
             <TabsList animated aria-label="主题编辑步骤" className="w-full">
               {steps.map((label) => (

@@ -15,6 +15,7 @@ import {
 import { AlternatingScopes, ThemeApiDemo } from './theme-api.js';
 import { AsyncOptionsExample, ControlledSearchExample } from './async-options.js';
 import { TableControlsDemo, TwinEditableTables } from './table-controls.js';
+import { LayoutGuardsExample } from './layout-guards.js';
 import { InputGroupStatesExample } from '../../apps/storybook/stories/basic/input-group-states-example.js';
 import { TimelineMarkersExample } from '../../apps/storybook/stories/basic/timeline-markers-example.js';
 import { PanelSlotsExample } from '../../apps/storybook/stories/basic/panel-slots-example.js';
@@ -78,6 +79,8 @@ createRoot(document.getElementById('root')!).render(
         />
       ) : query.get('page') === 'knowledge' ? (
         <KnowledgePageDemo />
+      ) : query.get('page') === 'layout-guards' ? (
+        <LayoutGuardsExample />
       ) : (
         <CompositionDemo customized={query.has('customized')} />
       )}

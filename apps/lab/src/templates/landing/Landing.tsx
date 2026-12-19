@@ -64,17 +64,18 @@ export function Landing() {
   const [selected, setSelected] = useState<string | null>(null);
   return (
     <>
-      <Page
-        inset
-        title="服务方案"
-        description="示例报价 · 人民币"
-        actions={
-          <Inline>
-            <Switch id="annual-billing" checked={annual} onCheckedChange={setAnnual} />
-            <Label htmlFor="annual-billing">按年计费</Label>
-          </Inline>
-        }
-      >
+      <Page inset>
+        <Page.Header
+          title="服务方案"
+          description="示例报价 · 人民币"
+          actions={
+            <Inline>
+              <Switch id="annual-billing" checked={annual} onCheckedChange={setAnnual} />
+              <Label htmlFor="annual-billing">按年计费</Label>
+            </Inline>
+          }
+        />
+        <Page.Content>
         <Grid minColumnWidth="xs">
           {plans.map((plan) => (
             <Card key={plan.name}>
@@ -120,16 +121,20 @@ export function Landing() {
             </Card>
           ))}
         </Grid>
-        <Panel title="常见问题">
-          <Accordion>
-            {questions.map(([question, answer]) => (
-              <AccordionItem key={question} value={question}>
-                <AccordionTrigger>{question}</AccordionTrigger>
-                <AccordionContent>{answer}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+        <Panel>
+          <Panel.Header title="常见问题" />
+          <Panel.Content>
+            <Accordion>
+              {questions.map(([question, answer]) => (
+                <AccordionItem key={question} value={question}>
+                  <AccordionTrigger>{question}</AccordionTrigger>
+                  <AccordionContent>{answer}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </Panel.Content>
         </Panel>
+        </Page.Content>
       </Page>
       <Dialog open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
         <DialogContent>

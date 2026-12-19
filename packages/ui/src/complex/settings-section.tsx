@@ -1,4 +1,5 @@
 import { useId, type HTMLAttributes, type ReactNode } from 'react';
+import { useLayoutOwnership } from '../lib/layout-context.js';
 import { Label } from '../primitives/label.js';
 import {
   hoverSurfaceSubtleClassName,
@@ -21,12 +22,14 @@ export function SettingsSection({
   description,
   actions,
   footer,
-  variant = 'outlined',
+  variant: explicitVariant,
   children,
   className,
   ...props
 }: SettingsSectionProps) {
   const titleId = useId();
+  const { borderedSurface } = useLayoutOwnership();
+  const variant = explicitVariant ?? (borderedSurface ? 'plain' : 'outlined');
   return (
     <section
       {...props}

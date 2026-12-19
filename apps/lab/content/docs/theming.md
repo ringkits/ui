@@ -115,7 +115,10 @@ export const appTheme = {
   scale={{ spacing: 1.1, size: 1.05, font: 1, motion: 0.8 }}
   surfaceStyle="tactile"
 >
-  <Panel title="工作区">…</Panel>
+  <Panel>
+    <Panel.Header title="工作区" />
+    <Panel.Content>…</Panel.Content>
+  </Panel>
 </RingThemeProvider>
 ```
 

@@ -1,0 +1,10 @@
+{
+  "active-bg": {
+    "$type": "color",
+    "$value": "{themes.dark.active}",
+    "$description": "Neutral fill for an active dark tab.",
+    "$extensions": {
+      "ring": { "css": "color-mix(in srgb, {themes.dark.text} 22%, {themes.dark.bg})" }
+    }
+  }
+}

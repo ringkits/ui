@@ -1,6 +1,6 @@
 {
   "name": "@ringkits/tokens",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "type": "module",
   "description": "Original graphite desktop design tokens with dark/light themes and two densities",
   "exports": {

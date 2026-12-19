@@ -49,7 +49,7 @@ npx shadcn@latest add {{SITE_URL}}/r/block-settings-page.json
 
 ## 消费端 ESLint 护栏
 
-在业务项目的 `eslint.config.js` 中直接启用 `@ringkits/ui/eslint`，让 IDE 和 CI 自动拦截裸 `<button>`/`<input>`、不存在的 `--rui-*` token 和 Radix 旧写法 `asChild`：
+在业务项目的 `eslint.config.js` 中直接启用 `@ringkits/ui/eslint`，让 IDE 和 CI 自动拦截裸 `<button>`/`<input>`、不存在的 `--rui-*` token、Radix 旧写法 `asChild`，以及重复的 `Panel.Content` / `Stack inset` / `DashboardBody` 等布局误嵌套：
 
 ```js
 import ringUi from '@ringkits/ui/eslint';

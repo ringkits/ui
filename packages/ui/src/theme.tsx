@@ -19,6 +19,7 @@ import {
 import type { VariantProps } from 'class-variance-authority';
 import type { buttonVariants } from './primitives/button.js';
 import { ButtonSizeContext } from './lib/button-size-context.js';
+import { LayoutOwnershipReset } from './lib/layout-context.js';
 import {
   densityValues,
   scaleValues,
@@ -432,9 +433,11 @@ export function RingThemeProvider({
 /** Carries the nearest React theme through a Base UI portal without adding layout. */
 export function ThemePortalScope({ children }: { children: ReactNode }) {
   const theme = useContext(ThemeContext);
-  // 弹层是独立操作区域，不继承表格的行内按钮尺寸；用户主题仍完整保留。
+  // 弹层是独立操作区域，不继承表格的行内按钮尺寸与外层表面/内距归属；用户主题仍完整保留。
   const content = (
-    <ButtonSizeContext.Provider value={undefined}>{children}</ButtonSizeContext.Provider>
+    <LayoutOwnershipReset>
+      <ButtonSizeContext.Provider value={undefined}>{children}</ButtonSizeContext.Provider>
+    </LayoutOwnershipReset>
   );
   if (!theme) return content;
   return (

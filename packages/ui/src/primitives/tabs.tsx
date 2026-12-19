@@ -130,7 +130,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
         'dark:group-data-[variant=line]/tabs-list:data-active:border-transparent',
         'dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent',
         'data-active:bg-[var(--rui-elevated)] data-active:font-medium data-active:text-foreground',
-        'dark:data-active:bg-[var(--rui-component-toggle-pressed-bg)]',
+        'dark:data-active:bg-[var(--rui-component-tabs-active-bg)]',
         [
           // Layout
           'after:absolute after:bg-foreground after:opacity-0 after:transition-opacity',

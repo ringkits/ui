@@ -1,36 +1,52 @@
 import * as React from 'react';
+import {
+  LayoutOwnershipContext,
+  useLayoutOwnership,
+  warnLayoutMisuse,
+} from '../lib/layout-context.js';
 import { cn } from '../lib/utils.js';
 import { panelSurfaceClassName } from '../recipes/index.js';
+
+const CARD_OWNERSHIP = { insetOwner: null, borderedSurface: 'Card' } as const;
 
 function Card({
   className,
   size = 'default',
   ...props
 }: React.ComponentProps<'div'> & { size?: 'default' | 'sm' }) {
+  const parent = useLayoutOwnership();
+  if (parent.borderedSurface === 'Card') {
+    warnLayoutMisuse(
+      'nested-card',
+      'Avoid nesting <Card> inside another <Card>. Use flat sections or <Separator> inside <CardContent> instead.',
+    );
+  }
   return (
-    <div
-      data-slot="card"
-      data-size={size}
-      className={cn(
-        [
-          // Layout
-          'group/card flex flex-col',
-          // Spacing
-          'gap-0',
-          // Layout
-          'overflow-hidden',
-          // Surface
-          'rounded-[var(--rui-component-card-radius)]',
-          panelSurfaceClassName,
-          // Typography
-          'text-sm',
-          // Child and composition rules
-          '[&>[data-slot=card-header]:not(.border-b):has(+[data-slot=card-content])]:pb-0 [&>[data-slot=card-header]:not(.border-b)+[data-slot=card-content]]:pt-[var(--rui-component-card-text-gap)]',
-        ],
-        className,
-      )}
-      {...props}
-    />
+    <LayoutOwnershipContext.Provider value={CARD_OWNERSHIP}>
+      <div
+        data-slot="card"
+        data-size={size}
+        className={cn(
+          [
+            // Layout
+            'group/card flex flex-col',
+            // Spacing
+            'gap-0',
+            // Layout
+            'overflow-hidden',
+            // Surface
+            'rounded-[var(--rui-component-card-radius)]',
+            panelSurfaceClassName,
+            // Typography
+            'text-sm',
+            // Child and composition rules
+            '[&>[data-slot=card-header]:not(.border-b):has(+[data-slot=card-content])]:pb-0 [&>[data-slot=card-header]:not(.border-b)+[data-slot=card-content]]:pt-[var(--rui-component-card-text-gap)]',
+          ],
+          className,
+        )}
+        {...props}
+      />
+    </LayoutOwnershipContext.Provider>
   );
 }
 
@@ -86,15 +102,31 @@ function CardAction({ className, ...props }: React.ComponentProps<'div'>) {
 }
 
 function CardContent({ className, ...props }: React.ComponentProps<'div'>) {
+  const parent = useLayoutOwnership();
+  const duplicateInset = parent.insetOwner === 'CardContent';
+  if (duplicateInset) {
+    warnLayoutMisuse(
+      'nested-card-content',
+      '<CardContent> cannot be nested inside another <CardContent>. Remove the inner <CardContent> to avoid double padding.',
+    );
+  }
   return (
-    <div
-      data-slot="card-content"
-      className={cn(
-        'px-[var(--rui-component-card-padding-x)] py-[var(--rui-component-card-padding-y)]',
-        className,
-      )}
-      {...props}
-    />
+    <LayoutOwnershipContext.Provider
+      value={{
+        borderedSurface: parent.borderedSurface ?? 'Card',
+        insetOwner: 'CardContent',
+      }}
+    >
+      <div
+        data-slot="card-content"
+        className={cn(
+          !duplicateInset &&
+            'px-[var(--rui-component-card-padding-x)] py-[var(--rui-component-card-padding-y)]',
+          className,
+        )}
+        {...props}
+      />
+    </LayoutOwnershipContext.Provider>
   );
 }
 

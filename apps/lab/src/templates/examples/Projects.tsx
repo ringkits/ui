@@ -123,16 +123,17 @@ export function ProjectsExample() {
   }
   return (
     <>
-      <Page
-        inset
-        title="项目任务"
-        actions={
-          <Button onClick={() => setCreating(true)}>
-            <Plus />
-            新建任务
-          </Button>
-        }
-      >
+      <Page inset>
+        <Page.Header
+          title="项目任务"
+          actions={
+            <Button onClick={() => setCreating(true)}>
+              <Plus />
+              新建任务
+            </Button>
+          }
+        />
+        <Page.Content>
         <Inline className="justify-between">
           <Inline>
             <Badge variant="outline">迭代 06</Badge>
@@ -228,6 +229,7 @@ export function ProjectsExample() {
             }}
           />
         )}
+        </Page.Content>
       </Page>
       <Dialog open={creating} onOpenChange={setCreating}>
         <DialogContent>

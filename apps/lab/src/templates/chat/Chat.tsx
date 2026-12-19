@@ -101,8 +101,10 @@ export function Chat() {
     setDraft('');
   }
   return (
-    <Page inset title="本地助手" description="预设回复 · 无模型连接">
-      <div className="grid min-w-0 gap-5 md:grid-cols-[var(--rui-sidebar-width)_minmax(0,1fr)]">
+    <Page inset>
+      <Page.Header title="本地助手" description="预设回复 · 无模型连接" />
+      <Page.Content>
+        <div className="grid min-w-0 gap-5 md:grid-cols-[var(--rui-sidebar-width)_minmax(0,1fr)]">
         <Stack gap="small" className="md:border-r md:pr-4">
           <Inline className="justify-between">
             <Text variant="interface">对话历史</Text>
@@ -251,7 +253,8 @@ export function Chat() {
             </ActionLink>
           )}
         </Stack>
-      </div>
+        </div>
+      </Page.Content>
     </Page>
   );
 }

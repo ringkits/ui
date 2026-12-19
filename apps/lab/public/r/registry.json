@@ -1335,6 +1335,7 @@
         "@ringkits/field",
         "@ringkits/ring-recipes",
         "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
         "@ringkits/shared"
       ]
     },

@@ -35,19 +35,22 @@ export function Schedule() {
   const [view, setView] = useState<SchedulerView>('week');
   const [events, setEvents] = useStoredExample('ring-workspace-schedule-v1', initial, valid);
   return (
-    <Page inset title="排程" description="时间按本机时区显示">
-      <Scheduler
-        label="工作区排程"
-        timeZone="local"
-        events={events}
-        date={date}
-        view={view}
-        onDateChange={setDate}
-        onViewChange={setView}
-        onEventChange={({ event }) =>
-          setEvents((current) => current.map((item) => (item.id === event.id ? event : item)))
-        }
-      />
+    <Page inset>
+      <Page.Header title="排程" description="时间按本机时区显示" />
+      <Page.Content>
+        <Scheduler
+          label="工作区排程"
+          timeZone="local"
+          events={events}
+          date={date}
+          view={view}
+          onDateChange={setDate}
+          onViewChange={setView}
+          onEventChange={({ event }) =>
+            setEvents((current) => current.map((item) => (item.id === event.id ? event : item)))
+          }
+        />
+      </Page.Content>
     </Page>
   );
 }

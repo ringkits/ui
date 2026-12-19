@@ -75,3 +75,58 @@ for (const [width, theme] of [
     expect(errors).toEqual([]);
   });
 }
+
+test('sidebar content aligns and the overview previews primary colors in place', async ({ page }) => {
+  await page.setViewportSize({ width: 1390, height: 845 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/templates/components');
+  const nav = page.getByRole('navigation', { name: '应用导航' });
+  const brand = page.getByRole('heading', { name: 'Ring UI 工作台' });
+  const label = nav.getByText('运营', { exact: true });
+  const icon = nav.getByRole('link', { name: '工作台总览' }).locator('svg');
+  await expect(icon).toBeVisible();
+  const inset = await label.evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return range.getBoundingClientRect().left;
+  });
+  for (const item of [brand, icon]) {
+    expect((await item.boundingBox())!.x).toBeCloseTo(inset, 0);
+  }
+
+  const search = page.getByRole('textbox', { name: '筛选组件' });
+  const button = page.getByRole('button', { name: '主题编辑', exact: true });
+  await button.click();
+  const editor = page.getByRole('complementary', { name: '主题编辑' });
+  await expect(editor).toBeVisible();
+  await expect(editor.getByRole('button', { name: '选择预览组件' })).toHaveCount(0);
+  const field = (await search.boundingBox())!;
+  expect((await editor.boundingBox())!.x).toBeGreaterThan(field.x + field.width);
+
+  const pressed = page.locator(
+    ':is([data-overview-item="toggle"],[data-overview-item="toggle-group"],[data-overview-item="toolbar"]) button[aria-pressed=true]',
+  );
+  await expect(pressed).toHaveCount(3);
+  for (const scheme of ['浅色', '深色']) {
+    await editor.getByRole('button', { name: scheme, exact: true }).click();
+    const styles = [];
+    for (const color of ['蓝色', '玫红']) {
+      await editor.getByRole('combobox', { name: '主色', exact: true }).click();
+      await page.getByRole('option', { name: color, exact: true }).click();
+      const states = await pressed.evaluateAll((items) =>
+        items.map((item) => {
+          const style = getComputedStyle(item);
+          return [style.color, style.backgroundColor, style.borderColor];
+        }),
+      );
+      expect(states).toEqual([states[0], states[0], states[0]]);
+      styles.push(states[0]);
+    }
+    for (const [i, value] of styles[0].entries()) expect(styles[1][i]).not.toBe(value);
+  }
+  await pressed.last().click();
+  await expect(pressed).toHaveCount(2);
+  await button.click();
+  await expect(editor).toBeHidden();
+  await expect(pressed).toHaveCount(2);
+});

@@ -543,7 +543,8 @@
         "--rui-component-button-outline-border",
         "--rui-component-button-outline-fg",
         "--rui-component-toggle-pressed-bg",
-        "--rui-component-toggle-pressed-edge"
+        "--rui-component-toggle-pressed-edge",
+        "--rui-component-toggle-pressed-fg"
       ],
       "semanticTokens": [
         "--rui-action-font-size",
@@ -687,7 +688,7 @@
     "tabs": {
       "materials": [],
       "componentTokens": [
-        "--rui-component-toggle-pressed-bg"
+        "--rui-component-tabs-active-bg"
       ],
       "semanticTokens": [
         "--rui-action-font-size",
@@ -4500,17 +4501,25 @@
         "name": "DataTable 数据表格"
       }
     ],
-    "--rui-component-toggle-pressed-bg": [
+    "--rui-component-tabs-active-bg": [
       {
         "id": "tabs",
         "name": "Tabs"
-      },
+      }
+    ],
+    "--rui-component-toggle-pressed-bg": [
       {
         "id": "toggle",
         "name": "Toggle"
       }
     ],
     "--rui-component-toggle-pressed-edge": [
+      {
+        "id": "toggle",
+        "name": "Toggle"
+      }
+    ],
+    "--rui-component-toggle-pressed-fg": [
       {
         "id": "toggle",
         "name": "Toggle"

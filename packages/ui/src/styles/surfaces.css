@@ -96,24 +96,18 @@
   ) {
   background-color: var(--rui-color-soft);
 }
+.rui-toggle[data-rui-color] {
+  --rui-component-toggle-pressed-bg: var(--rui-color-soft);
+  --rui-component-toggle-pressed-fg: var(--rui-color-text);
+  --rui-component-toggle-pressed-edge: var(--rui-color-border);
+}
 .rui-toggle[aria-pressed='true'] {
   background-color: var(--rui-component-toggle-pressed-bg);
-  color: var(--rui-text);
-  box-shadow:
-    inset 0 0 0 var(--rui-border-width) var(--rui-component-toggle-pressed-edge),
-    var(--tw-ring-offset-shadow, 0 0 transparent),
-    var(--tw-ring-shadow, 0 0 transparent);
+  color: var(--rui-component-toggle-pressed-fg);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent), var(--tw-ring-shadow, 0 0 transparent);
 }
 .rui-toggle[aria-pressed='true']:not(:focus-visible) {
-  border-color: transparent;
-}
-.rui-toggle[data-rui-color][aria-pressed='true'] {
-  background-color: color-mix(in srgb, var(--rui-color-text) 22%, var(--rui-bg));
-  color: var(--rui-color-text);
-  box-shadow:
-    inset 0 0 0 var(--rui-border-width) var(--rui-color-text),
-    var(--tw-ring-offset-shadow, 0 0 transparent),
-    var(--tw-ring-shadow, 0 0 transparent);
+  border-color: var(--rui-component-toggle-pressed-edge);
 }
 @media (forced-colors: active) {
   .rui-toggle[aria-pressed='true']:not(:focus-visible) {

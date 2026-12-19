@@ -77,7 +77,7 @@ height with utilities.
 | Meaning | Component | Notes |
 | --- | --- | --- |
 | Screen title | `PageHeader title` (renders `Heading level={1} size="page"`) | Once per screen; omit when a pane title already names it |
-| Section title | `Panel title`, `Heading size="section"` | Pane and panel titles |
+| Section title | `Panel.Header title`, `Heading size="section"` | Pane and panel titles |
 | Record / item title | `Heading level={3} size="item"` | List rows, card titles, author names |
 | Body copy | `Text` (variant `body`) | Descriptions, messages, paragraphs |
 | Interface text | `Text variant="interface"` | Labels and short UI strings next to controls |
@@ -96,7 +96,9 @@ Exactly one component supplies each content edge.
 
 - `Stack inset` supplies the edge of a pane body or a page. `Stack` and `Inline` otherwise only
   separate children.
-- A padded `Panel` body supplies its own edge. Do not put `Stack inset` inside it.
+- `Page` and `Panel` use explicit slots only (`Page.Header` / `Page.Content`, `Panel.Header` / `Panel.Content` / `Panel.Footer`). Never pass shortcut `title`/`footer` props to `Page` or `Panel`.
+- A padded `Panel.Content` supplies its own edge. Do not nest `Panel.Content` or `Stack inset` inside it (both runtime context guards and `@ringkits/ui/eslint` reject duplicate insets).
+- `SettingsSection` inside a bordered `Panel` or `Card` defaults to `variant="plain"` automatically when `variant` is omitted.
 - Lists, tables and `Empty` already own their edge: use `Panel flush` and place them directly.
 - `DashboardPanel` header/footer, `WorkspacePane` header/footer, `SettingsRow`, `Item` and table cells
   own their padding.

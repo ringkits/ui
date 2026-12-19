@@ -17,20 +17,25 @@ import { RingThemeProvider, Page, Panel, Button } from '@ringkits/ui/basic';
 export function App() {
   return (
     <RingThemeProvider root mode="system">
-      <Page
-        inset
-        title="消息工作台"
-        description="查询消息、查看上下文并跟进处理。"
-        actions={<Button>新增规则</Button>}
-      >
-        <Panel title="今日待办">…</Panel>
+      <Page inset>
+        <Page.Header
+          title="消息工作台"
+          description="查询消息、查看上下文并跟进处理。"
+          actions={<Button>新增规则</Button>}
+        />
+        <Page.Content>
+          <Panel>
+            <Panel.Header title="今日待办" />
+            <Panel.Content>…</Panel.Content>
+          </Panel>
+        </Page.Content>
       </Page>
     </RingThemeProvider>
   );
 }
 ```
 
-`Page` 统一页头与内容间距；`Panel` 是一个页面分区，`title` 与 `footer` 由它排版。
+`Page` 与 `Panel` 均采用唯一槽位写法：`Page.Header` / `Page.Content` 管理页头与正文间距，`Panel.Header` / `Panel.Content` / `Panel.Footer` 显式区分标题、单层内距与页脚，不提供隐式自动包裹。
 
 ## 2. 表单与筛选
 
@@ -43,26 +48,29 @@ export function Filters() {
   const [query, setQuery] = useState('');
   const [scope, setScope] = useState('');
   return (
-    <Panel title="筛选消息">
-      <Inline align="end">
-        <Field>
-          <FieldLabel htmlFor={id}>消息内容</FieldLabel>
-          <Input id={id} value={query} onChange={(event) => setQuery(event.target.value)} />
-        </Field>
-        <Field>
-          <FieldLabel htmlFor={`${id}-scope`}>范围</FieldLabel>
-          <SelectInput
-            id={`${id}-scope`}
-            value={scope}
-            onValueChange={setScope}
-            options={[
-              { value: '', label: '全部会话' },
-              { value: 'mine', label: '我的会话' },
-            ]}
-          />
-        </Field>
-        <Button>查询</Button>
-      </Inline>
+    <Panel>
+      <Panel.Header title="筛选消息" />
+      <Panel.Content>
+        <Inline align="end">
+          <Field>
+            <FieldLabel htmlFor={id}>消息内容</FieldLabel>
+            <Input id={id} value={query} onChange={(event) => setQuery(event.target.value)} />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor={`${id}-scope`}>范围</FieldLabel>
+            <SelectInput
+              id={`${id}-scope`}
+              value={scope}
+              onValueChange={setScope}
+              options={[
+                { value: '', label: '全部会话' },
+                { value: 'mine', label: '我的会话' },
+              ]}
+            />
+          </Field>
+          <Button>查询</Button>
+        </Inline>
+      </Panel.Content>
     </Panel>
   );
 }
@@ -79,26 +87,29 @@ import { Panel, ItemGroup, Item, ItemContent, Heading, Text, Empty, EmptyHeader,
 
 export function Records({ items }: { items: { id: string; name: string; summary: string }[] }) {
   return (
-    <Panel title="消息记录" flush>
-      {items.length ? (
-        <ItemGroup>
-          {items.map((item) => (
-            <Item key={item.id}>
-              <ItemContent>
-                <Heading level={3} size="item">{item.name}</Heading>
-                <Text>{item.summary}</Text>
-              </ItemContent>
-            </Item>
-          ))}
-        </ItemGroup>
-      ) : (
-        <Empty>
-          <EmptyHeader>
-            <EmptyTitle>没有匹配的消息</EmptyTitle>
-            <EmptyDescription>调整筛选条件后再试。</EmptyDescription>
-          </EmptyHeader>
-        </Empty>
-      )}
+    <Panel flush>
+      <Panel.Header title="消息记录" />
+      <Panel.Content>
+        {items.length ? (
+          <ItemGroup>
+            {items.map((item) => (
+              <Item key={item.id}>
+                <ItemContent>
+                  <Heading level={3} size="item">{item.name}</Heading>
+                  <Text>{item.summary}</Text>
+                </ItemContent>
+              </Item>
+            ))}
+          </ItemGroup>
+        ) : (
+          <Empty>
+            <EmptyHeader>
+              <EmptyTitle>没有匹配的消息</EmptyTitle>
+              <EmptyDescription>调整筛选条件后再试。</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        )}
+      </Panel.Content>
     </Panel>
   );
 }

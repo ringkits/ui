@@ -172,32 +172,33 @@ export function AnalyticsExample() {
   const selected = rows.find((row) => row.channel === detail);
   return (
     <>
-      <Page
-        inset
-        title={view === 'channels' ? '获客渠道' : '产品分析'}
-        description={`${dateLabels[0]} — ${dateLabels.at(-1)}`}
-        actions={
-          <Button
-            variant="outline"
-            onClick={() =>
-              downloadCsv('channel-analysis.csv', [
-                ['渠道', '访问量', '注册数', '转化率', '付费订阅数', '收入'],
-                ...rows.map((row) => [
-                  row.channel,
-                  row.visitors,
-                  row.signups,
-                  row.conversion.toFixed(2),
-                  row.paid,
-                  row.revenue,
-                ]),
-              ])
-            }
-          >
-            <Download />
-            导出渠道汇总
-          </Button>
-        }
-      >
+      <Page inset>
+        <Page.Header
+          title={view === 'channels' ? '获客渠道' : '产品分析'}
+          description={`${dateLabels[0]} — ${dateLabels.at(-1)}`}
+          actions={
+            <Button
+              variant="outline"
+              onClick={() =>
+                downloadCsv('channel-analysis.csv', [
+                  ['渠道', '访问量', '注册数', '转化率', '付费订阅数', '收入'],
+                  ...rows.map((row) => [
+                    row.channel,
+                    row.visitors,
+                    row.signups,
+                    row.conversion.toFixed(2),
+                    row.paid,
+                    row.revenue,
+                  ]),
+                ])
+              }
+            >
+              <Download />
+              导出渠道汇总
+            </Button>
+          }
+        />
+        <Page.Content>
         <Inline>
           <SelectInput
             aria-label="分析时间范围"
@@ -242,70 +243,80 @@ export function AnalyticsExample() {
         />
         {view === 'trends' && (
           <Grid minColumnWidth="sm">
-            <Panel title="变化趋势">
-              <Tabs value={metric} onValueChange={(value) => setMetric(value as Metric)}>
-                <TabsList aria-label="分析指标">
-                  {Object.entries(metricNames).map(([key, label]) => (
-                    <TabsTrigger key={key} value={key}>
-                      {label}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-                <TabsContent value={metric}>
-                  <Chart
-                    label={`${metricNames[metric]}趋势`}
-                    data={chart}
-                    series={[
-                      { key: 'current', label: '当前周期' },
-                      ...(compare
-                        ? [{ key: 'previous', label: '上一周期', tone: 'muted' as const }]
-                        : []),
-                    ]}
-                    formatValue={metric === 'revenue' ? currency : count}
-                  />
-                </TabsContent>
-              </Tabs>
-            </Panel>
-            <Panel title="注册与付费漏斗">
-              <Stack gap="section">
-                {[
-                  { label: '访问产品', value: visits },
-                  { label: '完成注册', value: registrations },
-                  { label: '订阅付费', value: paid },
-                ].map((step) => (
-                  <Stack key={step.label} gap="small">
-                    <Inline className="justify-between">
-                      <Text variant="interface">{step.label}</Text>
-                      <Text className="font-medium tabular-nums">{count(step.value)}</Text>
-                    </Inline>
-                    <Progress
-                      value={(step.value / Math.max(1, visits)) * 100}
-                      aria-label={step.label}
+            <Panel>
+              <Panel.Header title="变化趋势" />
+              <Panel.Content>
+                <Tabs value={metric} onValueChange={(value) => setMetric(value as Metric)}>
+                  <TabsList aria-label="分析指标">
+                    {Object.entries(metricNames).map(([key, label]) => (
+                      <TabsTrigger key={key} value={key}>
+                        {label}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                  <TabsContent value={metric}>
+                    <Chart
+                      label={`${metricNames[metric]}趋势`}
+                      data={chart}
+                      series={[
+                        { key: 'current', label: '当前周期' },
+                        ...(compare
+                          ? [{ key: 'previous', label: '上一周期', tone: 'muted' as const }]
+                          : []),
+                      ]}
+                      formatValue={metric === 'revenue' ? currency : count}
                     />
-                    <Text variant="caption" tone="muted">
-                      占访问量 {((step.value / Math.max(1, visits)) * 100).toFixed(2)}%
-                    </Text>
-                  </Stack>
-                ))}
-                <Text variant="caption" tone="muted">
-                  按事件次数统计，不按用户去重；仅对比同一周期，不作跨周期归因。
-                </Text>
-              </Stack>
+                  </TabsContent>
+                </Tabs>
+              </Panel.Content>
+            </Panel>
+            <Panel>
+              <Panel.Header title="注册与付费漏斗" />
+              <Panel.Content>
+                <Stack gap="section">
+                  {[
+                    { label: '访问产品', value: visits },
+                    { label: '完成注册', value: registrations },
+                    { label: '订阅付费', value: paid },
+                  ].map((step) => (
+                    <Stack key={step.label} gap="small">
+                      <Inline className="justify-between">
+                        <Text variant="interface">{step.label}</Text>
+                        <Text className="font-medium tabular-nums">{count(step.value)}</Text>
+                      </Inline>
+                      <Progress
+                        value={(step.value / Math.max(1, visits)) * 100}
+                        aria-label={step.label}
+                      />
+                      <Text variant="caption" tone="muted">
+                        占访问量 {((step.value / Math.max(1, visits)) * 100).toFixed(2)}%
+                      </Text>
+                    </Stack>
+                  ))}
+                  <Text variant="caption" tone="muted">
+                    按事件次数统计，不按用户去重；仅对比同一周期，不作跨周期归因。
+                  </Text>
+                </Stack>
+              </Panel.Content>
             </Panel>
           </Grid>
         )}
-        <Panel title="渠道表现">
-          <DataTable
-            data={rows}
-            columns={columns}
-            getRowId={(row) => row.channel}
-            caption="渠道分析汇总"
-            selectable={false}
-            pageSize={5}
-            searchPlaceholder="搜索渠道…"
-            defaultSorting={[{ id: 'visitors', desc: true }]}
-          />
+        <Panel>
+          <Panel.Header title="渠道表现" />
+          <Panel.Content>
+            <DataTable
+              data={rows}
+              columns={columns}
+              getRowId={(row) => row.channel}
+              caption="渠道分析汇总"
+              selectable={false}
+              pageSize={5}
+              searchPlaceholder="搜索渠道…"
+              defaultSorting={[{ id: 'visitors', desc: true }]}
+            />
+          </Panel.Content>
         </Panel>
+        </Page.Content>
       </Page>
       <Drawer
         open={Boolean(selected)}

@@ -251,20 +251,22 @@ function CustomersPage() {
   const visible = customers.filter((customer) => status === 'all' || customer.status === status);
   const active = visible.find((customer) => customer.id === selected);
   return (
-    <Page
-      title="客户"
-      actions={
-        <SelectInput
-          aria-label="客户状态"
-          value={status}
-          onValueChange={setStatus}
-          options={[
-            { value: 'all', label: '全部状态' },
-            ...['活跃', '试用', '流失'].map((value) => ({ value, label: value })),
-          ]}
-        />
-      }
-    >
+    <Page>
+      <Page.Header
+        title="客户"
+        actions={
+          <SelectInput
+            aria-label="客户状态"
+            value={status}
+            onValueChange={setStatus}
+            options={[
+              { value: 'all', label: '全部状态' },
+              ...['活跃', '试用', '流失'].map((value) => ({ value, label: value })),
+            ]}
+          />
+        }
+      />
+      <Page.Content>
       <DataTable<Customer>
         caption="客户目录"
         searchPlaceholder="搜索客户、负责人或方案…"
@@ -299,6 +301,7 @@ function CustomersPage() {
           </dl>
         </section>
       )}
+      </Page.Content>
     </Page>
   );
 }

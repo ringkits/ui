@@ -32,18 +32,24 @@ export function CompositionDemo({
   const [searched, setSearched] = useState(false);
   if (thumbnail) {
     return (
-      <Page title="消息工作台" inset>
-        <Panel title="消息记录">
-          <ItemGroup>
-            <Item>
-              <ItemContent>接口字段已更新</ItemContent>
-            </Item>
-            <ItemSeparator />
-            <Item>
-              <ItemContent>发布窗口待确认</ItemContent>
-            </Item>
-          </ItemGroup>
-        </Panel>
+      <Page inset>
+        <Page.Header title="消息工作台" />
+        <Page.Content>
+          <Panel flush>
+            <Panel.Header title="消息记录" />
+            <Panel.Content>
+              <ItemGroup>
+                <Item>
+                  <ItemContent>接口字段已更新</ItemContent>
+                </Item>
+                <ItemSeparator />
+                <Item>
+                  <ItemContent>发布窗口待确认</ItemContent>
+                </Item>
+              </ItemGroup>
+            </Panel.Content>
+          </Panel>
+        </Page.Content>
       </Page>
     );
   }
@@ -62,85 +68,100 @@ export function CompositionDemo({
           : undefined
       }
     >
-      <Page inset aria-label="积木组合示例" title="消息工作台" actions={<Button>新增规则</Button>}>
-        <Panel title="筛选消息">
-          <Inline align="end">
-            <Field>
-              <FieldLabel htmlFor={inputId}>消息内容</FieldLabel>
-              <Input
-                id={inputId}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor={`${inputId}-scope`}>范围</FieldLabel>
-              <SelectInput<string>
-                id={`${inputId}-scope`}
-                value={scope}
-                onValueChange={setScope}
-                options={[
-                  { value: '', label: '全部会话' },
-                  { value: 'mine', label: '我的会话' },
-                ]}
-              />
-            </Field>
-            <Button onClick={() => setSearched(true)}>查询</Button>
-          </Inline>
-          {searched && (
-            <Text variant="caption" tone="muted">
-              已应用本地查询：{query || '全部内容'}
-            </Text>
-          )}
-        </Panel>
-        <Grid>
-          <Panel title="消息记录" flush footer={<Button variant="outline">加载更多</Button>}>
-            <ItemGroup>
-              <Item>
-                <ItemContent>
-                  <Inline align="baseline">
-                    <Heading level={3} size="item">
-                      李明
-                    </Heading>
-                    <Text as="span" variant="caption" tone="muted">
-                      14:30
-                    </Text>
-                  </Inline>
-                  <Text>接口字段已更新，请确认客户端兼容性。</Text>
-                  <ItemActions>
-                    <Button variant="outline" size="xs">
-                      查看上下文
-                    </Button>
-                    <Button variant="outline" size="xs">
-                      处理链路
-                    </Button>
-                  </ItemActions>
-                </ItemContent>
-              </Item>
-              <ItemSeparator />
-              <Item>
-                <ItemContent>
-                  <Inline align="baseline">
-                    <Heading level={3} size="item">
-                      王静
-                    </Heading>
-                    <Text as="span" variant="caption" tone="muted">
-                      14:35
-                    </Text>
-                  </Inline>
-                  <Text>图片</Text>
-                </ItemContent>
-              </Item>
-            </ItemGroup>
+      <Page inset aria-label="积木组合示例">
+        <Page.Header title="消息工作台" actions={<Button>新增规则</Button>} />
+        <Page.Content>
+          <Panel>
+            <Panel.Header title="筛选消息" />
+            <Panel.Content>
+              <Inline align="end">
+                <Field>
+                  <FieldLabel htmlFor={inputId}>消息内容</FieldLabel>
+                  <Input
+                    id={inputId}
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor={`${inputId}-scope`}>范围</FieldLabel>
+                  <SelectInput<string>
+                    id={`${inputId}-scope`}
+                    value={scope}
+                    onValueChange={setScope}
+                    options={[
+                      { value: '', label: '全部会话' },
+                      { value: 'mine', label: '我的会话' },
+                    ]}
+                  />
+                </Field>
+                <Button onClick={() => setSearched(true)}>查询</Button>
+              </Inline>
+              {searched && (
+                <Text variant="caption" tone="muted">
+                  已应用本地查询：{query || '全部内容'}
+                </Text>
+              )}
+            </Panel.Content>
           </Panel>
-          <Panel title="最近告警" flush>
-            <Empty>
-              <EmptyHeader>
-                <EmptyTitle>暂无告警</EmptyTitle>
-              </EmptyHeader>
-            </Empty>
-          </Panel>
-        </Grid>
+          <Grid>
+            <Panel flush>
+              <Panel.Header title="消息记录" />
+              <Panel.Content>
+                <ItemGroup>
+                  <Item>
+                    <ItemContent>
+                      <Inline align="baseline">
+                        <Heading level={3} size="item">
+                          李明
+                        </Heading>
+                        <Text as="span" variant="caption" tone="muted">
+                          14:30
+                        </Text>
+                      </Inline>
+                      <Text>接口字段已更新，请确认客户端兼容性。</Text>
+                      <ItemActions>
+                        <Button variant="outline" size="xs">
+                          查看上下文
+                        </Button>
+                        <Button variant="outline" size="xs">
+                          处理链路
+                        </Button>
+                      </ItemActions>
+                    </ItemContent>
+                  </Item>
+                  <ItemSeparator />
+                  <Item>
+                    <ItemContent>
+                      <Inline align="baseline">
+                        <Heading level={3} size="item">
+                          王静
+                        </Heading>
+                        <Text as="span" variant="caption" tone="muted">
+                          14:35
+                        </Text>
+                      </Inline>
+                      <Text>图片</Text>
+                    </ItemContent>
+                  </Item>
+                </ItemGroup>
+              </Panel.Content>
+              <Panel.Footer>
+                <Button variant="outline">加载更多</Button>
+              </Panel.Footer>
+            </Panel>
+            <Panel flush>
+              <Panel.Header title="最近告警" />
+              <Panel.Content>
+                <Empty>
+                  <EmptyHeader>
+                    <EmptyTitle>暂无告警</EmptyTitle>
+                  </EmptyHeader>
+                </Empty>
+              </Panel.Content>
+            </Panel>
+          </Grid>
+        </Page.Content>
       </Page>
     </RingThemeProvider>
   );
@@ -153,45 +174,56 @@ export function PageTabsDemo({
 }: { variant?: 'default' | 'line'; orientation?: 'horizontal' | 'vertical' } = {}) {
   const id = useId();
   const [draft, setDraft] = useState('');
-  const tierDraftId = useId();
   return (
-    <Page inset title="模型权限申请" aria-label="页签页面示例">
-      <Tabs defaultValue="requests" orientation={orientation}>
-        <TabsList variant={variant} aria-label="模型权限管理">
-          <TabsTrigger value="requests">申请记录</TabsTrigger>
-          <TabsTrigger value="tiers">权限档位</TabsTrigger>
-          <TabsTrigger value="history">包含较长名称与完整审批信息的历史申请记录</TabsTrigger>
-          <TabsTrigger value="disabled" disabled>
-            停用功能
-          </TabsTrigger>
-        </TabsList>
-        <TabsContent value="requests" keepMounted>
-          <Panel title="申请记录">
-            <Field>
-              <FieldLabel htmlFor={id}>用途草稿</FieldLabel>
-              <Input id={id} value={draft} onChange={(event) => setDraft(event.target.value)} />
-            </Field>
-          </Panel>
-        </TabsContent>
-        <TabsContent value="tiers">
-          <Panel title="权限档位" flush>
-            <Empty>
-              <EmptyHeader>
-                <EmptyTitle>暂无权限档位</EmptyTitle>
-              </EmptyHeader>
-            </Empty>
-          </Panel>
-        </TabsContent>
-        <TabsContent value="history">
-          <Panel title="历史申请" flush>
-            <Empty>
-              <EmptyHeader>
-                <EmptyTitle>暂无历史申请</EmptyTitle>
-              </EmptyHeader>
-            </Empty>
-          </Panel>
-        </TabsContent>
-      </Tabs>
+    <Page inset aria-label="页签页面示例">
+      <Page.Header title="模型权限申请" />
+      <Page.Content>
+        <Tabs defaultValue="requests" orientation={orientation}>
+          <TabsList variant={variant} aria-label="模型权限管理">
+            <TabsTrigger value="requests">申请记录</TabsTrigger>
+            <TabsTrigger value="tiers">权限档位</TabsTrigger>
+            <TabsTrigger value="history">包含较长名称与完整审批信息的历史申请记录</TabsTrigger>
+            <TabsTrigger value="disabled" disabled>
+              停用功能
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="requests" keepMounted>
+            <Panel>
+              <Panel.Header title="申请记录" />
+              <Panel.Content>
+                <Field>
+                  <FieldLabel htmlFor={id}>用途草稿</FieldLabel>
+                  <Input id={id} value={draft} onChange={(event) => setDraft(event.target.value)} />
+                </Field>
+              </Panel.Content>
+            </Panel>
+          </TabsContent>
+          <TabsContent value="tiers">
+            <Panel flush>
+              <Panel.Header title="权限档位" />
+              <Panel.Content>
+                <Empty>
+                  <EmptyHeader>
+                    <EmptyTitle>暂无权限档位</EmptyTitle>
+                  </EmptyHeader>
+                </Empty>
+              </Panel.Content>
+            </Panel>
+          </TabsContent>
+          <TabsContent value="history">
+            <Panel flush>
+              <Panel.Header title="历史申请" />
+              <Panel.Content>
+                <Empty>
+                  <EmptyHeader>
+                    <EmptyTitle>暂无历史申请</EmptyTitle>
+                  </EmptyHeader>
+                </Empty>
+              </Panel.Content>
+            </Panel>
+          </TabsContent>
+        </Tabs>
+      </Page.Content>
     </Page>
   );
 }
@@ -200,34 +232,41 @@ export function PageTabsDemo({
 export function KnowledgePageDemo() {
   const id = useId();
   return (
-    <Page
-      inset
-      title="知识库"
-      description="检索已发布内容，管理知识来源与审核"
-      aria-label="内容页面示例"
-    >
-      <Panel title="检索知识">
-        <Field>
-          <FieldLabel htmlFor={id}>检索内容</FieldLabel>
-          <Input id={id} />
-        </Field>
-      </Panel>
-      <Grid>
-        <Panel title="内容与审核" flush>
-          <Empty>
-            <EmptyHeader>
-              <EmptyTitle>暂无知识内容</EmptyTitle>
-            </EmptyHeader>
-          </Empty>
+    <Page inset aria-label="内容页面示例">
+      <Page.Header title="知识库" description="检索已发布内容，管理知识来源与审核" />
+      <Page.Content>
+        <Panel>
+          <Panel.Header title="检索知识" />
+          <Panel.Content>
+            <Field>
+              <FieldLabel htmlFor={id}>检索内容</FieldLabel>
+              <Input id={id} />
+            </Field>
+          </Panel.Content>
         </Panel>
-        <Panel title="知识来源" flush>
-          <Empty>
-            <EmptyHeader>
-              <EmptyTitle>暂无知识来源</EmptyTitle>
-            </EmptyHeader>
-          </Empty>
-        </Panel>
-      </Grid>
+        <Grid>
+          <Panel flush>
+            <Panel.Header title="内容与审核" />
+            <Panel.Content>
+              <Empty>
+                <EmptyHeader>
+                  <EmptyTitle>暂无知识内容</EmptyTitle>
+                </EmptyHeader>
+              </Empty>
+            </Panel.Content>
+          </Panel>
+          <Panel flush>
+            <Panel.Header title="知识来源" />
+            <Panel.Content>
+              <Empty>
+                <EmptyHeader>
+                  <EmptyTitle>暂无知识来源</EmptyTitle>
+                </EmptyHeader>
+              </Empty>
+            </Panel.Content>
+          </Panel>
+        </Grid>
+      </Page.Content>
     </Page>
   );
 }
@@ -394,17 +433,22 @@ export function DashboardDemo({
       >
         {thumbnail ? (
           <Page inset>
-            <Panel title="最近申请">
-              <ItemGroup>
-                <Item>
-                  <ItemContent>发布权限 · 待审核</ItemContent>
-                </Item>
-                <ItemSeparator />
-                <Item>
-                  <ItemContent>只读访问 · 已批准</ItemContent>
-                </Item>
-              </ItemGroup>
-            </Panel>
+            <Page.Content>
+              <Panel flush>
+                <Panel.Header title="最近申请" />
+                <Panel.Content>
+                  <ItemGroup>
+                    <Item>
+                      <ItemContent>发布权限 · 待审核</ItemContent>
+                    </Item>
+                    <ItemSeparator />
+                    <Item>
+                      <ItemContent>只读访问 · 已批准</ItemContent>
+                    </Item>
+                  </ItemGroup>
+                </Panel.Content>
+              </Panel>
+            </Page.Content>
           </Page>
         ) : (
           <RegionPageDemo page={page} />

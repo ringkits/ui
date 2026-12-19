@@ -17,12 +17,13 @@ The application owns content, routes, business state, and commands. Ordinary scr
    - Ordinary page shell: [references/layouts/page.md](references/layouts/page.md).
 2. **Look up existing components before building anything**: check the auto-generated 97-component index in [references/components.md](references/components.md) and composition rules in [references/design-contract.md](references/design-contract.md).
 3. **Use only verified tokens**: if you ever touch `--rui-*` tokens, consult the auto-generated whitelist in [references/tokens.md](references/tokens.md).
-4. **Let the toolchain guard you**: run `tsc --noEmit` (catches invalid `Page`/`Panel` prop combinations like `actions` without `title`) and enable `@ringkits/ui/eslint` (`configs.recommended`) in consumer projects to catch bare HTML controls, unknown `--rui-*` tokens, and Radix `asChild`.
+4. **Let the toolchain guard you**: run `tsc --noEmit` (enforces pure-slot `Page`/`Panel` composition with zero implicit wrappers) and enable `@ringkits/ui/eslint` (`configs.recommended`) in consumer projects to catch bare HTML controls, unknown `--rui-*` tokens, Radix `asChild`, and redundant layout nesting (`Panel.Content` inside `Panel.Content`, `Stack inset` inside padded `Panel.Content`/`CardContent`, nested `Panel`/`Card`, or `DashboardBody` inside `DashboardPanel`).
 
 ## Non-negotiable rules
 
 - **Theme root**: import `@ringkits/tokens/css` then `@ringkits/ui/styles.css` once, and wrap the app in `<RingThemeProvider root mode="dark" surfaceStyle="card" density="compact">`. Valid `surfaceStyle` values are `'card'` and `'tactile'`.
 - **Scoped theme**: wrap a subtree in `<Theme>` / `<RingThemeProvider>` for local overrides; portals inherit it automatically.
+- **Pure-slot `Page` and `Panel`**: always compose `<Page>` with `<Page.Header>` + `<Page.Content>`, and `<Panel>` with `<Panel.Header>` + `<Panel.Content>` + `<Panel.Footer>`. Never pass `title`/`description`/`actions`/`footer` directly to `<Page>` or `<Panel>`.
 - **Zero raw layout/type utilities on product UI**: use `Page`, `Panel`, `Stack`, `Inline`, `Grid`, `Heading`, `Text`, and documented props instead of `p-*`, `m-*`, `gap-*`, `text-sm`, or `font-semibold`.
 - **Base UI composition**: use `render={<... />}`, never Radix `asChild`. `SelectInput` uses `onValueChange`.
 - **Library authoring (inside `ring-ui`)**:

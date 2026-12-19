@@ -52,7 +52,9 @@
 }
 .rui-toggle-track[data-indicator] > [aria-pressed='true'] {
   background: transparent;
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent), var(--tw-ring-shadow, 0 0 transparent);
+}
+.rui-toggle-track[data-indicator] > [aria-pressed='true']:not(:focus-visible) {
+  border-color: transparent;
 }
 @media (prefers-reduced-motion: reduce) {
   .rui-toggle-track[data-indicator]::before {

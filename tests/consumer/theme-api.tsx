@@ -102,24 +102,30 @@ export function ThemeApiDemo() {
           }}
         >
           <div data-testid="local-scope">
-            <Panel title="局部主题">
-              <Stack inset>
-                <Button data-testid="local-default">局部默认</Button>
-                <Button data-testid="local-explicit" variant="ghost">
-                  显式 ghost
-                </Button>
-                <SelectInput
-                  aria-label="局部范围"
-                  options={[
-                    { value: 'all', label: '全部会话' },
-                    { value: 'mine', label: '我的会话' },
-                  ]}
-                />
-                <Text>局部作用域只影响子树。</Text>
-              </Stack>
+            <Panel>
+              <Panel.Header title="局部主题" />
+              <Panel.Content>
+                <Stack inset>
+                  <Button data-testid="local-default">局部默认</Button>
+                  <Button data-testid="local-explicit" variant="ghost">
+                    显式 ghost
+                  </Button>
+                  <SelectInput
+                    aria-label="局部范围"
+                    options={[
+                      { value: 'all', label: '全部会话' },
+                      { value: 'mine', label: '我的会话' },
+                    ]}
+                  />
+                  <Text>局部作用域只影响子树。</Text>
+                </Stack>
+              </Panel.Content>
             </Panel>
-            <Panel title="显式内距" flush={false}>
-              <Text>显式 flush 优先于主题默认。</Text>
+            <Panel flush={false}>
+              <Panel.Header title="显式内距" />
+              <Panel.Content>
+                <Text>显式 flush 优先于主题默认。</Text>
+              </Panel.Content>
             </Panel>
           </div>
         </Theme>

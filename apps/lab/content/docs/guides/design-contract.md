@@ -57,7 +57,7 @@
 | 用途 | 写法 | 说明 |
 | --- | --- | --- |
 | 页面主标题 | `PageHeader title` 或 `Heading level={1} size="page"` | 每页只出现一次；外层工作区已有标题时可省去 |
-| 分区标题 | `Panel title` 或 `Heading size="section"` | 面板与分组区域标题 |
+| 分区标题 | `Panel.Header title` 或 `Heading size="section"` | 面板与分组区域标题 |
 | 列表与条目名称 | `Heading level={3} size="item"` | 条目标题、卡片小标题 |
 | 普通正文 | `Text`（默认 `body`） | 段落、说明、正文消息 |
 | 控件旁标签 | `Text variant="interface"` | 与控件并排的简短文字 |
@@ -70,8 +70,9 @@
 每个方向的留白只由一个组件负责，避免内距层层叠加：
 
 - 页面或面板直接放内容时，由 `Stack inset` 或 `Page inset` 负责最外层边距。
-- 带内距的 `Panel.Content`（默认）已拥有边距，内部不要再包一层 `Stack inset`。
-- 表格、列表和 `Empty` 已管理内部留白，请为包裹它们的 `Panel.Content` 加上 `flush`。
+- 带内距的 `Panel.Content`（默认）已拥有边距，内部不要再包一层 `Panel.Content` 或 `Stack inset`（组件运行时与 `@ringkits/ui/eslint` 均会自动拦截重复内距）。
+- 表格、列表和 `Empty` 已管理内部留白，请为包裹它们的 `Panel` 或 `Panel.Content` 加上 `flush`。
+- 放入带边框 `Panel` 或 `Card` 中的 `SettingsSection` 未显式传 `variant` 时，自动切换为 `plain`，避免双层边框。
 - 同组相近元素使用 `Stack gap="small"`，不同大分区之间使用 `Stack gap="section"`。
 
 ## 表单组合

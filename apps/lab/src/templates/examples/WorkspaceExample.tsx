@@ -136,6 +136,8 @@ export function WorkspaceExample() {
   const [componentsOpen, setComponentsOpen] = useState(false);
   const [previewComponent, setPreviewComponent] = useState<string | null>(null);
   const editing = draft !== null;
+  const overview = matches('/components');
+  const preview = editing && !overview ? previewComponent : null;
   const activeScheme = editing
     ? previewMode
     : prefs.theme === 'system'
@@ -213,18 +215,18 @@ export function WorkspaceExample() {
             <div
               className={
                 editing
-                  ? 'grid min-w-0 lg:grid-cols-[var(--rui-inspector-width)_minmax(0,1fr)]'
+                  ? 'grid min-w-0 lg:grid-cols-[minmax(0,1fr)_var(--rui-inspector-width)]'
                   : 'min-w-0'
               }
             >
               {draft && (
                 <aside
                   aria-label="主题编辑"
-                  className="rui-surface-enter min-w-0 border-b bg-card lg:sticky lg:top-0 lg:flex lg:h-[calc(100dvh-var(--rui-titlebar-height))] lg:flex-col lg:overflow-hidden lg:border-r lg:border-b-0"
+                  className="rui-surface-enter min-w-0 border-b bg-card lg:sticky lg:top-0 lg:order-last lg:flex lg:h-[calc(100dvh-var(--rui-titlebar-height))] lg:flex-col lg:overflow-hidden lg:border-b-0 lg:border-l"
                 >
                   <ThemeEditor
-                    onComponents={() => setComponentsOpen(true)}
-                    componentPreview={previewComponent !== null}
+                    onComponents={overview ? undefined : () => setComponentsOpen(true)}
+                    componentPreview={preview !== null}
                     onApplication={() => setPreviewComponent(null)}
                     theme={draft}
                     scheme={previewMode}
@@ -238,12 +240,12 @@ export function WorkspaceExample() {
                   />
                 </aside>
               )}
-              <div className="min-w-0" hidden={editing && previewComponent !== null}>
+              <div className="min-w-0" hidden={preview !== null}>
                 <Outlet />
               </div>
-              {editing && previewComponent && (
+              {preview && (
                 <ThemeComponentPreview
-                  id={previewComponent}
+                  id={preview}
                   onBack={() => setPreviewComponent(null)}
                   onChoose={() => setComponentsOpen(true)}
                 />
@@ -262,7 +264,7 @@ export function WorkspaceExample() {
             navigate(command.id);
           }}
         />
-        {editing && (
+        {editing && !overview && (
           <ApplicationSearch
             title="选择预览组件"
             description={`共 ${previewCount} 个组件`}
