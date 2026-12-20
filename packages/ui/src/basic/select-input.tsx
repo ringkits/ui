@@ -141,7 +141,8 @@ export function SelectInput<Value extends string | number = string>({
                 aria-label={filterLabel}
                 placeholder={filterLabel}
                 value={query}
-                controlSize="sm"
+                size="sm"
+                className="rounded-[var(--rui-component-menu-item-radius)]"
                 onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={(event) => {
                   if (

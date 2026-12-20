@@ -87,15 +87,16 @@ height with utilities.
 
 `Heading level` is document semantics, `size` is visual weight; choose them independently. Use
 `as="span"` for inline text inside `Inline`. Headings and text have no browser margins and wrap
-completely by default (`wrap="normal"`); pass `wrap="nowrap"` for short badges/tokens that must not
-split mid-word inside tight flex rows, or `wrap="truncate"` for single-line ellipsis while
-preserving access to full content. Code keeps the shared monospace font.
+completely by default (`wrap="normal"`); pass `wrap="nowrap"` (includes `shrink-0`) only for short
+badges/tokens that must not split mid-word inside tight flex rows, or `wrap="truncate"` for
+single-line ellipsis while preserving access to full content. Code keeps the shared monospace font.
 
 ## Overlay sizing and scroll containment
 
-- `DialogContent` supports `size="sm" | "md" | "lg" | "xl" | "full"` (default `sm`; `variant="compact"` defaults to `md`) backed by `--container-*` tokens and clamps viewport height automatically (`max-h-[calc(100dvh-var(--rui-space-8))]`). Place tall or wide content (`<pre>`, `CodeBlock`, `DataTable`, long forms) inside `DialogBody` so `DialogHeader` and `DialogFooter` stay pinned while only the body scrolls.
-- `DrawerContent` supports `size="sm" | "md" | "lg" | "xl"` (default `sm`) and `DrawerBody` for internal scrolling without hand-rolled `.dialog-wide` or `.drawer-panel` CSS overrides.
-- Avoid rendering `DataTable` inside a default `size="sm"` `DialogContent` or `DrawerContent` (both runtime dev warnings and `@ringkits/ui/eslint` `ring-ui/no-narrow-overlay-table` flag it); choose `size="lg"` or `size="xl"`.
+- `DialogContent` supports `size="sm" | "md" | "lg" | "xl" | "full"` (default `sm`; `variant="compact"` defaults to `md`) clamped to `min(calc(100% - var(--rui-space-8)), var(--rui-container-*))` (and full viewport minus gutter for `full`) plus automatic viewport height clamping (`max-h-[calc(100dvh-var(--rui-space-8))]`). Place tall or wide content (`<pre>`, `CodeBlock`, `DataTable`, long forms) inside `DialogBody` so `DialogHeader` and `DialogFooter` stay pinned while only the body scrolls with keyboard focus support (`tabIndex={0}`, `rui-scroll-focus`).
+- `DrawerContent` supports `size="sm" | "md" | "lg" | "xl"` (default `sm`) for `left`/`right` drawers, automatic viewport height clamping for `top`/`bottom` drawers, and `DrawerBody` for internal scrolling without hand-rolled `.dialog-wide` or `.drawer-panel` CSS overrides.
+- Both `DialogBody` and `DrawerBody` own content padding when `flush` is false (so nested `<Stack inset>` is neutralized automatically). Pass `flush` for full-bleed tables or code blocks.
+- Avoid rendering `DataTable` inside a narrow `size="sm"` `DialogContent` or left/right `DrawerContent` (both runtime dev warnings and `@ringkits/ui/eslint` `ring-ui/no-narrow-overlay-table` flag it; full-width `top`/`bottom` drawers are exempt); choose `size="lg"` or `size="xl"`.
 
 ## Inset ownership
 
@@ -136,6 +137,17 @@ the form DOM must remain present. Theme overrides use the same public spacing ro
 - A form in a dashboard belongs in the `inspector` slot or a `Dialog`, not in a floating card.
 - Preserve drafts on failed submit and Chinese IME composition; `SelectInput` uses
   `onValueChange`.
+
+## Control sizing, variants and toolbar status
+
+- **Unified `size` scale**: `Button`, `Input`, `InputGroup`, `SelectTrigger`, `SelectInput`, `Combobox`, `NumberField`, `PasswordInput`, `InputMask`, `DatePicker`, `Cascader` and `TreeSelect` share one `size` prop (`xs` 24px / `sm` 28px / `default` 32px / `lg` 36px in compact density; `Button` also has `xl` 48px). `TabsList`, `Menubar` and `Toolbar` align to the same track so adjacent controls share one height without page CSS overrides.
+- **Single primary color channel**: `Button` exposes six variants (`default`, `secondary`, `outline`, `ghost`, `destructive`, `link`). Brand accent is controlled solely by `RingThemeProvider` `colors.primary` — never mix a second brand color into tags, source badges or mode chips alongside the primary CTA.
+- **Border and variant boundaries**:
+  - `outline` / `secondary`: standalone page/form triggers, secondary actions and buttons aligned next to inputs.
+  - `ghost`: only inside an enclosing chrome container (navbar icon slots, `Toolbar`, `InputGroup`, list row end actions, dialog/drawer close buttons). Never drop a lone `ghost` button onto open canvas as a primary trigger.
+  - `link`: inline inside prose or helper copy only; never mix beside bordered toolbar buttons.
+- **Toolbar status items**: `Badge` defaults to `rounded-[var(--rui-radius-xs)]` (`20px`) for read-only metadata beside titles or list rows (pass `shape="pill"` only when an explicit capsule is needed). Do not interleave `20px` read-only `Badge`s with `28px`/`32px` action buttons in a single navbar row; if a status item is interactive or opens a menu (e.g., sync status or online devices), render it as a same-size `Button size="sm" variant="outline"` with a semantic status dot so height, radius and hit area match the toolbar.
+- **Dark surface & border hierarchy**: Dark themes distinguish layers primarily by surface luminance (`sunken` → `bg` → `surface` → `elevated` → `hover` → `active`) rather than bright outlines; resting control borders stay quiet and brighten on hover/focus.
 
 ## Content
 

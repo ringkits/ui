@@ -169,7 +169,7 @@ export function FormDemo({
       )}
       {showScenarioControl && (
         <Collapsible>
-          <CollapsibleTrigger render={<Button size="sm" variant="ghost" />}>
+          <CollapsibleTrigger render={<Button size="sm" variant="outline" />}>
             测试提交结果
           </CollapsibleTrigger>
           <CollapsibleContent className="pt-2">

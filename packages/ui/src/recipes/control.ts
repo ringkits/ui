@@ -23,7 +23,7 @@ export const controlOutlineSurfaceClassName = [
   'border border-[var(--rui-component-button-outline-border)]',
   'bg-[var(--rui-component-button-outline-bg-rest)]',
   'text-[var(--rui-component-button-outline-fg)]',
-  'hover:bg-[var(--rui-component-button-outline-bg-hover)]',
+  'hover:border-[var(--rui-component-button-outline-border-hover)] hover:bg-[var(--rui-component-button-outline-bg-hover)]',
   controlSurfaceElevationClassName,
 ].join(' ');
 

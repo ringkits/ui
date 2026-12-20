@@ -7,6 +7,7 @@ import type { Locale } from 'react-day-picker';
 import { zhCN } from 'react-day-picker/locale';
 import { CalendarGrid } from './date-picker-calendar.js';
 import { Field, FieldDescription, FieldError, FieldLabel } from '../primitives/field.js';
+import type { ControlSize } from '../primitives/input.js';
 import { InputGroup, InputGroupAddon, InputGroupButton } from '../primitives/input-group.js';
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '../primitives/popover.js';
 import { cn } from '../lib/utils.js';
@@ -37,6 +38,7 @@ export interface DateFieldProps {
   name?: string;
   form?: string;
   id?: string;
+  size?: ControlSize;
   className?: string;
   calendarLabel?: string;
   clearLabel?: string;
@@ -159,6 +161,7 @@ export function DateField({
   name,
   form,
   id: suppliedId,
+  size = 'default',
   className,
   calendarLabel = '打开日历',
   clearLabel = '清除日期',
@@ -358,7 +361,7 @@ export function DateField({
     >
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Popover open={isOpen} onOpenChange={updateOpen}>
-        <InputGroup data-slot="input-date" aria-label={label}>
+        <InputGroup data-slot="input-date" size={size} aria-label={label}>
           <div className="flex min-w-0 flex-1 items-center px-2">
             {segmentOrder.map((segment, index) => (
               <React.Fragment key={segment}>

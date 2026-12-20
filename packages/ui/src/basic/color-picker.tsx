@@ -336,7 +336,7 @@ function useColorEditor(props: ColorInputProps) {
 const transparencyClass =
   'bg-[image:repeating-conic-gradient(var(--rui-border)_0_25%,var(--rui-bg)_0_50%)] bg-[length:var(--rui-space-2)_var(--rui-space-2)]';
 const colorSwatchClass =
-  'size-[var(--rui-control-height-xs)] shrink-0 overflow-hidden rounded-[var(--rui-component-input-chip-radius)]!';
+  'size-[calc(var(--rui-component-input-height)-var(--rui-control-inset)*2)]! shrink-0 overflow-hidden rounded-[var(--rui-component-input-chip-radius)]!';
 
 function ColorTextField({
   props,
@@ -359,11 +359,14 @@ function ColorTextField({
     >
       <FieldLabel htmlFor={id}>{props.label}</FieldLabel>
       <InputGroup data-disabled={props.disabled || undefined}>
-        <InputGroupAddon className="p-0 pl-[calc(var(--rui-space-1)-var(--rui-border-width))] has-[>button]:ml-0">
+        <InputGroupAddon className="p-0 pl-[calc(var(--rui-control-inset)-var(--rui-border-width))] has-[>button]:ml-0">
           {pickerButton ?? (
-            <span aria-hidden="true" className={cn(colorSwatchClass, transparencyClass)}>
+            <span
+              aria-hidden="true"
+              className={cn(colorSwatchClass, editor.color.a < 1 && transparencyClass)}
+            >
               <span
-                className="block size-full"
+                className="block size-full rounded-[inherit]"
                 style={{ backgroundColor: formatColor(editor.color, 'rgb', true) }}
               />
             </span>
@@ -696,12 +699,12 @@ function ColorPanel({
                 className={cn(
                   'size-6 overflow-hidden rounded-full border border-border outline-none disabled:opacity-[var(--rui-opacity-disabled)]',
                   focusRingClassName,
-                  transparencyClass,
+                  parsed.a < 1 && transparencyClass,
                 )}
                 onClick={() => editor.apply(parsed, true)}
               >
                 <span
-                  className="block size-full"
+                  className="block size-full rounded-[inherit]"
                   style={{ backgroundColor: formatColor(parsed, 'rgb', true) }}
                 />
               </ButtonPrimitive>
@@ -756,7 +759,7 @@ export function ColorPicker({
           type="button"
           size="icon-xs"
           variant="ghost"
-          className={cn(colorSwatchClass, transparencyClass, 'border-0')}
+          className={cn(colorSwatchClass, editor.color.a < 1 && transparencyClass, 'border-0')}
           aria-label="打开颜色选择器"
           disabled={props.disabled}
         />
@@ -764,7 +767,7 @@ export function ColorPicker({
     >
       <span
         aria-hidden="true"
-        className="block size-full"
+        className="block size-full rounded-[inherit]"
         style={{ backgroundColor: formatColor(editor.color, 'rgb', true) }}
       />
     </PopoverTrigger>

@@ -157,11 +157,21 @@
   },
   "radius-track-inset": {
     "$type": "dimension",
-    "$description": "Concentric corner of the selected item inside a segmented track.",
+    "$description": "Concentric corner of the selected item inside a borderless segmented track.",
     "$value": { "value": 5, "unit": "px" },
     "$extensions": {
       "ring": {
         "css": "calc(max(0px, {foundation.radius-track} - {foundation.control-inset}))"
+      }
+    }
+  },
+  "radius-track-bordered-inset": {
+    "$type": "dimension",
+    "$description": "Concentric corner of items inside a bordered track (Toolbar, Menubar) at control-inset + border-width.",
+    "$value": { "value": 4, "unit": "px" },
+    "$extensions": {
+      "ring": {
+        "css": "calc(max(0px, {foundation.radius-track} - {foundation.control-inset} - {foundation.border-width}))"
       }
     }
   },

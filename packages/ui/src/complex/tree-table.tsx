@@ -550,7 +550,7 @@ export function TreeTable<TData>({
                     return (
                       <label
                         key={column.id}
-                        className={`flex items-center gap-2 rounded-md px-1.5 py-1 ${hoverSurfaceSubtleClassName}`}
+                        className={`flex items-center gap-2 rounded-[var(--rui-component-menu-item-radius)] px-1.5 py-1 ${hoverSurfaceSubtleClassName}`}
                       >
                         <Checkbox
                           checked={isVisible}

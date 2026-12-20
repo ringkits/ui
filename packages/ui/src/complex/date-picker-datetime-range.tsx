@@ -12,6 +12,7 @@ import type { DateOrder } from './date-picker-date.js';
 import type { TimePrecision } from './date-picker-time.js';
 import { cn } from '../lib/utils.js';
 import { FieldDescription, FieldError, FieldLegend, FieldSet } from '../primitives/field.js';
+import type { ControlSize } from '../primitives/input.js';
 
 export interface DateTimeRangeValue {
   start: LocalDateTimeValue | null;
@@ -63,6 +64,7 @@ export interface DateTimeRangeFieldProps {
   name?: string;
   form?: string;
   id?: string;
+  size?: ControlSize;
   className?: string;
 }
 
@@ -161,6 +163,7 @@ export function DateTimeRangeField({
   name,
   form,
   id: suppliedId,
+  size = 'default',
   className,
 }: DateTimeRangeFieldProps) {
   const generatedId = React.useId();
@@ -206,6 +209,7 @@ export function DateTimeRangeField({
       <div className="grid min-w-0 gap-[var(--rui-content-gap)] md:grid-cols-2">
         <DateTimeField
           id={`${id}-start`}
+          size={size}
           label={startLabel}
           dateLabel={`${startLabel}${dateLabel}`}
           timeLabel={`${startLabel}${timeLabel}`}
@@ -227,6 +231,7 @@ export function DateTimeRangeField({
         />
         <DateTimeField
           id={`${id}-end`}
+          size={size}
           label={endLabel}
           dateLabel={`${endLabel}${dateLabel}`}
           timeLabel={`${endLabel}${timeLabel}`}

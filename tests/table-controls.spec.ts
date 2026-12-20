@@ -62,7 +62,7 @@ for (const theme of ['light', 'dark']) {
       await expect(page.getByTestId('row-button')).toHaveCSS('padding-left', '8px');
       await expect(page.getByTestId('row-button')).toHaveCSS(
         'font-size',
-        density === 'dense' ? '12px' : '13px',
+        density === 'dense' ? '11px' : '12px',
       );
       const row = await page.getByTestId('action-row').boundingBox();
       expect(row!.height).toBeLessThanOrEqual(

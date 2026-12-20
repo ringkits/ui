@@ -334,7 +334,7 @@ export function TreeItems({
                   // Spacing
                   'gap-1',
                   // Surface
-                  'rounded-sm border-y border-transparent',
+                  'rounded-[var(--rui-radius-surface-inset)] border-y border-transparent',
                   // Spacing
                   'px-1',
                   // Typography

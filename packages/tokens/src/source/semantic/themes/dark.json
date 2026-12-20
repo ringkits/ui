@@ -9,7 +9,7 @@
   },
   "elevated": {
     "$type": "color",
-    "$value": "{palette.neutral28}"
+    "$value": "{palette.neutral33}"
   },
   "hover": {
     "$type": "color",
@@ -17,7 +17,7 @@
   },
   "active": {
     "$type": "color",
-    "$value": "{palette.neutral36}"
+    "$value": "{palette.neutral45}"
   },
   "border": {
     "$type": "color",
@@ -37,7 +37,7 @@
   },
   "text-muted": {
     "$type": "color",
-    "$value": "{palette.neutral143}"
+    "$value": "{palette.neutral150}"
   },
   "primary": {
     "$type": "color",
@@ -162,7 +162,7 @@
   },
   "button-outline-bg-rest": {
     "$type": "color",
-    "$description": "Outline button fill. Dark themes mix the border so the control stays quiet.",
+    "$description": "Outline button fill. Subtle surface lift so dark buttons read as tangible controls instead of hollow wireframes.",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -170,11 +170,11 @@
         1,
         1
       ],
-      "alpha": 0
+      "alpha": 0.035
     },
     "$extensions": {
       "ring": {
-        "css": "color-mix(in srgb, {themes.dark.border} 30%, transparent)"
+        "css": "color-mix(in srgb, {themes.dark.ink} 3.5%, transparent)"
       }
     }
   },
@@ -188,18 +188,18 @@
         1,
         1
       ],
-      "alpha": 0
+      "alpha": 0.07
     },
     "$extensions": {
       "ring": {
-        "css": "color-mix(in srgb, {themes.dark.border} 50%, transparent)"
+        "css": "color-mix(in srgb, {themes.dark.ink} 7%, transparent)"
       }
     }
   },
   "button-outline-bg-expanded": {
     "$type": "color",
     "$description": "Outline button fill while its popup is open.",
-    "$value": "{themes.dark.surface}"
+    "$value": "{themes.dark.hover}"
   },
   "button-ghost-bg-rest": {
     "$type": "color",
@@ -449,11 +449,28 @@
         1,
         1
       ],
-      "alpha": 0.28
+      "alpha": 0.15
     },
     "$extensions": {
       "ring": {
-        "css": "color-mix(in srgb, {themes.dark.ink} 28.000000000000004%, transparent)"
+        "css": "color-mix(in srgb, {themes.dark.ink} 15%, transparent)"
+      }
+    }
+  },
+  "border-control-hover": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        1,
+        1
+      ],
+      "alpha": 0.22
+    },
+    "$extensions": {
+      "ring": {
+        "css": "color-mix(in srgb, {themes.dark.ink} 22%, transparent)"
       }
     }
   },
@@ -466,11 +483,11 @@
         1,
         1
       ],
-      "alpha": 0.08
+      "alpha": 0.07
     },
     "$extensions": {
       "ring": {
-        "css": "color-mix(in srgb, {themes.dark.ink} 8%, transparent)"
+        "css": "color-mix(in srgb, {themes.dark.ink} 7%, transparent)"
       }
     }
   },
@@ -624,7 +641,7 @@
             1,
             1
           ],
-          "alpha": 0.08
+          "alpha": 0.04
         },
         "offsetX": {
           "value": 0,
@@ -818,7 +835,7 @@
     "$type": "shadow",
     "$value": [
       {
-        "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.22 },
+        "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.14 },
         "offsetX": { "value": 0, "unit": "px" },
         "offsetY": { "value": 1, "unit": "px" },
         "blur": { "value": 0, "unit": "px" },
@@ -853,7 +870,7 @@
     "$type": "shadow",
     "$value": [
       {
-        "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.08 },
+        "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.04 },
         "offsetX": { "value": 0, "unit": "px" },
         "offsetY": { "value": 1, "unit": "px" },
         "blur": { "value": 0, "unit": "px" },

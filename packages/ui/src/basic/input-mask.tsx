@@ -1,7 +1,7 @@
 import { HiddenInput } from '../primitives/form-input.js';
 import * as React from 'react';
 import { Field, FieldDescription, FieldError, FieldLabel } from '../primitives/field.js';
-import { Input } from '../primitives/input.js';
+import { Input, type ControlSize } from '../primitives/input.js';
 
 export type InputMaskIncompleteBehavior = 'allow' | 'clear' | 'restore';
 export type InputMaskDefinitions = Readonly<Record<string, RegExp>>;
@@ -25,6 +25,7 @@ export interface InputMaskProps
   label: string;
   description?: React.ReactNode;
   error?: React.ReactNode;
+  size?: ControlSize;
   inputClassName?: string;
 }
 
@@ -173,6 +174,7 @@ export const InputMask = React.forwardRef<HTMLInputElement, InputMaskProps>(func
     disabled,
     readOnly,
     required,
+    size = 'default',
     onBlur,
     onKeyDown,
     onCompositionStart,
@@ -301,6 +303,7 @@ export const InputMask = React.forwardRef<HTMLInputElement, InputMaskProps>(func
         {...inputProps}
         ref={assignRef}
         id={id}
+        size={size}
         data-slot="input-mask"
         value={displayDraft}
         disabled={disabled}

@@ -293,11 +293,7 @@ function OverlayLayer({
               <DrawerDescription>{entry.options.description}</DrawerDescription>
             )}
           </DrawerHeader>
-          {body && (
-            <DrawerBody flush className="px-[var(--rui-content-padding)] text-sm">
-              {body}
-            </DrawerBody>
-          )}
+          {body && <DrawerBody className="text-sm">{body}</DrawerBody>}
           <DrawerFooter>{footer}</DrawerFooter>
         </DrawerContent>
         {nested}

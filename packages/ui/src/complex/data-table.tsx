@@ -240,7 +240,7 @@ export type DataTableProps<TData> = DataTableBasicProps | DataTableDataProps<TDa
 
 function DataTableRoot<TData>(props: DataTableProps<TData>) {
   const overlay = useOverlayLayout();
-  if (overlay.size === 'sm' && overlay.kind) {
+  if (overlay.narrow && overlay.kind) {
     const host = overlay.kind === 'drawer' ? 'DrawerContent' : 'DialogContent';
     warnLayoutMisuse(
       `cramped-overlay-table:${overlay.kind}`,

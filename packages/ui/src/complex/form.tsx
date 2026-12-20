@@ -314,7 +314,13 @@ export function FormField<
         {required && <span aria-hidden="true">*</span>}
       </FieldLabel>
       <FieldContent
-        className={orientation === 'horizontal' ? 'order-first flex-none items-start' : undefined}
+        className={
+          orientation === 'horizontal'
+            ? hasDescription || error?.message
+              ? 'order-first flex-none items-start'
+              : 'order-first flex-none items-center'
+            : undefined
+        }
       >
         {render({
           ...controller,

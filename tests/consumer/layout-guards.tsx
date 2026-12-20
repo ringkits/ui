@@ -18,13 +18,24 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
+  Inline,
+  Input,
+  InputGroup,
+  InputGroupInput,
+  Menubar,
+  MenubarMenu,
+  MenubarTrigger,
   Page,
   Panel,
+  SelectInput,
   Stack,
   Switch,
+  Tabs,
+  TabsList,
+  TabsTrigger,
   Text,
 } from '@ringkits/ui/basic';
-import { DataTable, SettingsRow, SettingsSection } from '@ringkits/ui/complex';
+import { AccountMenu, DataTable, SettingsRow, SettingsSection, Toolbar } from '@ringkits/ui/complex';
 
 const longPreLines = Array.from({ length: 80 }, (_, index) => `line-${index + 1}: ${'x'.repeat(80)}`).join('\n');
 
@@ -81,13 +92,54 @@ export function LayoutGuardsExample() {
                   <DialogDescription>长正文仅在 DialogBody 内滚动，头尾固定。</DialogDescription>
                 </DialogHeader>
                 <DialogBody data-testid="wide-scroll-dialog-body">
-                  <pre className="m-0 font-mono text-xs">{longPreLines}</pre>
+                  <Stack inset data-testid="dialog-body-duplicate-inset">
+                    <pre className="m-0 font-mono text-xs">{longPreLines}</pre>
+                  </Stack>
                 </DialogBody>
                 <DialogFooter>
                   <DialogClose render={<Button variant="outline" />}>关闭</DialogClose>
                 </DialogFooter>
               </DialogContent>
             </Dialog>
+
+            <Dialog>
+              <DialogTrigger render={<Button variant="outline" />}>打开超宽弹层</DialogTrigger>
+              <DialogContent size="xl" data-testid="xl-gutter-dialog">
+                <DialogHeader>
+                  <DialogTitle>视口安全留白验证</DialogTitle>
+                  <DialogDescription>中等视口下仍保留外边距。</DialogDescription>
+                </DialogHeader>
+                <DialogBody>
+                  <Text>确认弹窗不贴死屏幕边缘。</Text>
+                </DialogBody>
+              </DialogContent>
+            </Dialog>
+
+            <Drawer>
+              <DrawerTrigger render={<Button variant="outline" />}>打开底部抽屉表格</DrawerTrigger>
+              <DrawerContent side="bottom" data-testid="bottom-drawer-table">
+                <DrawerHeader>
+                  <DrawerTitle>底部横幅数据视图</DrawerTitle>
+                  <DrawerDescription>底部抽屉占满全宽，不触发窄抽屉告警。</DrawerDescription>
+                </DrawerHeader>
+                <DrawerBody>
+                  <DataTable mode="basic">
+                    <DataTable.Header>
+                      <DataTable.Row>
+                        <DataTable.Head>列一</DataTable.Head>
+                        <DataTable.Head>列二</DataTable.Head>
+                      </DataTable.Row>
+                    </DataTable.Header>
+                    <DataTable.Body>
+                      <DataTable.Row>
+                        <DataTable.Cell>底部抽屉行</DataTable.Cell>
+                        <DataTable.Cell>正常宽度</DataTable.Cell>
+                      </DataTable.Row>
+                    </DataTable.Body>
+                  </DataTable>
+                </DrawerBody>
+              </DrawerContent>
+            </Drawer>
 
             <Drawer>
               <DrawerTrigger render={<Button variant="outline" />}>打开宽抽屉</DrawerTrigger>
@@ -117,6 +169,84 @@ export function LayoutGuardsExample() {
                 </DrawerFooter>
               </DrawerContent>
             </Drawer>
+          </Panel.Content>
+        </Panel>
+
+        <Panel data-testid="panel-control-heights">
+          <Panel.Header title="同档位控件等高验证" />
+          <Panel.Content>
+            <Stack gap="normal">
+              <Inline data-testid="row-default-controls">
+                <Button variant="outline" data-testid="align-default-button">
+                  按钮
+                </Button>
+                <Input
+                  aria-label="默认输入"
+                  defaultValue="输入"
+                  className="w-32"
+                  data-testid="align-default-input"
+                />
+                <InputGroup className="w-36" data-testid="align-default-group">
+                  <InputGroupInput aria-label="默认输入组" defaultValue="输入组" />
+                </InputGroup>
+                <SelectInput
+                  aria-label="默认选择"
+                  defaultValue="a"
+                  options={[{ value: 'a', label: '选项 A' }]}
+                  data-testid="align-default-select"
+                />
+                <Tabs defaultValue="a">
+                  <TabsList data-testid="align-default-tabs">
+                    <TabsTrigger value="a">概览</TabsTrigger>
+                    <TabsTrigger value="b">详情</TabsTrigger>
+                  </TabsList>
+                </Tabs>
+                <Menubar data-testid="align-default-menubar">
+                  <MenubarMenu>
+                    <MenubarTrigger>文件</MenubarTrigger>
+                  </MenubarMenu>
+                </Menubar>
+                <Toolbar
+                  label="紧凑工具栏"
+                  size="xs"
+                  groups={[{ id: 'g', label: '操作', items: [{ id: 'a', label: '复制' }] }]}
+                  data-testid="align-default-toolbar"
+                />
+                <AccountMenu
+                  collapsed
+                  user={{ name: '林明' }}
+                  model={[{ label: '个人资料' }]}
+                />
+              </Inline>
+              <Inline data-testid="row-sm-controls">
+                <Button size="sm" variant="outline" data-testid="align-sm-button">
+                  小按钮
+                </Button>
+                <Input
+                  size="sm"
+                  aria-label="小输入"
+                  defaultValue="小输入"
+                  className="w-32"
+                  data-testid="align-sm-input"
+                />
+                <InputGroup size="sm" className="w-36" data-testid="align-sm-group">
+                  <InputGroupInput aria-label="小输入组" defaultValue="小输入组" />
+                </InputGroup>
+                <SelectInput
+                  size="sm"
+                  aria-label="小选择"
+                  defaultValue="a"
+                  options={[{ value: 'a', label: '小选项' }]}
+                  data-testid="align-sm-select"
+                />
+                <AccountMenu
+                  collapsed
+                  size="sm"
+                  user={{ name: '林明' }}
+                  model={[{ label: '个人资料' }]}
+                />
+              </Inline>
+            </Stack>
           </Panel.Content>
         </Panel>
 

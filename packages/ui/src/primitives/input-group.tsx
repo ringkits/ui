@@ -10,20 +10,26 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn, mergeStateClassName } from '../lib/utils.js';
 
 import { Button } from './button.js';
-import { Input } from './input.js';
+import { Input, type ControlSize } from './input.js';
 import { Textarea } from './textarea.js';
 
-function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
+export interface InputGroupProps extends React.ComponentProps<'div'> {
+  /** 输入组高度档位，与 Input、Select、Button 对齐。 */
+  size?: ControlSize;
+}
+
+function InputGroup({ className, size = 'default', ...props }: InputGroupProps) {
   return (
     <div
       data-slot="input-group"
+      data-size={size}
       role="group"
       className={cn(
         [
           // Layout
-          'group/input-group relative flex h-[var(--rui-button-height)] w-full min-w-0 items-center',
+          'group/input-group relative flex h-[var(--rui-component-input-height)] w-full min-w-0 items-center',
           // Surface
-          'rounded-[var(--rui-component-input-radius)] border',
+          'rounded-[var(--rui-component-input-radius)] border bg-[var(--rui-component-input-bg-rest)]',
           fieldBorderClassName,
           fieldElevationClassName,
           // Motion
@@ -33,21 +39,19 @@ function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
           // Keyboard focus
           'in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0',
           // Toolbar actions have independent availability; only the input disables the group.
-          'has-[[data-slot=input-group-control]:disabled]:bg-input/50 has-[[data-slot=input-group-control]:disabled]:opacity-[var(--rui-opacity-disabled)]',
+          'has-[[data-slot=input-group-control]:disabled]:bg-[var(--rui-component-input-bg-disabled)] has-[[data-slot=input-group-control]:disabled]:opacity-[var(--rui-opacity-disabled)]',
           // Keyboard focus
           'has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-[length:var(--rui-focus-width)] has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50',
           // Validation state
           'rui-validation',
           // Child and composition rules
-          'has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto',
-          // Dark theme
-          'dark:bg-input/30',
-          // Disabled state
-          'dark:has-[[data-slot=input-group-control]:disabled]:bg-input/80',
-          // Validation state
-          // Child and composition rules
           'has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5',
         ],
+        size === 'xs' &&
+          'h-[var(--rui-control-height-xs)] [&_[data-slot=input-group-control]]:text-xs',
+        size === 'sm' && 'h-[var(--rui-control-height-sm)]',
+        size === 'lg' && 'h-[var(--rui-control-height-lg)]',
+        'has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto',
         className,
       )}
       {...props}
@@ -56,12 +60,14 @@ function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
 }
 
 const inputGroupAddonVariants = cva(
-  "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-[var(--rui-opacity-disabled)] [&>kbd]:rounded-[var(--rui-radius-2xs)] [&>svg:not([class*='size-'])]:size-4",
+  "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-[var(--rui-opacity-disabled)] [&>kbd]:rounded-[var(--rui-component-input-chip-radius)] [&>svg:not([class*='size-'])]:size-4",
   {
     variants: {
       align: {
-        'inline-start': 'order-first pl-2 has-[>button]:-ml-1 has-[>kbd]:-ml-0.5',
-        'inline-end': 'order-last pr-2 has-[>button]:-mr-1 has-[>kbd]:-mr-0.5',
+        'inline-start':
+          'order-first pl-2 has-[>button]:py-0 has-[>button]:pl-[calc(var(--rui-control-inset)-var(--rui-border-width))] has-[>kbd]:pl-[calc(var(--rui-control-inset)-var(--rui-border-width))]',
+        'inline-end':
+          'order-last pr-2 has-[>button]:py-0 has-[>button]:pr-[calc(var(--rui-control-inset)-var(--rui-border-width))] has-[>kbd]:pr-[calc(var(--rui-control-inset)-var(--rui-border-width))]',
         'block-start':
           'order-first w-full justify-start px-[var(--rui-component-input-padding-x)] pt-[var(--rui-compact-surface-padding-y)] group-has-[>input]/input-group:pt-[var(--rui-compact-surface-padding-y)] [.border-b]:pb-[var(--rui-compact-surface-padding-y)]',
         'block-end':
@@ -101,10 +107,10 @@ function InputGroupAddon({
 const inputGroupButtonVariants = cva('flex items-center gap-2 text-sm shadow-none', {
   variants: {
     size: {
-      xs: "gap-1 rounded-control px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
-      sm: '',
-      'icon-xs': 'rounded-control p-0 has-[>svg]:p-0',
-      'icon-sm': 'p-0 has-[>svg]:p-0',
+      xs: "gap-1 rounded-[var(--rui-component-input-chip-radius)] px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
+      sm: 'rounded-[var(--rui-component-input-chip-radius)]',
+      'icon-xs': 'rounded-[var(--rui-component-input-chip-radius)] p-0 has-[>svg]:p-0',
+      'icon-sm': 'rounded-[var(--rui-component-input-chip-radius)] p-0 has-[>svg]:p-0',
     },
   },
   defaultVariants: {

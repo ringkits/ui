@@ -525,11 +525,6 @@ function buttonStateAliases(rest: string, hover: string, foreground: string) {
     'component-button-primary-bg-pressed': hover,
     'component-button-primary-bg-disabled': rest,
     'component-button-primary-fg': foreground,
-    'component-button-accent-bg-rest': rest,
-    'component-button-accent-bg-hover': hover,
-    'component-button-accent-bg-pressed': hover,
-    'component-button-accent-bg-disabled': rest,
-    'component-button-accent-fg': foreground,
     'component-button-link-fg': rest,
   };
 }

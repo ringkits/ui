@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { Button } from '../primitives/button.js';
+import type { ControlSize } from '../primitives/input.js';
 import { Label } from '../primitives/label.js';
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '../primitives/popover.js';
 import { cn } from '../lib/utils.js';
@@ -67,6 +68,7 @@ export interface CascaderProps {
   name?: string;
   form?: string;
   id?: string;
+  size?: ControlSize;
   className?: string;
   renderOption?: (
     option: CascaderOption,
@@ -134,6 +136,7 @@ export function Cascader({
   name,
   form,
   id: suppliedId,
+  size = 'default',
   className,
   renderOption,
 }: CascaderProps) {
@@ -355,6 +358,7 @@ export function Cascader({
                 aria-autocomplete="none"
                 aria-haspopup="listbox"
                 variant="outline"
+                size={size}
                 disabled={disabled}
                 aria-required={required || undefined}
                 aria-invalid={error ? true : undefined}

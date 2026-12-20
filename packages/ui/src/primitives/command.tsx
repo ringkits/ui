@@ -387,7 +387,10 @@ function CommandSearch({
     <Command
       label={label}
       data-state={error ? 'error' : loading ? 'loading' : 'ready'}
-      className={cn('rounded-xl border border-border font-sans', className)}
+      className={cn(
+        'rounded-[var(--rui-component-menu-popup-radius)] border border-border font-sans',
+        className,
+      )}
       onKeyDownCapture={(event: React.KeyboardEvent) => {
         if (event.key === 'Enter' && (composing.current || isComposingKey(event.nativeEvent))) {
           event.preventDefault();

@@ -11,7 +11,7 @@ const meta = { id: "基础-button",
   tags: ["autodocs"],
   args: { variant: "default", size: "default", disabled: false, children: "保存更改" },
   argTypes: {
-    variant: { control: "select", options: ["default", "accent", "secondary", "outline", "ghost", "link", "destructive"] },
+    variant: { control: "select", options: ["default", "secondary", "outline", "ghost", "link", "destructive"] },
     size: { control: "select", options: ["default", "xs", "sm", "md", "lg", "xl", "icon", "icon-xs", "icon-sm", "icon-md", "icon-lg", "icon-xl"] },
     disabled: { control: "boolean" },
     children: { control: "text", description: "按钮文字；图标尺寸下作为可访问名称。" },
@@ -25,7 +25,7 @@ const meta = { id: "基础-button",
     docs: {
       description: {
         component:
-          "七种操作层级、尺寸、禁用与加载状态。Accent 用于需要强调的蓝色动作。使用 shadcn Base UI / base-nova 组合 API；交互只更新本地示例状态。",
+          "六种操作层级、尺寸、禁用与加载状态；主色由主题统一控制。使用 shadcn Base UI / base-nova 组合 API；交互只更新本地示例状态。",
       },
     },
   },
@@ -61,10 +61,6 @@ export const Default: Story = {
 export const Secondary: Story = {
   name: "样式 · 次要操作",
   args: { variant: "secondary", children: "稍后处理" },
-};
-export const Accent: Story = {
-  name: "样式 · 强调操作",
-  args: { variant: "accent", children: "允许", size: "xs" },
 };
 export const Outline: Story = {
   name: "样式 · 描边",

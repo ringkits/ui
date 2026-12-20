@@ -288,6 +288,26 @@ test('layout ownership guards neutralize double padding, auto-plain nested Setti
   expect(dialogMetrics.width).toBeGreaterThan(600);
   expect(dialogMetrics.height).toBeLessThanOrEqual(dialogMetrics.viewportHeight);
   expect(dialogMetrics.bodyScrollable).toBe(true);
+  await expect(page.getByTestId('wide-scroll-dialog-body')).toHaveAttribute('tabindex', '0');
+  await expect(page.getByTestId('dialog-body-duplicate-inset')).toHaveCSS('padding', '0px');
+  await page.keyboard.press('Escape');
+
+  // Extra-wide DialogContent preserves viewport gutters even on medium viewports (e.g. 768px).
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.getByRole('button', { name: '打开超宽弹层' }).click();
+  const xlDialog = page.getByTestId('xl-gutter-dialog');
+  const xlRect = await xlDialog.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return { left: r.left, rightGap: window.innerWidth - r.right };
+  });
+  expect(xlRect.left).toBeGreaterThanOrEqual(15);
+  expect(xlRect.rightGap).toBeGreaterThanOrEqual(15);
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1280, height: 720 });
+
+  // Full-width bottom DrawerContent with DataTable does NOT emit a narrow-drawer warning.
+  await page.getByRole('button', { name: '打开底部抽屉表格' }).click();
+  await expect(page.getByTestId('bottom-drawer-table')).toBeVisible();
   await page.keyboard.press('Escape');
 
   // Wide DrawerContent size="xl" applies container-4xl width and mounts DrawerBody.
@@ -297,12 +317,37 @@ test('layout ownership guards neutralize double padding, auto-plain nested Setti
   const drawerWidth = await wideDrawer.evaluate((el) => el.getBoundingClientRect().width);
   expect(drawerWidth).toBeGreaterThan(700);
   await expect(page.getByTestId('wide-drawer-body')).toHaveAttribute('data-slot', 'drawer-body');
+  await expect(page.getByTestId('wide-drawer-body')).toHaveAttribute('tabindex', '0');
   await page.keyboard.press('Escape');
 
   // Text wrap modes prevent mid-word breaks on short labels and support single-line truncation.
   await expect(page.getByTestId('text-nowrap')).toHaveCSS('white-space', 'nowrap');
   await expect(page.getByTestId('text-nowrap')).toHaveCSS('flex-shrink', '0');
   await expect(page.getByTestId('text-truncate')).toHaveCSS('text-overflow', 'ellipsis');
+
+  // Same-size controls share exact heights across Button, Input, InputGroup, Select, Tabs, Menubar, Toolbar, and AccountMenu.
+  const heightOf = (locator: ReturnType<typeof page.getByTestId>) =>
+    locator.evaluate((el) => Math.round(el.getBoundingClientRect().height));
+  for (const id of [
+    'align-default-button',
+    'align-default-input',
+    'align-default-group',
+    'align-default-select',
+    'align-default-tabs',
+    'align-default-menubar',
+  ]) {
+    expect(await heightOf(page.getByTestId(id)), id).toBe(32);
+  }
+  expect(await heightOf(page.getByRole('toolbar', { name: '紧凑工具栏' }))).toBe(32);
+  expect(
+    await heightOf(page.locator('[data-testid="row-default-controls"] [data-slot="account-menu-trigger"]')),
+  ).toBe(32);
+  for (const id of ['align-sm-button', 'align-sm-input', 'align-sm-group', 'align-sm-select']) {
+    expect(await heightOf(page.getByTestId(id)), id).toBe(28);
+  }
+  expect(
+    await heightOf(page.locator('[data-testid="row-sm-controls"] [data-slot="account-menu-trigger"]')),
+  ).toBe(28);
 
   expect(warnings.some((text) => text.includes('<Panel.Content> cannot be nested'))).toBe(true);
   expect(warnings.some((text) => text.includes('<Stack inset> is inside <Panel.Content>'))).toBe(
@@ -311,5 +356,8 @@ test('layout ownership guards neutralize double padding, auto-plain nested Setti
   expect(
     warnings.some((text) => text.includes('<DataTable> is rendered inside a narrow <DialogContent>')),
   ).toBe(true);
+  expect(
+    warnings.some((text) => text.includes('<DataTable> is rendered inside a narrow <DrawerContent>')),
+  ).toBe(false);
   expect(errors).toEqual([]);
 });

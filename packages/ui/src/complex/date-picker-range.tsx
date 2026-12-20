@@ -4,7 +4,7 @@ import { type DateRange, type Locale } from 'react-day-picker';
 import { zhCN } from 'react-day-picker/locale';
 import { Button } from '../primitives/button.js';
 import { CalendarGrid } from './date-picker-calendar.js';
-import { Input } from '../primitives/input.js';
+import { Input, type ControlSize } from '../primitives/input.js';
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '../primitives/popover.js';
 import { cx } from './shared.js';
 import { formatLocalDate, parseLocalDate } from './date-picker-date.js';
@@ -40,6 +40,7 @@ export interface DateRangeFieldProps {
   clearLabel?: string;
   cancelLabel?: string;
   applyLabel?: string;
+  size?: ControlSize;
   className?: string;
 }
 
@@ -119,6 +120,7 @@ export function DateRangeField(props: DateRangeFieldProps) {
     clearLabel = '清除',
     cancelLabel = '取消',
     applyLabel = '应用范围',
+    size = 'default',
     className,
   } = props;
   const [internalValue, setInternalValue] = useState(defaultValue);
@@ -178,6 +180,7 @@ export function DateRangeField(props: DateRangeFieldProps) {
         render={
           <Button
             variant="outline"
+            size={size}
             disabled={disabled}
             className={cx('max-w-full justify-start text-left font-normal', className)}
           />

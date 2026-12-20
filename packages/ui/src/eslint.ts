@@ -337,6 +337,10 @@ const noRedundantLayoutNestingRule = {
           }
           next.inCardContent = true;
           next.insetOwner = 'CardContent';
+        } else if (tag === 'DialogBody' || tag === 'DrawerBody') {
+          const ownFlush = getJsxBooleanProp(opening, 'flush');
+          const isFlush = ownFlush === 'true' || ownFlush === 'dynamic';
+          next.insetOwner = isFlush ? null : tag;
         } else if (tag === 'Stack') {
           const stackInset = getJsxBooleanProp(opening, 'inset');
           if (stackInset === 'true') {
@@ -407,9 +411,11 @@ const noNarrowOverlayTableRule = {
         }
 
         if (tag === 'DrawerContent') {
+          const sideAttr = getJsxStringProp(opening, 'side');
           const sizeAttr = getJsxStringProp(opening, 'size');
+          const isVertical = sideAttr === 'top' || sideAttr === 'bottom';
           const resolvedSize = sizeAttr !== 'absent' ? sizeAttr : 'sm';
-          stack.push({ tag, size: resolvedSize });
+          stack.push(isVertical ? null : { tag, size: resolvedSize });
           return;
         }
 

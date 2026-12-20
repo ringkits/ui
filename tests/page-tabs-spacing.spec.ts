@@ -43,7 +43,7 @@ for (const theme of ['light', 'dark']) {
         const panel = page.getByRole('tabpanel', { name: '申请记录', exact: true });
         expect(await gapBetween(header, body)).toBe(sectionGap);
         expect(await gapBetween(tabs, panel)).toBe(contentGap);
-        await expect(requests).toHaveCSS('height', `${height}px`);
+        await expect(variant === 'line' ? requests : tabs).toHaveCSS('height', `${height}px`);
         await expect(requests).toHaveCSS('font-size', density === 'dense' ? '12px' : '13px');
         const selectedStyle = await requests.evaluate((element) => {
           const after = getComputedStyle(element, '::after');

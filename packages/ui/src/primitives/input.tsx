@@ -4,19 +4,24 @@ import { fieldStateClassName } from '../recipes/index.js';
 import { cn } from '../lib/utils.js';
 import { focusRingClassName } from '../recipes/index.js';
 
-export interface InputProps extends Omit<React.ComponentProps<'input'>, 'children'> {
+export type ControlSize = 'xs' | 'sm' | 'default' | 'lg';
+
+export interface InputProps extends Omit<React.ComponentProps<'input'>, 'children' | 'size'> {
   /** 输入框高度档位，默认随主题密度。 */
-  controlSize?: 'sm' | 'md' | 'lg';
+  size?: ControlSize;
+  /** 原生 `<input size>` 字符宽度属性。 */
+  htmlSize?: number;
   /** 标记校验失败状态并同步 `aria-invalid`。 */
   invalid?: boolean;
 }
 
-function Input({ className, type, controlSize, invalid, ...props }: InputProps) {
+function Input({ className, type, size = 'default', htmlSize, invalid, ...props }: InputProps) {
   return (
     <InputPrimitive
       type={type}
+      size={htmlSize}
       data-slot="input"
-      data-size={controlSize}
+      data-size={size}
       aria-invalid={invalid || undefined}
       className={cn(
         [
@@ -40,8 +45,9 @@ function Input({ className, type, controlSize, invalid, ...props }: InputProps) 
           // Validation state
           'rui-validation',
         ],
-        controlSize === 'sm' && 'h-[var(--rui-control-height-sm)]',
-        controlSize === 'lg' && 'h-[var(--rui-control-height-lg)]',
+        size === 'xs' && 'h-[var(--rui-control-height-xs)] text-xs',
+        size === 'sm' && 'h-[var(--rui-control-height-sm)]',
+        size === 'lg' && 'h-[var(--rui-control-height-lg)]',
         className,
       )}
       {...props}

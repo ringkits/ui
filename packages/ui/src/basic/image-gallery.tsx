@@ -137,7 +137,7 @@ function GalleryImageContent({
           draggable={false}
           style={imageStyle}
           className={cn(
-            'size-full object-contain transition-opacity duration-[var(--rui-duration-fast)]',
+            'size-full rounded-[inherit] object-contain transition-opacity duration-[var(--rui-duration-fast)]',
             visibleState === 'ready' ? 'opacity-100' : 'opacity-0',
             imageClassName,
           )}
@@ -394,7 +394,7 @@ export function ImageGallery({
                   // Layout
                   'size-16 shrink-0 overflow-hidden',
                   // Surface
-                  'rounded-md border border-border bg-muted/30',
+                  'rounded-surface border border-border bg-muted/30',
                   // Spacing
                   'p-[var(--rui-space-1)]',
                   // Surface
@@ -413,7 +413,7 @@ export function ImageGallery({
                   item={item}
                   source={item.thumbnailSrc ?? item.src}
                   retryKey={retryKeys[item.id] ?? 0}
-                  className="size-full rounded-sm"
+                  className="size-full rounded-[var(--rui-radius-surface-inset)]"
                 />
               </ButtonPrimitive>
             ))}
@@ -425,7 +425,7 @@ export function ImageGallery({
         showCloseButton={false}
         className={cn([
           // Layout
-          'h-[calc(100dvh-var(--rui-space-8))] max-h-[var(--rui-container-5xl)] max-w-[var(--rui-container-5xl)] grid-rows-[auto_minmax(0,1fr)_auto]',
+          'grid h-[calc(100dvh-var(--rui-space-8))] max-h-[var(--rui-container-5xl)] max-w-[var(--rui-container-5xl)] grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden',
           // Spacing
           'gap-[var(--rui-content-gap)] p-[var(--rui-content-padding)]',
           // Layout

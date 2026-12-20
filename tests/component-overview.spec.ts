@@ -22,6 +22,9 @@ test('one interactive overview uses the workbench shell and preserves edits thro
     (e) => e.layer === 'basic' && !['dashboard', 'composition'].includes(e.id),
   ))
     expect(ids).toContain(entry.id);
+  expect(ids.indexOf('badge')).toBeLessThan(ids.indexOf('input'));
+  expect(ids.indexOf('input')).toBeLessThan(ids.indexOf('meter'));
+  expect(ids.indexOf('meter')).toBeLessThan(ids.indexOf('settings-section'));
   const input = body.locator('[data-overview-item="input"]').getByRole('textbox');
   await input.fill('保留输入');
   const search = page.getByRole('textbox', { name: '筛选组件' });
@@ -37,7 +40,7 @@ test('one interactive overview uses the workbench shell and preserves edits thro
   await page.getByRole('button', { name: '清除筛选' }).click();
   await expect(input).toHaveValue('保留输入');
   await page.getByRole('combobox', { name: '组件分类' }).click();
-  await page.getByRole('option', { name: '动作与命令' }).click();
+  await page.getByRole('option', { name: '基础小件与操作' }).click();
   await expect(body.locator('[data-overview-category]:visible')).toHaveCount(1);
   const buttons = body.locator('[data-overview-item=button]');
   await buttons.getByRole('button', { name: '保存', exact: true }).click();
@@ -56,7 +59,7 @@ for (const [width, theme] of [
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
     await page.goto('/templates/components');
-    await expect(page.locator('[data-overview-category]')).toHaveCount(10);
+    await expect(page.locator('[data-overview-category]')).toHaveCount(6);
     await expect(
       page.locator('[data-overview-item="account-menu"] [data-slot="account-menu"]'),
     ).toBeVisible();

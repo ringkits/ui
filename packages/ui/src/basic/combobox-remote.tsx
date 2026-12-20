@@ -9,6 +9,7 @@ import {
   ComboboxList,
 } from '../primitives/combobox-parts.js';
 import { Label } from '../primitives/label.js';
+import type { ControlSize } from '../primitives/input.js';
 import { cn } from '../lib/utils.js';
 import {
   useAsyncOptions,
@@ -46,6 +47,7 @@ export interface AsyncComboboxProps {
   error?: string;
   disabled?: boolean;
   required?: boolean;
+  size?: ControlSize;
   className?: string;
   onLoadError?: (error: unknown, query: string) => void;
 }
@@ -74,6 +76,7 @@ export function AsyncCombobox({
   error,
   disabled = false,
   required = false,
+  size = 'default',
   className,
   onLoadError,
 }: AsyncComboboxProps) {
@@ -137,6 +140,7 @@ export function AsyncCombobox({
       >
         <ComboboxInput
           id={id}
+          size={size}
           aria-label={label}
           placeholder={placeholder}
           showClear

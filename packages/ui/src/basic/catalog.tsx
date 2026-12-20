@@ -47,13 +47,15 @@ import { panelSurfaceClassName } from '../recipes/index.js';
 function Stack({
   children,
   spacing = 'default',
+  className,
 }: {
   children: React.ReactNode;
   spacing?: 'default' | 'related';
+  className?: string;
 }) {
   return (
     <div
-      className={`flex w-full max-w-xl flex-col text-sm ${spacing === 'related' ? 'gap-[var(--rui-content-gap-sm)]' : 'gap-4'}`}
+      className={`flex w-full max-w-xl flex-col text-sm ${spacing === 'related' ? 'gap-[var(--rui-content-gap-sm)]' : 'gap-4'}${className ? ` ${className}` : ''}`}
     >
       {children}
     </div>
@@ -646,13 +648,13 @@ export function AccordionDemo() {
 export function CollapsibleDemo() {
   return (
     <P.Collapsible className="w-full max-w-md">
-      <P.CollapsibleTrigger render={<P.Button variant="ghost" />}>
+      <P.CollapsibleTrigger render={<P.Button variant="outline" />}>
         <Folder />
         展开 3 个文件
         <ChevronDown />
       </P.CollapsibleTrigger>
       <P.CollapsibleContent>
-        <div className="mt-2 space-y-2 rounded-lg border p-3 font-mono text-xs">
+        <div className="mt-2 space-y-2 rounded-surface border p-3 font-mono text-xs">
           <p>tokens.json</p>
           <p>theme.css</p>
           <p>button.tsx</p>
@@ -712,7 +714,7 @@ function CompactNotificationDialogDemo() {
               暂不
             </P.Button>
             <P.Button
-              variant="accent"
+              variant="default"
               size="xs"
               onClick={() => respond('已允许示例提醒 · 未申请浏览器通知权限')}
             >
@@ -731,7 +733,7 @@ export function DialogDemo() {
   const [saved, setSaved] = React.useState(false);
   const id = React.useId();
   return (
-    <Stack>
+    <Stack className="items-start">
       <P.Dialog open={open} onOpenChange={setOpen}>
         <P.DialogTrigger render={<P.Button variant="outline" />}>编辑项目</P.DialogTrigger>
         <P.DialogContent>
@@ -765,7 +767,7 @@ export function AlertDialogDemo() {
   const [open, setOpen] = React.useState(false);
   const [archived, setArchived] = React.useState(false);
   return (
-    <Stack>
+    <Stack className="items-start">
       <P.AlertDialog open={open} onOpenChange={setOpen}>
         <P.AlertDialogTrigger render={<P.Button variant="destructive" />}>
           归档示例任务
@@ -806,7 +808,7 @@ export function DropdownMenuDemo() {
   const [action, setAction] = React.useState('尚未执行');
   const [pinned, setPinned] = React.useState(false);
   return (
-    <Stack>
+    <Stack className="items-start">
       <P.DropdownMenu>
         <P.DropdownMenuTrigger render={<P.Button variant="outline" />}>
           任务操作
@@ -840,7 +842,7 @@ export function ContextMenuDemo() {
   const [value, setValue] = React.useState('在此区域右键');
   return (
     <P.ContextMenu>
-      <P.ContextMenuTrigger className="flex h-36 w-full max-w-md items-center justify-center rounded-lg border border-dashed text-muted-foreground">
+      <P.ContextMenuTrigger className="flex h-36 w-full max-w-md items-center justify-center rounded-surface border border-dashed text-muted-foreground">
         {value}
       </P.ContextMenuTrigger>
       <P.ContextMenuContent>
@@ -884,9 +886,7 @@ export function PopoverDemo() {
         </P.PopoverContent>
       </P.Popover>
       <P.Popover mode="hover">
-        <P.PopoverTrigger render={<P.Button variant="ghost" size="sm" />}>
-          悬停预览
-        </P.PopoverTrigger>
+        <P.PopoverTrigger render={<P.Button variant="ghost" />}>悬停预览</P.PopoverTrigger>
         <P.PopoverContent>
           <P.PopoverHeader>
             <P.PopoverTitle>Ring UI 组件库</P.PopoverTitle>
@@ -917,7 +917,9 @@ export function TooltipDemo() {
 export function DrawerDemo() {
   return (
     <P.Drawer>
-      <P.DrawerTrigger render={<P.Button variant="outline" />}>打开任务详情</P.DrawerTrigger>
+      <P.DrawerTrigger render={<P.Button variant="outline" className="self-start" />}>
+        打开任务详情
+      </P.DrawerTrigger>
       <P.DrawerContent>
         <P.DrawerHeader>
           <P.DrawerTitle>任务详情</P.DrawerTitle>

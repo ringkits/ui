@@ -2,6 +2,7 @@ import { HiddenInput } from '../primitives/form-input.js';
 import * as React from 'react';
 import type { Locale } from 'react-day-picker';
 import { FieldDescription, FieldError, FieldLegend, FieldSet } from '../primitives/field.js';
+import type { ControlSize } from '../primitives/input.js';
 import { cn } from '../lib/utils.js';
 import { DateField, formatLocalDate, parseLocalDate, type DateOrder } from './date-picker-date.js';
 import {
@@ -42,6 +43,7 @@ export interface DateTimeFieldProps {
   name?: string;
   form?: string;
   id?: string;
+  size?: ControlSize;
   className?: string;
 }
 
@@ -101,6 +103,7 @@ export function DateTimeField({
   name,
   form,
   id: suppliedId,
+  size = 'default',
   className,
 }: DateTimeFieldProps) {
   const generatedId = React.useId();
@@ -179,6 +182,7 @@ export function DateTimeField({
       <div className="grid min-w-0 gap-[var(--rui-content-gap-sm)] sm:grid-cols-2">
         <DateField
           id={`${id}-date`}
+          size={size}
           form={form}
           label={dateLabel}
           value={draftDate}
@@ -196,6 +200,7 @@ export function DateTimeField({
         />
         <TimeField
           id={`${id}-time`}
+          size={size}
           form={form}
           label={timeLabel}
           value={draftTime}

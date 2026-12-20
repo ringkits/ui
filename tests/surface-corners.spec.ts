@@ -53,6 +53,32 @@ for (const settings of themes) {
     const tabs = await topStartCorner(track, track.getByRole('tab').first());
     expect(tabs.x).toBeCloseTo(tabs.y, 1);
     expect(tabs.inner).toBeCloseTo(Math.max(0, tabs.outer - tabs.x), 1);
+
+    await page.goto('/templates/components');
+    const colorPicker = page.locator('[data-overview-item=color-picker] [data-slot=input-group]').first();
+    const swatch = colorPicker.getByRole('button', { name: '打开颜色选择器' });
+    await expect(swatch).toBeVisible();
+    const color = await topStartCorner(colorPicker, swatch);
+    expect(color.x).toBeCloseTo(color.y, 1);
+    expect(color.inner).toBeCloseTo(Math.max(0, color.outer - color.x), 1);
+
+    const tagsBox = page.locator('[data-overview-item=input-tags] [data-slot=input-tags]').first();
+    const firstTag = tagsBox.locator('[data-tag-index="0"]').first();
+    const tags = await topStartCorner(tagsBox, firstTag);
+    expect(tags.x).toBeCloseTo(tags.y, 1);
+    expect(tags.inner).toBeCloseTo(Math.max(0, tags.outer - tags.x), 1);
+
+    const toolbar = page.locator('[data-overview-item=toolbar] [data-slot=toolbar]').first();
+    const firstToolbarBtn = toolbar.locator('[data-toolbar-item]').first();
+    const bar = await topStartCorner(toolbar, firstToolbarBtn);
+    expect(bar.x).toBeCloseTo(bar.y, 1);
+    expect(bar.inner).toBeCloseTo(Math.max(0, bar.outer - bar.x), 1);
+
+    const thumb = page.locator('[data-overview-item=image-gallery] [role=tab]').first();
+    const thumbImg = thumb.locator('img').first();
+    const gallery = await topStartCorner(thumb, thumbImg);
+    expect(gallery.x).toBeCloseTo(gallery.y, 1);
+    expect(gallery.inner).toBeCloseTo(Math.max(0, gallery.outer - gallery.x), 1);
   });
 }
 

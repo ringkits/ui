@@ -90,7 +90,6 @@ function ButtonGroupSeparator({
         'data-horizontal:-mt-px data-horizontal:mx-1.5 data-horizontal:w-auto',
         'in-[:has(>[data-variant=default])]:bg-primary-foreground/20',
         'in-[:has(>[data-variant=destructive])]:bg-[var(--rui-component-button-destructive-fg)]/20',
-        'in-[:has(>[data-variant=accent])]:bg-[var(--rui-component-button-accent-fg)]/20',
       ])}
       {...props}
     />

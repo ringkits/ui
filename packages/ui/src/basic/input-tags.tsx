@@ -460,11 +460,11 @@ export function InputTags({
             // Spacing
             'gap-[var(--rui-space-1)]',
             // Surface
-            'rounded-[var(--rui-component-input-radius)] border bg-transparent',
+            'rounded-[var(--rui-component-input-radius)] border bg-[var(--rui-component-input-bg-rest)]',
             fieldBorderClassName,
             fieldElevationClassName,
             // Spacing
-            'px-[var(--rui-space-1)] py-[calc((var(--rui-control-height)-var(--rui-control-height-xs))/2-var(--rui-border-width))]',
+            'p-[calc(var(--rui-control-inset)-var(--rui-border-width))]',
             // Motion
             fieldTransitionClassName,
             // Keyboard focus
@@ -472,11 +472,7 @@ export function InputTags({
             // Validation state
             'rui-validation',
             // Disabled state
-            'data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-[var(--rui-opacity-disabled)]',
-            // Dark theme
-            'dark:bg-input/30',
-            // Disabled state
-            'dark:data-disabled:bg-input/80',
+            'data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:bg-[var(--rui-component-input-bg-disabled)] data-disabled:opacity-[var(--rui-opacity-disabled)]',
             // Validation state
           ])}
         >
@@ -490,7 +486,7 @@ export function InputTags({
                   data-tag-index={index}
                   aria-invalid={Boolean(tagError) || undefined}
                   aria-describedby={tagError ? `${id}-tag-error-${index}` : undefined}
-                  className="inline-flex min-h-[var(--rui-control-height-xs)] min-w-0 max-w-full items-center rounded-[var(--rui-component-input-chip-radius)] bg-muted text-xs text-foreground rui-validation"
+                  className="inline-flex min-h-[calc(var(--rui-component-input-height)-var(--rui-control-inset)*2)] min-w-0 max-w-full items-center rounded-[var(--rui-component-input-chip-radius)] bg-muted text-xs text-foreground rui-validation"
                 >
                   {editing?.index === index ? (
                     <>
@@ -635,7 +631,7 @@ export function InputTags({
             role={suggestionState.status === 'ready' ? 'listbox' : undefined}
             aria-label={`${label}建议`}
             className={cn(
-              'absolute z-[var(--rui-z-popover)] mt-[var(--rui-space-1)] max-h-64 w-full overflow-auto rounded-lg bg-popover p-[var(--rui-space-1)] text-popover-foreground',
+              'absolute z-[var(--rui-z-popover)] mt-[var(--rui-space-1)] max-h-64 w-full overflow-auto rounded-[var(--rui-component-menu-popup-radius)] bg-popover p-[var(--rui-space-1)] text-popover-foreground',
               popupSurfaceClassName,
             )}
           >
@@ -690,7 +686,7 @@ export function InputTags({
                     onMouseEnter={() => setActiveSuggestion(index)}
                     onClick={() => beginAdd([option.value])}
                     className={cn([
-                      'flex min-h-[var(--rui-control-height-sm)] w-full items-center rounded-md px-[var(--rui-space-2)] text-left text-sm outline-none',
+                      'flex min-h-[var(--rui-control-height-sm)] w-full items-center rounded-[var(--rui-component-menu-item-radius)] px-[var(--rui-space-2)] text-left text-sm outline-none',
                       'rui-material-item data-active:bg-accent data-active:text-accent-foreground data-active:shadow-[var(--rui-menu-item-elevation)]',
                       'disabled:pointer-events-none disabled:opacity-[var(--rui-opacity-disabled)]',
                     ])}
@@ -716,7 +712,7 @@ export function InputTags({
                     onMouseEnter={() => setActiveSuggestion(visibleSuggestions.length)}
                     onClick={() => beginAdd([draft])}
                     className={cn([
-                      'flex min-h-[var(--rui-control-height-sm)] w-full items-center gap-[var(--rui-space-2)] rounded-md px-[var(--rui-space-2)] text-left text-sm outline-none',
+                      'flex min-h-[var(--rui-control-height-sm)] w-full items-center gap-[var(--rui-space-2)] rounded-[var(--rui-component-menu-item-radius)] px-[var(--rui-space-2)] text-left text-sm outline-none',
                       'rui-material-item data-active:bg-accent data-active:text-accent-foreground data-active:shadow-[var(--rui-menu-item-elevation)]',
                     ])}
                   >

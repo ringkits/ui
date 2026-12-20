@@ -4,6 +4,7 @@ import { Input as InputPrimitive } from '@base-ui/react/input';
 import * as React from 'react';
 import { Clock3, X } from 'lucide-react';
 import { Field, FieldDescription, FieldError, FieldLabel } from '../primitives/field.js';
+import type { ControlSize } from '../primitives/input.js';
 import { InputGroup, InputGroupAddon, InputGroupButton } from '../primitives/input-group.js';
 import { Popover, PopoverContent, PopoverTrigger } from '../primitives/popover.js';
 import { Button } from '../primitives/button.js';
@@ -41,6 +42,7 @@ export interface TimeFieldProps {
   name?: string;
   form?: string;
   id?: string;
+  size?: ControlSize;
   className?: string;
   clearLabel?: string;
 }
@@ -140,6 +142,7 @@ export function TimeField({
   name,
   form,
   id: suppliedId,
+  size = 'default',
   className,
   clearLabel = '清除时间',
 }: TimeFieldProps) {
@@ -374,7 +377,7 @@ export function TimeField({
       className={className}
     >
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
-      <InputGroup data-slot="input-time" aria-label={label}>
+      <InputGroup data-slot="input-time" size={size} aria-label={label}>
         <div className="flex min-w-0 flex-1 items-center px-2">
           {segments.map((segment, index) => (
             <React.Fragment key={segment}>

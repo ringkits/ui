@@ -93,7 +93,7 @@ export function DataTableGroupingMenu<TData>({
                     shift(definition.id, 1);
                   }
                 }}
-                className={`grid min-h-[var(--rui-control-height)] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-1 rounded-md px-1.5 outline-none ${hoverSurfaceClassName} ${focusRingBorderlessClassName}`}
+                className={`grid min-h-[var(--rui-control-height)] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-1 rounded-[var(--rui-component-menu-item-radius)] px-1.5 outline-none ${hoverSurfaceClassName} ${focusRingBorderlessClassName}`}
               >
                 <label className="flex min-w-0 cursor-pointer items-center gap-[var(--rui-content-gap)] text-sm">
                   <Checkbox

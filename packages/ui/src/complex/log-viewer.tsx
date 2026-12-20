@@ -291,7 +291,7 @@ export function LogViewer({
                 aria-label={`搜索${label}`}
                 value={search}
                 placeholder="搜索日志、来源或时间…"
-                controlSize="sm"
+                size="sm"
                 disabled={locked}
                 className="pl-9"
                 onChange={(event) => changeQuery(event.target.value)}

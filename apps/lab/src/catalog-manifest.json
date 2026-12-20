@@ -406,7 +406,7 @@
     }
   ],
   "total": 99,
-  "stories": 1235,
+  "stories": 1234,
   "entries": [
     {
       "layer": "basic",
@@ -488,7 +488,7 @@
       "demo": "ButtonDemo",
       "demoFile": "packages/ui/src/basic/button-demo.tsx",
       "demoExport": "ButtonDemo",
-      "stories": 24,
+      "stories": 23,
       "collection": "components",
       "category": "actions"
     },

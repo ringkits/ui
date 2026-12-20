@@ -25,11 +25,14 @@ export interface OverlayLayout {
   kind: 'dialog' | 'drawer' | null;
   /** Resolved width scale of the nearest enclosing DialogContent or DrawerContent. */
   size: OverlaySize | null;
+  /** True only when the enclosing overlay constrains horizontal width to the narrow 'sm' scale. */
+  narrow: boolean;
 }
 
 export const ROOT_OVERLAY_LAYOUT: OverlayLayout = {
   kind: null,
   size: null,
+  narrow: false,
 };
 
 export const OverlayLayoutContext = createContext<OverlayLayout>(ROOT_OVERLAY_LAYOUT);

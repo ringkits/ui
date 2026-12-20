@@ -57,20 +57,13 @@ const buttonVariants = cva(
           'active:not-aria-[haspopup]:bg-[var(--rui-component-button-primary-bg-pressed)]',
           'disabled:bg-[var(--rui-component-button-primary-bg-disabled)]',
         ].join(' '),
-        accent: [
-          'border-transparent bg-[var(--rui-component-button-accent-bg-rest)] text-[var(--rui-component-button-accent-fg)]',
-          controlSolidElevationClassName,
-          'hover:bg-[var(--rui-component-button-accent-bg-hover)]',
-          'active:not-aria-[haspopup]:bg-[var(--rui-component-button-accent-bg-pressed)]',
-          'disabled:bg-[var(--rui-component-button-accent-bg-disabled)]',
-        ].join(' '),
         outline: [
           'border-[var(--rui-component-button-outline-border)] bg-[var(--rui-component-button-outline-bg-rest)]',
           controlSurfaceElevationClassName,
           'text-[var(--rui-component-button-outline-fg)]',
-          'hover:bg-[var(--rui-component-button-outline-bg-hover)]',
+          'hover:border-[var(--rui-component-button-outline-border-hover)] hover:bg-[var(--rui-component-button-outline-bg-hover)]',
           'active:not-aria-[haspopup]:bg-[var(--rui-component-button-outline-bg-pressed)]',
-          'aria-expanded:bg-[var(--rui-component-button-outline-bg-expanded)]',
+          'aria-expanded:border-[var(--rui-component-button-outline-border-hover)] aria-expanded:bg-[var(--rui-component-button-outline-bg-expanded)]',
           'disabled:bg-[var(--rui-component-button-outline-bg-rest)]',
         ].join(' '),
         secondary: [
@@ -102,7 +95,7 @@ const buttonVariants = cva(
       size: {
         default:
           "h-[var(--rui-component-button-height)] gap-1.5 px-[var(--rui-component-button-padding-x)] [&_svg:not([class*='size-'])]:size-3.5",
-        xs: "text-sm h-[var(--rui-control-height-xs)] gap-1 px-2 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+        xs: "text-xs h-[var(--rui-control-height-xs)] gap-1 px-2 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-[var(--rui-control-height-sm)] gap-1 px-2 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
         md: 'h-[var(--rui-control-height)] gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
         lg: 'h-[var(--rui-control-height-lg)] gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',

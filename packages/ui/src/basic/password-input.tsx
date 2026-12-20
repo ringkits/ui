@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Check, Circle, Eye, EyeOff } from 'lucide-react';
 import { Field, FieldDescription, FieldError, FieldLabel } from '../primitives/field.js';
+import type { ControlSize } from '../primitives/input.js';
 import {
   InputGroup,
   InputGroupAddon,
@@ -48,6 +49,7 @@ export interface PasswordInputProps
   ];
   showPasswordLabel?: string;
   hidePasswordLabel?: string;
+  size?: ControlSize;
   inputClassName?: string;
 }
 
@@ -92,6 +94,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
       strengthLabels = defaultStrengthLabels,
       showPasswordLabel = '显示密码',
       hidePasswordLabel = '隐藏密码',
+      size = 'default',
       id: suppliedId,
       disabled,
       readOnly,
@@ -155,7 +158,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
         className={className}
       >
         <FieldLabel htmlFor={id}>{label}</FieldLabel>
-        <InputGroup data-slot="password-input">
+        <InputGroup data-slot="password-input" size={size}>
           <InputGroupInput
             {...inputProps}
             ref={assignRef}

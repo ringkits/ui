@@ -1,6 +1,6 @@
 {
   "name": "@ringkits/workbench",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,8 +10,8 @@
     "test": "playwright test -c playwright.config.ts"
   },
   "dependencies": {
-    "@ringkits/ui": "0.10.0",
-    "@ringkits/tokens": "0.10.0",
+    "@ringkits/ui": "0.10.1",
+    "@ringkits/tokens": "0.10.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "lucide-react": "1.41.0"

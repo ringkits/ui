@@ -94,11 +94,6 @@
         "control"
       ],
       "componentTokens": [
-        "--rui-component-button-accent-bg-disabled",
-        "--rui-component-button-accent-bg-hover",
-        "--rui-component-button-accent-bg-pressed",
-        "--rui-component-button-accent-bg-rest",
-        "--rui-component-button-accent-fg",
         "--rui-component-button-destructive-bg-disabled",
         "--rui-component-button-destructive-bg-hover",
         "--rui-component-button-destructive-bg-pressed",
@@ -118,6 +113,7 @@
         "--rui-component-button-outline-bg-pressed",
         "--rui-component-button-outline-bg-rest",
         "--rui-component-button-outline-border",
+        "--rui-component-button-outline-border-hover",
         "--rui-component-button-outline-fg",
         "--rui-component-button-padding-x",
         "--rui-component-button-primary-bg-disabled",
@@ -159,7 +155,6 @@
         "control"
       ],
       "componentTokens": [
-        "--rui-component-button-accent-fg",
         "--rui-component-button-destructive-fg",
         "--rui-component-button-font-size",
         "--rui-component-button-outline-bg-rest",
@@ -195,6 +190,8 @@
         "--rui-motion-easing-emphasized",
         "--rui-on-primary",
         "--rui-primary",
+        "--rui-radius-full",
+        "--rui-radius-xs",
         "--rui-text",
         "--rui-text-muted"
       ]
@@ -237,9 +234,14 @@
         "item"
       ],
       "componentTokens": [
+        "--rui-component-input-bg-disabled",
+        "--rui-component-input-bg-rest",
         "--rui-component-input-border-rest",
         "--rui-component-input-chip-radius",
-        "--rui-component-input-radius"
+        "--rui-component-input-height",
+        "--rui-component-input-radius",
+        "--rui-component-menu-item-radius",
+        "--rui-component-menu-popup-radius"
       ],
       "semanticTokens": [
         "--rui-active",
@@ -250,6 +252,7 @@
         "--rui-control-height-lg",
         "--rui-control-height-sm",
         "--rui-control-height-xs",
+        "--rui-control-inset",
         "--rui-danger",
         "--rui-elevated",
         "--rui-field-elevation",
@@ -263,8 +266,6 @@
         "--rui-motion-duration",
         "--rui-motion-easing-emphasized",
         "--rui-opacity-disabled",
-        "--rui-radius-lg",
-        "--rui-radius-md",
         "--rui-space-1",
         "--rui-space-2",
         "--rui-surface",
@@ -280,6 +281,7 @@
       ],
       "componentTokens": [
         "--rui-component-input-chip-radius",
+        "--rui-component-input-height",
         "--rui-component-input-radius"
       ],
       "semanticTokens": [
@@ -293,14 +295,13 @@
         "--rui-compact-surface-padding-y",
         "--rui-content-gap-sm",
         "--rui-control-height",
-        "--rui-control-height-xs",
+        "--rui-control-inset",
         "--rui-focus",
         "--rui-focus-width",
         "--rui-opacity-disabled",
         "--rui-panel-backdrop",
         "--rui-radius-full",
         "--rui-radius-surface",
-        "--rui-space-1",
         "--rui-space-2",
         "--rui-surface-edge",
         "--rui-surface-elevation",
@@ -409,6 +410,7 @@
         "--rui-primary",
         "--rui-radius-surface",
         "--rui-space-1",
+        "--rui-space-2",
         "--rui-text",
         "--rui-text-muted"
       ]
@@ -418,21 +420,27 @@
         "field"
       ],
       "componentTokens": [
+        "--rui-component-input-bg-disabled",
+        "--rui-component-input-bg-rest",
         "--rui-component-input-border-rest",
+        "--rui-component-input-chip-radius",
+        "--rui-component-input-height",
         "--rui-component-input-padding-x",
         "--rui-component-input-radius"
       ],
       "semanticTokens": [
-        "--rui-button-height",
+        "--rui-border-width",
         "--rui-compact-surface-padding-y",
+        "--rui-control-height-lg",
+        "--rui-control-height-sm",
+        "--rui-control-height-xs",
+        "--rui-control-inset",
         "--rui-field-elevation",
         "--rui-focus",
         "--rui-focus-width",
         "--rui-motion-duration",
         "--rui-motion-easing-emphasized",
         "--rui-opacity-disabled",
-        "--rui-radius-2xs",
-        "--rui-radius-control",
         "--rui-text-muted"
       ]
     },
@@ -541,6 +549,7 @@
         "--rui-component-button-outline-bg-hover",
         "--rui-component-button-outline-bg-rest",
         "--rui-component-button-outline-border",
+        "--rui-component-button-outline-border-hover",
         "--rui-component-button-outline-fg",
         "--rui-component-toggle-pressed-bg",
         "--rui-component-toggle-pressed-edge",
@@ -616,6 +625,7 @@
       ],
       "semanticTokens": [
         "--rui-active",
+        "--rui-control-height-lg",
         "--rui-control-height-sm",
         "--rui-control-height-xs",
         "--rui-duration-fast",
@@ -726,6 +736,10 @@
         "--rui-compact-surface-gap",
         "--rui-compact-surface-padding-x",
         "--rui-compact-surface-padding-y",
+        "--rui-container-2xl",
+        "--rui-container-4xl",
+        "--rui-container-lg",
+        "--rui-container-sm",
         "--rui-duration-fast",
         "--rui-elevated",
         "--rui-floating-backdrop",
@@ -733,7 +747,6 @@
         "--rui-floating-fill",
         "--rui-line-interface",
         "--rui-overlay",
-        "--rui-radius-lg",
         "--rui-radius-surface",
         "--rui-shadow-dialog",
         "--rui-space-8",
@@ -758,8 +771,8 @@
         "--rui-floating-elevation",
         "--rui-floating-fill",
         "--rui-overlay",
-        "--rui-radius-lg",
-        "--rui-radius-md",
+        "--rui-radius-control",
+        "--rui-radius-surface",
         "--rui-surface",
         "--rui-surface-floating-edge",
         "--rui-text",
@@ -917,6 +930,10 @@
       "componentTokens": [],
       "semanticTokens": [
         "--rui-blur-overlay",
+        "--rui-container-2xl",
+        "--rui-container-4xl",
+        "--rui-container-lg",
+        "--rui-container-sm",
         "--rui-duration-normal",
         "--rui-elevated",
         "--rui-floating-backdrop",
@@ -983,6 +1000,7 @@
       "materials": [],
       "componentTokens": [],
       "semanticTokens": [
+        "--rui-border",
         "--rui-content-gap",
         "--rui-content-gap-sm",
         "--rui-empty-padding",
@@ -1201,7 +1219,8 @@
         "--rui-outline-width",
         "--rui-radius-lg",
         "--rui-radius-md",
-        "--rui-radius-sm",
+        "--rui-radius-surface",
+        "--rui-radius-surface-inset",
         "--rui-space-1",
         "--rui-space-2",
         "--rui-space-8",
@@ -1246,7 +1265,7 @@
         "--rui-opacity-disabled",
         "--rui-radius-full",
         "--rui-radius-lg",
-        "--rui-radius-md",
+        "--rui-radius-xs",
         "--rui-space-1",
         "--rui-space-2",
         "--rui-surface",
@@ -1434,11 +1453,16 @@
       "componentTokens": [
         "--rui-component-input-bg-rest",
         "--rui-component-input-border-rest",
+        "--rui-component-input-chip-radius",
+        "--rui-component-input-height",
         "--rui-component-input-radius"
       ],
       "semanticTokens": [
-        "--rui-control-height",
+        "--rui-border-width",
+        "--rui-control-height-lg",
+        "--rui-control-height-sm",
         "--rui-control-height-xs",
+        "--rui-control-inset",
         "--rui-danger",
         "--rui-field-elevation",
         "--rui-focus",
@@ -1446,7 +1470,6 @@
         "--rui-motion-duration",
         "--rui-motion-easing-emphasized",
         "--rui-opacity-disabled",
-        "--rui-radius-sm",
         "--rui-text-muted"
       ]
     },
@@ -1654,9 +1677,7 @@
     "overlay-provider": {
       "materials": [],
       "componentTokens": [],
-      "semanticTokens": [
-        "--rui-content-padding"
-      ]
+      "semanticTokens": []
     },
     "inline-edit": {
       "materials": [],
@@ -1671,8 +1692,10 @@
       ],
       "componentTokens": [],
       "semanticTokens": [
+        "--rui-control-inset",
         "--rui-panel-backdrop",
-        "--rui-radius-lg",
+        "--rui-radius-track",
+        "--rui-radius-track-bordered-inset",
         "--rui-space-1",
         "--rui-space-4",
         "--rui-surface-edge",
@@ -1752,7 +1775,7 @@
         "--rui-control-elevation",
         "--rui-control-height",
         "--rui-control-height-lg",
-        "--rui-control-height-xl",
+        "--rui-control-height-sm",
         "--rui-danger",
         "--rui-focus",
         "--rui-focus-width",
@@ -1870,7 +1893,7 @@
         "--rui-opacity-disabled",
         "--rui-outline-width",
         "--rui-primary",
-        "--rui-radius-sm",
+        "--rui-radius-surface-inset",
         "--rui-radius-xs",
         "--rui-space-2",
         "--rui-space-3",
@@ -1931,7 +1954,9 @@
         "panel",
         "item"
       ],
-      "componentTokens": [],
+      "componentTokens": [
+        "--rui-component-menu-item-radius"
+      ],
       "semanticTokens": [
         "--rui-active",
         "--rui-border",
@@ -1952,7 +1977,6 @@
         "--rui-motion-easing",
         "--rui-opacity-disabled",
         "--rui-panel-backdrop",
-        "--rui-radius-md",
         "--rui-radius-surface",
         "--rui-space-3",
         "--rui-surface",
@@ -2141,6 +2165,7 @@
         "item"
       ],
       "componentTokens": [
+        "--rui-component-menu-item-radius",
         "--rui-component-table-cell-padding-x",
         "--rui-component-table-cell-padding-y",
         "--rui-component-table-header-padding-x"
@@ -2210,7 +2235,8 @@
         "--rui-motion-easing-emphasized",
         "--rui-radius-control",
         "--rui-radius-lg",
-        "--rui-radius-sm",
+        "--rui-radius-surface",
+        "--rui-radius-surface-inset",
         "--rui-success",
         "--rui-surface",
         "--rui-text",
@@ -2726,6 +2752,10 @@
         "name": "DiffViewer 差异查看"
       },
       {
+        "id": "empty",
+        "name": "Empty"
+      },
+      {
         "id": "file-upload",
         "name": "FileUpload 文件上传"
       },
@@ -2880,6 +2910,14 @@
         "name": "ColorPicker / ColorInput"
       },
       {
+        "id": "input-group",
+        "name": "Input Group"
+      },
+      {
+        "id": "number-field",
+        "name": "InputNumber"
+      },
+      {
         "id": "input-tags",
         "name": "InputTags"
       },
@@ -2917,10 +2955,6 @@
       }
     ],
     "--rui-button-height": [
-      {
-        "id": "input-group",
-        "name": "Input Group"
-      },
       {
         "id": "menubar",
         "name": "Menubar"
@@ -3260,40 +3294,6 @@
         "name": "TreeSelect 树选择"
       }
     ],
-    "--rui-component-button-accent-bg-disabled": [
-      {
-        "id": "button",
-        "name": "Button"
-      }
-    ],
-    "--rui-component-button-accent-bg-hover": [
-      {
-        "id": "button",
-        "name": "Button"
-      }
-    ],
-    "--rui-component-button-accent-bg-pressed": [
-      {
-        "id": "button",
-        "name": "Button"
-      }
-    ],
-    "--rui-component-button-accent-bg-rest": [
-      {
-        "id": "button",
-        "name": "Button"
-      }
-    ],
-    "--rui-component-button-accent-fg": [
-      {
-        "id": "button",
-        "name": "Button"
-      },
-      {
-        "id": "button-group",
-        "name": "Button Group"
-      }
-    ],
     "--rui-component-button-destructive-bg-disabled": [
       {
         "id": "button",
@@ -3454,6 +3454,16 @@
       {
         "id": "button-group",
         "name": "Button Group"
+      },
+      {
+        "id": "toggle",
+        "name": "Toggle"
+      }
+    ],
+    "--rui-component-button-outline-border-hover": [
+      {
+        "id": "button",
+        "name": "Button"
       },
       {
         "id": "toggle",
@@ -3702,8 +3712,16 @@
         "name": "Input"
       },
       {
+        "id": "input-group",
+        "name": "Input Group"
+      },
+      {
         "id": "input-otp",
         "name": "InputOtp"
+      },
+      {
+        "id": "input-tags",
+        "name": "InputTags"
       },
       {
         "id": "select",
@@ -3756,12 +3774,20 @@
         "name": "Input"
       },
       {
+        "id": "input-group",
+        "name": "Input Group"
+      },
+      {
         "id": "number-field",
         "name": "InputNumber"
       },
       {
         "id": "input-otp",
         "name": "InputOtp"
+      },
+      {
+        "id": "input-tags",
+        "name": "InputTags"
       },
       {
         "id": "select",
@@ -3844,6 +3870,14 @@
         "name": "ColorPicker / ColorInput"
       },
       {
+        "id": "input-group",
+        "name": "Input Group"
+      },
+      {
+        "id": "number-field",
+        "name": "InputNumber"
+      },
+      {
         "id": "input-tags",
         "name": "InputTags"
       }
@@ -3864,8 +3898,24 @@
     ],
     "--rui-component-input-height": [
       {
+        "id": "color-picker",
+        "name": "ColorPicker / ColorInput"
+      },
+      {
         "id": "input",
         "name": "Input"
+      },
+      {
+        "id": "input-group",
+        "name": "Input Group"
+      },
+      {
+        "id": "number-field",
+        "name": "InputNumber"
+      },
+      {
+        "id": "input-tags",
+        "name": "InputTags"
       },
       {
         "id": "select",
@@ -4228,8 +4278,16 @@
         "name": "Context Menu"
       },
       {
+        "id": "data-table",
+        "name": "DataTable 数据表格"
+      },
+      {
         "id": "dropdown-menu",
         "name": "Dropdown Menu"
+      },
+      {
+        "id": "input-tags",
+        "name": "InputTags"
       },
       {
         "id": "menubar",
@@ -4246,6 +4304,10 @@
       {
         "id": "select",
         "name": "Select"
+      },
+      {
+        "id": "tree-table",
+        "name": "TreeTable 树表格"
       }
     ],
     "--rui-component-menu-popup-padding-x": [
@@ -4336,6 +4398,10 @@
       {
         "id": "dropdown-menu",
         "name": "Dropdown Menu"
+      },
+      {
+        "id": "input-tags",
+        "name": "InputTags"
       },
       {
         "id": "menubar",
@@ -4530,6 +4596,14 @@
       {
         "id": "dashboard",
         "name": "Dashboard / 工作台区域"
+      },
+      {
+        "id": "dialog",
+        "name": "Dialog"
+      },
+      {
+        "id": "drawer",
+        "name": "Drawer"
       }
     ],
     "--rui-container-2xs": [
@@ -4572,6 +4646,16 @@
         "name": "RichTextEditor 富文本编辑"
       }
     ],
+    "--rui-container-4xl": [
+      {
+        "id": "dialog",
+        "name": "Dialog"
+      },
+      {
+        "id": "drawer",
+        "name": "Drawer"
+      }
+    ],
     "--rui-container-5xl": [
       {
         "id": "image-gallery",
@@ -4582,6 +4666,14 @@
       {
         "id": "activity-timeline",
         "name": "ActivityTimeline 活动时间线"
+      },
+      {
+        "id": "dialog",
+        "name": "Dialog"
+      },
+      {
+        "id": "drawer",
+        "name": "Drawer"
       }
     ],
     "--rui-container-md": [
@@ -4598,6 +4690,14 @@
       {
         "id": "composition",
         "name": "Composition / 页面积木"
+      },
+      {
+        "id": "dialog",
+        "name": "Dialog"
+      },
+      {
+        "id": "drawer",
+        "name": "Drawer"
       }
     ],
     "--rui-container-xl": [
@@ -4934,10 +5034,6 @@
         "name": "OrganizationChart 组织结构图"
       },
       {
-        "id": "overlay-provider",
-        "name": "OverlayProvider 命令式浮层"
-      },
-      {
         "id": "rich-text-editor",
         "name": "RichTextEditor 富文本编辑"
       },
@@ -5070,10 +5166,6 @@
         "name": "FileUpload 文件上传"
       },
       {
-        "id": "number-field",
-        "name": "InputNumber"
-      },
-      {
         "id": "input-otp",
         "name": "InputOtp"
       },
@@ -5140,6 +5232,14 @@
         "name": "Input"
       },
       {
+        "id": "input-group",
+        "name": "Input Group"
+      },
+      {
+        "id": "number-field",
+        "name": "InputNumber"
+      },
+      {
         "id": "input-otp",
         "name": "InputOtp"
       },
@@ -5156,6 +5256,10 @@
         "name": "OneTimeCode"
       },
       {
+        "id": "select",
+        "name": "Select"
+      },
+      {
         "id": "toggle",
         "name": "Toggle"
       },
@@ -5165,6 +5269,10 @@
       }
     ],
     "--rui-control-height-sm": [
+      {
+        "id": "account-menu",
+        "name": "AccountMenu 账号菜单"
+      },
       {
         "id": "activity-timeline",
         "name": "ActivityTimeline 活动时间线"
@@ -5184,6 +5292,14 @@
       {
         "id": "input",
         "name": "Input"
+      },
+      {
+        "id": "input-group",
+        "name": "Input Group"
+      },
+      {
+        "id": "number-field",
+        "name": "InputNumber"
       },
       {
         "id": "input-tags",
@@ -5220,10 +5336,6 @@
     ],
     "--rui-control-height-xl": [
       {
-        "id": "account-menu",
-        "name": "AccountMenu 账号菜单"
-      },
-      {
         "id": "button",
         "name": "Button"
       }
@@ -5242,16 +5354,16 @@
         "name": "Collapsible"
       },
       {
-        "id": "color-picker",
-        "name": "ColorPicker / ColorInput"
-      },
-      {
         "id": "combobox",
         "name": "Combobox"
       },
       {
         "id": "input",
         "name": "Input"
+      },
+      {
+        "id": "input-group",
+        "name": "Input Group"
       },
       {
         "id": "number-field",
@@ -5300,6 +5412,22 @@
     ],
     "--rui-control-inset": [
       {
+        "id": "color-picker",
+        "name": "ColorPicker / ColorInput"
+      },
+      {
+        "id": "input-group",
+        "name": "Input Group"
+      },
+      {
+        "id": "number-field",
+        "name": "InputNumber"
+      },
+      {
+        "id": "input-tags",
+        "name": "InputTags"
+      },
+      {
         "id": "listbox",
         "name": "Listbox"
       },
@@ -5310,6 +5438,10 @@
       {
         "id": "tabs",
         "name": "Tabs"
+      },
+      {
+        "id": "toolbar",
+        "name": "Toolbar 工具栏"
       }
     ],
     "--rui-control-thumb": [
@@ -7578,10 +7710,6 @@
     ],
     "--rui-radius-2xs": [
       {
-        "id": "input-group",
-        "name": "Input Group"
-      },
-      {
         "id": "tooltip",
         "name": "Tooltip"
       }
@@ -7592,12 +7720,12 @@
         "name": "AccountMenu 账号菜单"
       },
       {
-        "id": "file-upload",
-        "name": "FileUpload 文件上传"
+        "id": "alert-dialog",
+        "name": "Alert Dialog"
       },
       {
-        "id": "input-group",
-        "name": "Input Group"
+        "id": "file-upload",
+        "name": "FileUpload 文件上传"
       },
       {
         "id": "input-otp",
@@ -7640,6 +7768,10 @@
       {
         "id": "avatar",
         "name": "Avatar"
+      },
+      {
+        "id": "badge",
+        "name": "Badge"
       },
       {
         "id": "carousel",
@@ -7732,10 +7864,6 @@
     ],
     "--rui-radius-lg": [
       {
-        "id": "alert-dialog",
-        "name": "Alert Dialog"
-      },
-      {
         "id": "carousel",
         "name": "Carousel"
       },
@@ -7752,10 +7880,6 @@
         "name": "DataTable 数据表格"
       },
       {
-        "id": "dialog",
-        "name": "Dialog"
-      },
-      {
         "id": "diff-viewer",
         "name": "DiffViewer 差异查看"
       },
@@ -7770,10 +7894,6 @@
       {
         "id": "image-gallery",
         "name": "ImageGallery"
-      },
-      {
-        "id": "input-tags",
-        "name": "InputTags"
       },
       {
         "id": "kanban",
@@ -7796,26 +7916,14 @@
         "name": "Terminal 终端"
       },
       {
-        "id": "toolbar",
-        "name": "Toolbar 工具栏"
-      },
-      {
         "id": "user",
         "name": "User 用户"
       }
     ],
     "--rui-radius-md": [
       {
-        "id": "alert-dialog",
-        "name": "Alert Dialog"
-      },
-      {
         "id": "chart",
         "name": "Chart 图表"
-      },
-      {
-        "id": "compare",
-        "name": "Compare"
       },
       {
         "id": "data-table",
@@ -7824,10 +7932,6 @@
       {
         "id": "image-gallery",
         "name": "ImageGallery"
-      },
-      {
-        "id": "input-tags",
-        "name": "InputTags"
       },
       {
         "id": "kanban",
@@ -7850,10 +7954,6 @@
         "name": "Tooltip"
       },
       {
-        "id": "tree-table",
-        "name": "TreeTable 树表格"
-      },
-      {
         "id": "virtual-scroller",
         "name": "VirtualScroller 虚拟滚动"
       }
@@ -7870,18 +7970,6 @@
       {
         "id": "diff-viewer",
         "name": "DiffViewer 差异查看"
-      },
-      {
-        "id": "file-upload",
-        "name": "FileUpload 文件上传"
-      },
-      {
-        "id": "image-gallery",
-        "name": "ImageGallery"
-      },
-      {
-        "id": "number-field",
-        "name": "InputNumber"
       },
       {
         "id": "item",
@@ -7912,10 +8000,6 @@
         "name": "Tooltip"
       },
       {
-        "id": "tree",
-        "name": "Tree 树"
-      },
-      {
         "id": "user",
         "name": "User 用户"
       }
@@ -7928,6 +8012,10 @@
       {
         "id": "alert",
         "name": "Alert"
+      },
+      {
+        "id": "alert-dialog",
+        "name": "Alert Dialog"
       },
       {
         "id": "appearance-menu",
@@ -7956,6 +8044,14 @@
       {
         "id": "field",
         "name": "Field"
+      },
+      {
+        "id": "file-upload",
+        "name": "FileUpload 文件上传"
+      },
+      {
+        "id": "image-gallery",
+        "name": "ImageGallery"
       },
       {
         "id": "item",
@@ -8000,8 +8096,20 @@
     ],
     "--rui-radius-surface-inset": [
       {
+        "id": "file-upload",
+        "name": "FileUpload 文件上传"
+      },
+      {
+        "id": "image-gallery",
+        "name": "ImageGallery"
+      },
+      {
         "id": "listbox",
         "name": "Listbox"
+      },
+      {
+        "id": "tree",
+        "name": "Tree 树"
       },
       {
         "id": "tree-select",
@@ -8012,6 +8120,16 @@
       {
         "id": "tabs",
         "name": "Tabs"
+      },
+      {
+        "id": "toolbar",
+        "name": "Toolbar 工具栏"
+      }
+    ],
+    "--rui-radius-track-bordered-inset": [
+      {
+        "id": "toolbar",
+        "name": "Toolbar 工具栏"
       }
     ],
     "--rui-radius-track-inset": [
@@ -8022,8 +8140,16 @@
     ],
     "--rui-radius-xs": [
       {
+        "id": "badge",
+        "name": "Badge"
+      },
+      {
         "id": "checkbox",
         "name": "Checkbox"
+      },
+      {
+        "id": "compare",
+        "name": "Compare"
       },
       {
         "id": "tree",
@@ -8098,10 +8224,6 @@
       {
         "id": "carousel",
         "name": "Carousel"
-      },
-      {
-        "id": "color-picker",
-        "name": "ColorPicker / ColorInput"
       },
       {
         "id": "compare",
@@ -8264,6 +8386,10 @@
       {
         "id": "date-picker",
         "name": "DatePicker 日期选择"
+      },
+      {
+        "id": "field",
+        "name": "Field"
       },
       {
         "id": "image-gallery",

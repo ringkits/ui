@@ -21,7 +21,7 @@
 
 ## Border & Focus
 
-`--rui-border` · `--rui-border-control` · `--rui-border-divider` · `--rui-border-fine` · `--rui-border-frame` · `--rui-border-popup` · `--rui-border-separator` · `--rui-border-strong` · `--rui-border-width` · `--rui-color-border` · `--rui-focus` · `--rui-focus-width`
+`--rui-border` · `--rui-border-control` · `--rui-border-control-hover` · `--rui-border-divider` · `--rui-border-fine` · `--rui-border-frame` · `--rui-border-popup` · `--rui-border-separator` · `--rui-border-strong` · `--rui-border-width` · `--rui-color-border` · `--rui-focus` · `--rui-focus-width`
 
 ## Semantic Status & Accent
 
@@ -29,7 +29,7 @@
 
 ## Radius
 
-`--rui-radius` · `--rui-radius-2xl` · `--rui-radius-2xs` · `--rui-radius-3xl` · `--rui-radius-composer` · `--rui-radius-control` · `--rui-radius-control-inset` · `--rui-radius-documentation` · `--rui-radius-full` · `--rui-radius-lg` · `--rui-radius-md` · `--rui-radius-sm` · `--rui-radius-surface` · `--rui-radius-surface-inset` · `--rui-radius-track` · `--rui-radius-track-inset` · `--rui-radius-xs`
+`--rui-radius` · `--rui-radius-2xl` · `--rui-radius-2xs` · `--rui-radius-3xl` · `--rui-radius-composer` · `--rui-radius-control` · `--rui-radius-control-inset` · `--rui-radius-documentation` · `--rui-radius-full` · `--rui-radius-lg` · `--rui-radius-md` · `--rui-radius-sm` · `--rui-radius-surface` · `--rui-radius-surface-inset` · `--rui-radius-track` · `--rui-radius-track-bordered-inset` · `--rui-radius-track-inset` · `--rui-radius-xs`
 
 ## Spacing & Padding
 

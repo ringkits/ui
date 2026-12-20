@@ -205,10 +205,10 @@ export function TerminalPromptDemo() {
 export function ConfirmPopoverDemo() {
   const [message, setMessage] = useState('尚未删除本地草稿。');
   return (
-    <div className="grid gap-[var(--rui-content-gap-sm)]">
+    <div className="grid justify-items-start gap-[var(--rui-content-gap-sm)]">
       <ConfirmPopover
         trigger={
-          <Button type="button" variant="outline" size="sm">
+          <Button type="button" variant="outline">
             <Trash2 aria-hidden="true" />
             删除草稿
           </Button>
@@ -502,8 +502,8 @@ function OverlayProviderDemoLauncher() {
     setStatus(outcome.status === 'closed' ? '已应用本地设置' : `已关闭：${outcome.reason}`);
   }
   return (
-    <div className="grid gap-[var(--rui-content-gap-sm)]">
-      <Button type="button" size="sm" variant="outline" onClick={open}>
+    <div className="grid justify-items-start gap-[var(--rui-content-gap-sm)]">
+      <Button type="button" variant="outline" onClick={open}>
         打开设置浮层
       </Button>
       <p role="status" className="text-xs text-muted-foreground">

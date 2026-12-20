@@ -137,7 +137,10 @@ const textWraps = {
 };
 export type TextWrap = keyof typeof textWraps;
 
-/** Text roles are independent of HTML semantics and retain full content by default. */
+/**
+ * Text roles are independent of HTML semantics and retain full content by default.
+ * Use `wrap="nowrap"` (includes `shrink-0`) only for short labels/tokens; use `wrap="truncate"` for longer single-line copy.
+ */
 export function Text({
   as: Tag = 'p',
   variant = 'body',

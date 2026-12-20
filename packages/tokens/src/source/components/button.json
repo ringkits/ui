@@ -40,26 +40,6 @@
     "$description": "Primary button text.",
     "$value": "{themes.dark.on-primary}"
   },
-  "accent-bg-rest": {
-    "$type": "color",
-    "$value": "{themes.dark.action-accent}"
-  },
-  "accent-bg-hover": {
-    "$type": "color",
-    "$value": "{themes.dark.action-accent-hover}"
-  },
-  "accent-bg-pressed": {
-    "$type": "color",
-    "$value": "{themes.dark.action-accent-hover}"
-  },
-  "accent-bg-disabled": {
-    "$type": "color",
-    "$value": "{themes.dark.action-accent}"
-  },
-  "accent-fg": {
-    "$type": "color",
-    "$value": "{themes.dark.on-action-accent}"
-  },
   "outline-bg-rest": {
     "$type": "color",
     "$value": "{themes.dark.button-outline-bg-rest}"
@@ -79,6 +59,10 @@
   "outline-border": {
     "$type": "color",
     "$value": "{themes.dark.border-control}"
+  },
+  "outline-border-hover": {
+    "$type": "color",
+    "$value": "{themes.dark.border-control-hover}"
   },
   "outline-fg": {
     "$type": "color",
@@ -104,7 +88,7 @@
     "$type": "color",
     "$value": "{themes.dark.border-control}",
     "$extensions": {
-      "ring": { "css": "color-mix(in srgb, {themes.dark.border-control} 75%, transparent)" }
+      "ring": { "css": "color-mix(in srgb, {themes.dark.border-control} 65%, transparent)" }
     }
   },
   "secondary-fg": {

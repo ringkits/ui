@@ -194,7 +194,10 @@ export function Toolbar({
         data-toolbar-roving="true"
         size={revealLabel ? size : size === 'xs' ? 'icon-xs' : 'icon-sm'}
         variant={item.variant ?? 'ghost'}
-        className={item.kind === 'toggle' ? 'rui-toggle' : undefined}
+        className={cx(
+          'rounded-[var(--rui-radius-track-bordered-inset)]',
+          item.kind === 'toggle' && 'rui-toggle',
+        )}
         disabled={itemDisabled}
         aria-label={name}
         aria-pressed={item.kind === 'toggle' ? Boolean(item.pressed) : undefined}
@@ -225,7 +228,7 @@ export function Toolbar({
       aria-orientation="horizontal"
       aria-disabled={disabled || undefined}
       className={cx(
-        'flex min-w-0 items-center gap-[var(--rui-space-1)] rounded-lg p-[var(--rui-space-1)]',
+        'flex min-w-0 items-center gap-[var(--rui-space-1)] rounded-[var(--rui-radius-track)] p-[var(--rui-control-inset)]',
         panelSurfaceClassName,
         center == null && end == null && status == null && 'w-fit max-w-full',
         className,
@@ -269,6 +272,7 @@ export function Toolbar({
                 data-toolbar-roving="true"
                 size={size === 'xs' ? 'icon-xs' : 'icon-sm'}
                 variant="ghost"
+                className="rounded-[var(--rui-radius-track-bordered-inset)]"
                 aria-label={overflowLabel}
                 title={overflowLabel}
                 disabled={disabled}

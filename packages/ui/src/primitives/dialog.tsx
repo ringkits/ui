@@ -2,7 +2,11 @@ import { ThemePortalScope } from '../theme.js';
 import { popupSurfaceClassName } from '../recipes/index.js';
 import * as React from 'react';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
-import { OverlayLayoutContext } from '../lib/layout-context.js';
+import {
+  LayoutOwnershipContext,
+  OverlayLayoutContext,
+  useLayoutOwnership,
+} from '../lib/layout-context.js';
 import { cn, mergeStateClassName } from '../lib/utils.js';
 
 import { Button } from './button.js';
@@ -11,11 +15,11 @@ import { XIcon } from 'lucide-react';
 export type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
 const dialogSizeClassNames: Record<DialogSize, string> = {
-  sm: 'sm:max-w-sm',
-  md: 'sm:max-w-lg',
-  lg: 'sm:max-w-2xl',
-  xl: 'sm:max-w-4xl',
-  full: 'sm:max-w-6xl',
+  sm: 'max-w-[min(calc(100%-var(--rui-space-8)),var(--rui-container-sm))]',
+  md: 'max-w-[min(calc(100%-var(--rui-space-8)),var(--rui-container-lg))]',
+  lg: 'max-w-[min(calc(100%-var(--rui-space-8)),var(--rui-container-2xl))]',
+  xl: 'max-w-[min(calc(100%-var(--rui-space-8)),var(--rui-container-4xl))]',
+  full: 'max-w-[calc(100%-var(--rui-space-8))]',
 };
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
@@ -67,7 +71,7 @@ function DialogContent({
 }) {
   const resolvedSize: DialogSize = size ?? (variant === 'compact' ? 'md' : 'sm');
   const overlayLayout = React.useMemo(
-    () => ({ kind: 'dialog' as const, size: resolvedSize }),
+    () => ({ kind: 'dialog' as const, size: resolvedSize, narrow: resolvedSize === 'sm' }),
     [resolvedSize],
   );
   return (
@@ -81,11 +85,11 @@ function DialogContent({
           className,
           [
             // Layout
-            'group/dialog-content fixed top-1/2 left-1/2 z-[var(--rui-z-dialog)] flex w-full max-w-[calc(100%-var(--rui-space-8))] max-h-[calc(100dvh-var(--rui-space-8))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-y-auto has-[[data-slot=dialog-body]]:overflow-hidden',
+            'group/dialog-content fixed top-1/2 left-1/2 z-[var(--rui-z-dialog)] flex w-full max-h-[calc(100dvh-var(--rui-space-8))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-y-auto has-[[data-slot=dialog-body]]:overflow-hidden',
             // Spacing
             'gap-4',
             // Surface
-            'rounded-lg bg-popover',
+            'rounded-surface bg-popover',
             // Spacing
             'p-4',
             // Typography
@@ -126,22 +130,35 @@ function DialogContent({
 function DialogBody({
   className,
   flush = false,
+  tabIndex = 0,
   ...props
 }: React.ComponentProps<'div'> & {
   flush?: boolean;
 }) {
+  const parent = useLayoutOwnership();
+  const ownership = React.useMemo(
+    () => ({
+      borderedSurface: parent.borderedSurface,
+      insetOwner: flush ? null : 'DialogBody',
+    }),
+    [flush, parent.borderedSurface],
+  );
   return (
-    <div
-      data-slot="dialog-body"
-      data-flush={flush || undefined}
-      className={cn(
-        'min-h-0 min-w-0 flex-1 overflow-auto',
-        !flush &&
-          'group-data-[variant=compact]/dialog-content:px-[var(--rui-compact-surface-padding-x)] group-data-[variant=compact]/dialog-content:py-[var(--rui-compact-surface-padding-y)]',
-        className,
-      )}
-      {...props}
-    />
+    <LayoutOwnershipContext.Provider value={ownership}>
+      <div
+        data-slot="dialog-body"
+        data-flush={flush || undefined}
+        tabIndex={tabIndex}
+        className={cn(
+          'rui-scroll-focus min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain',
+          !flush
+            ? '-mx-4 px-4 py-1 group-data-[variant=compact]/dialog-content:mx-0 group-data-[variant=compact]/dialog-content:px-[var(--rui-compact-surface-padding-x)] group-data-[variant=compact]/dialog-content:py-[var(--rui-compact-surface-padding-y)]'
+            : '-mx-4 group-data-[variant=compact]/dialog-content:mx-0',
+          className,
+        )}
+        {...props}
+      />
+    </LayoutOwnershipContext.Provider>
   );
 }
 

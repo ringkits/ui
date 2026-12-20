@@ -360,7 +360,7 @@ export function OrderList({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             disabled={disabled}
-            controlSize="sm"
+            size="sm"
             className="ps-7"
           />
         </div>

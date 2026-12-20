@@ -36,7 +36,7 @@ function Menubar({ className, ...props }: MenubarPrimitive.Props) {
       data-slot="menubar"
       className={mergeStateClassName(
         className,
-        'flex h-[calc(var(--rui-button-height)+var(--rui-control-inset)*2)] items-center gap-0.5 rounded-[var(--rui-component-menu-popup-radius)] border p-[var(--rui-control-inset)]',
+        'flex h-[var(--rui-button-height)] items-center gap-0.5 rounded-[var(--rui-component-menu-popup-radius)] border p-[var(--rui-control-inset)]',
       )}
       {...props}
     />
@@ -61,7 +61,7 @@ function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof Dro
       data-slot="menubar-trigger"
       className={mergeStateClassName(
         className,
-        'flex items-center h-[var(--rui-button-height)] rounded-[var(--rui-component-menu-bar-item-radius)] px-2 text-[length:var(--rui-action-font-size)] font-normal outline-hidden select-none',
+        'flex items-center h-full rounded-[var(--rui-component-menu-bar-item-radius)] px-2 text-[length:var(--rui-action-font-size)] font-normal outline-hidden select-none',
         hoverSurfaceClassName,
         activeSurfaceClassName,
         controlTransitionClassName,

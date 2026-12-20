@@ -2,6 +2,7 @@ import { HiddenInput } from '../primitives/form-input.js';
 import * as React from 'react';
 import { ChevronDown, Search } from 'lucide-react';
 import { Button } from '../primitives/button.js';
+import type { ControlSize } from '../primitives/input.js';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '../primitives/input-group.js';
 import { Label } from '../primitives/label.js';
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '../primitives/popover.js';
@@ -51,6 +52,7 @@ export interface TreeSelectProps {
   name?: string;
   form?: string;
   id?: string;
+  size?: ControlSize;
   className?: string;
 }
 
@@ -132,6 +134,7 @@ export function TreeSelect({
   name,
   form,
   id: suppliedId,
+  size = 'default',
   className,
 }: TreeSelectProps) {
   const generatedId = React.useId();
@@ -253,6 +256,7 @@ export function TreeSelect({
               role="combobox"
               aria-autocomplete="none"
               variant="outline"
+              size={size}
               disabled={disabled}
               aria-required={required || undefined}
               aria-invalid={error ? true : undefined}

@@ -20,7 +20,6 @@ import {
   Panel,
   SelectInput,
   Skeleton,
-  Stack,
 } from '@ringkits/ui/basic';
 import { PreviewBoundary } from '../../PreviewBoundary';
 import { sitePath } from '../../routes';
@@ -46,47 +45,167 @@ const fullSurfaces = new Set([
   'diff-viewer',
   'log-viewer',
 ]);
-// Keep short controls together and put taller examples at the end of each group.
-const larger = new Set([
-  'file-upload',
-  'password-input',
-  'listbox',
-  'knob',
-  'context-menu',
-  'stepper',
-  'accordion',
-  'aspect-ratio',
-  'card',
-  'scroll-area',
-  'splitter',
-  'alert',
-  'empty',
-  'meter',
-  'carousel',
-  'code-block',
-  'compare',
-  'image-gallery',
-  'markdown-content',
-]);
-const tallest = new Set([
-  'form',
-  'transfer',
-  'content-toc',
-  'scroll-top',
-  'sidebar',
-  'settings-section',
-]);
-function rowOrder(id: string) {
-  return tallest.has(id) ? 2 : larger.has(id) ? 1 : 0;
+// Order the overview from smallest atomic controls at the top to largest composite widgets at the bottom.
+interface ComplexityTier {
+  id: string;
+  title: string;
+  minColumnWidth: 'xs' | 'md';
+  ids: readonly string[];
 }
-const groups = componentCategories
-  .map(({ category, title, items }) => ({
-    category,
-    title,
-    items: items
-      .filter(({ component }) => !fullSurfaces.has(component!.id))
-      .sort((a, b) => rowOrder(a.component!.id) - rowOrder(b.component!.id)),
-  }))
+
+const complexityTiers: readonly ComplexityTier[] = [
+  {
+    id: 'atoms',
+    title: '基础小件与操作',
+    minColumnWidth: 'xs',
+    ids: [
+      'badge',
+      'kbd',
+      'switch',
+      'button',
+      'button-group',
+      'spinner',
+      'toggle',
+      'toggle-group',
+      'toolbar',
+      'tooltip',
+      'popover',
+      'collapsible',
+      'command',
+      'appearance-menu',
+      'drawer',
+      'avatar',
+      'user',
+      'account-menu',
+    ],
+  },
+  {
+    id: 'inputs',
+    title: '单行输入与选择',
+    minColumnWidth: 'xs',
+    ids: [
+      'input',
+      'field',
+      'input-group',
+      'input-mask',
+      'input-otp',
+      'color-picker',
+      'combobox',
+      'date-picker',
+      'input-tags',
+      'rating',
+      'inline-edit',
+      'slider',
+      'radio-group',
+      'select',
+      'number-field',
+      'one-time-code',
+      'textarea',
+      'checkbox',
+    ],
+  },
+  {
+    id: 'nav-feedback',
+    title: '导航、菜单与轻反馈',
+    minColumnWidth: 'xs',
+    ids: [
+      'breadcrumb',
+      'confirm-popover',
+      'overlay-provider',
+      'skeleton',
+      'item',
+      'pagination',
+      'alert-dialog',
+      'dropdown-menu',
+      'navigation-menu',
+      'separator',
+      'menubar',
+      'progress',
+      'toast',
+      'dialog',
+      'section-label',
+    ],
+  },
+  {
+    id: 'blocks',
+    title: '中型控件与内容块',
+    minColumnWidth: 'md',
+    ids: [
+      'banner',
+      'tabs',
+      'cascader',
+      'tree-select',
+      'password-input',
+      'context-menu',
+      'compare',
+      'code-block',
+      'carousel',
+      'card',
+      'accordion',
+      'alert',
+    ],
+  },
+  {
+    id: 'widgets',
+    title: '复合视图与交互块',
+    minColumnWidth: 'md',
+    ids: [
+      'file-upload',
+      'splitter',
+      'listbox',
+      'empty',
+      'scroll-area',
+      'image-gallery',
+      'knob',
+      'key-value-editor',
+      'markdown-content',
+      'stepper',
+      'meter',
+      'tree',
+      'aspect-ratio',
+      'timeline',
+    ],
+  },
+  {
+    id: 'complex',
+    title: '大型表单与工作台模块',
+    minColumnWidth: 'md',
+    ids: [
+      'activity-timeline',
+      'transfer',
+      'content-toc',
+      'order-list',
+      'sidebar',
+      'scroll-top',
+      'form',
+      'chart',
+      'settings-section',
+    ],
+  },
+];
+
+const overviewPages = componentCategories.flatMap(({ items }) =>
+  items.filter(({ component }) => !fullSurfaces.has(component!.id)),
+);
+const pageById = new Map(overviewPages.map((page) => [page.component!.id, page]));
+const assignedIds = new Set(complexityTiers.flatMap((tier) => tier.ids));
+const unassignedPages = overviewPages.filter((page) => !assignedIds.has(page.component!.id));
+
+const groups = complexityTiers
+  .map((tier) => {
+    const items = tier.ids
+      .map((id) => pageById.get(id))
+      .filter((page): page is (typeof overviewPages)[number] => Boolean(page));
+    if (tier.id === 'blocks' && unassignedPages.length) {
+      items.push(...unassignedPages);
+    }
+    return {
+      category: tier.id,
+      title: tier.title,
+      minColumnWidth: tier.minColumnWidth,
+      items,
+    };
+  })
   .filter((group) => group.items.length);
 const options = [
   { value: '', label: '全部分类' },
@@ -254,20 +373,29 @@ export default function ComponentOverview() {
           >
             <Panel.Header title={group.title} />
             <Panel.Content>
-              <Grid minColumnWidth="xs" gap="section">
+              <Grid minColumnWidth={group.minColumnWidth} gap="normal">
                 {group.items.map((page) => {
                   const id = page.component!.id;
                   return (
-                    <Stack hidden={!visible.has(page)} key={id} gap="small" data-overview-item={id}>
-                      <SiteLink
-                        className="inline-flex w-fit max-w-full items-center gap-1 rounded-sm text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:text-foreground"
-                        href={sitePath('docs/' + page.slug)}
-                      >
-                        {page.title}
-                        <ArrowUpRight aria-hidden="true" className="size-3.5" />
-                      </SiteLink>
-                      <Example id={id} />
-                    </Stack>
+                    <div
+                      hidden={!visible.has(page)}
+                      key={id}
+                      data-overview-item={id}
+                      className="flex min-w-0 flex-col rounded-[var(--rui-radius-surface)] border border-[var(--rui-border-fine)] bg-background"
+                    >
+                      <div className="flex items-center border-b border-[var(--rui-border-separator)] px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)]">
+                        <SiteLink
+                          className="inline-flex w-fit max-w-full items-center gap-1 rounded-sm text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:text-foreground"
+                          href={sitePath('docs/' + page.slug)}
+                        >
+                          {page.title}
+                          <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                        </SiteLink>
+                      </div>
+                      <div className="flex min-w-0 flex-1 flex-col p-[var(--rui-content-padding)]">
+                        <Example id={id} />
+                      </div>
+                    </div>
                   );
                 })}
               </Grid>

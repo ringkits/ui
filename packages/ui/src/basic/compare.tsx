@@ -334,7 +334,7 @@ export function Compare({
         {images && (
           <span
             className={cn(
-              'pointer-events-none absolute top-[var(--rui-space-2)] left-[var(--rui-space-2)] rounded-md bg-popover/90 px-[var(--rui-space-2)] py-[var(--rui-space-1)] text-xs text-popover-foreground',
+              'pointer-events-none absolute top-[var(--rui-space-2)] left-[var(--rui-space-2)] rounded-[var(--rui-radius-xs)] bg-popover/90 px-[var(--rui-space-2)] py-[var(--rui-space-1)] text-xs text-popover-foreground',
               raisedElevationClassName,
             )}
           >
@@ -344,7 +344,7 @@ export function Compare({
         {images && (
           <span
             className={cn(
-              'pointer-events-none absolute rounded-md bg-popover/90 px-[var(--rui-space-2)] py-[var(--rui-space-1)] text-xs text-popover-foreground',
+              'pointer-events-none absolute rounded-[var(--rui-radius-xs)] bg-popover/90 px-[var(--rui-space-2)] py-[var(--rui-space-1)] text-xs text-popover-foreground',
               raisedElevationClassName,
               horizontal
                 ? 'top-[var(--rui-space-2)] right-[var(--rui-space-2)]'

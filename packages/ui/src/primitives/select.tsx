@@ -46,7 +46,7 @@ function SelectTrigger({
   children,
   ...props
 }: SelectPrimitive.Trigger.Props & {
-  size?: 'xs' | 'sm' | 'default';
+  size?: 'xs' | 'sm' | 'default' | 'lg';
 }) {
   return (
     <SelectPrimitive.Trigger
@@ -75,7 +75,7 @@ function SelectTrigger({
         // Validation state
         'rui-validation',
         // Component state
-        'data-placeholder:text-muted-foreground data-[size=default]:h-[var(--rui-component-input-height)] data-[size=sm]:h-[var(--rui-control-height-sm)] data-[size=xs]:h-[var(--rui-control-height-xs)] data-[size=xs]:py-0',
+        'data-placeholder:text-muted-foreground data-[size=default]:h-[var(--rui-component-input-height)] data-[size=lg]:h-[var(--rui-control-height-lg)] data-[size=sm]:h-[var(--rui-control-height-sm)] data-[size=xs]:h-[var(--rui-control-height-xs)] data-[size=xs]:py-0 data-[size=xs]:text-xs',
         // Child and composition rules
         'data-[size=xs]:[&_svg]:size-3',
         // Component state

@@ -190,9 +190,9 @@ const accountMenuTriggerVariants = cva(
       },
     },
     compoundVariants: [
-      { collapsed: true, size: 'sm', className: 'size-[var(--rui-control-height)]' },
-      { collapsed: true, size: 'default', className: 'size-[var(--rui-control-height-lg)]' },
-      { collapsed: true, size: 'lg', className: 'size-[var(--rui-control-height-xl)]' },
+      { collapsed: true, size: 'sm', className: 'size-[var(--rui-control-height-sm)]' },
+      { collapsed: true, size: 'default', className: 'size-[var(--rui-control-height)]' },
+      { collapsed: true, size: 'lg', className: 'size-[var(--rui-control-height-lg)]' },
     ],
     defaultVariants: {
       variant: 'surface',

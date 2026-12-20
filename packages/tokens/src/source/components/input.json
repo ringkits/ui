@@ -26,11 +26,11 @@
   },
   "chip-radius": {
     "$type": "dimension",
-    "$description": "Chip corners follow the enclosing field at its space-1 inset.",
+    "$description": "Inner corner radius for chips, swatches and inline addon buttons nested inside a bordered input at control-inset (1px border + 2px padding).",
     "$value": "{foundation.radius-xs}",
     "$extensions": {
       "ring": {
-        "css": "calc(max(0px, {components.input.radius} - {foundation.space-1}))"
+        "css": "calc(max(0px, {components.input.radius} - {foundation.control-inset}))"
       }
     }
   },
@@ -69,7 +69,12 @@
   },
   "border-rest": {
     "$type": "color",
-    "$value": "{themes.dark.border}"
+    "$value": "{themes.dark.border}",
+    "$extensions": {
+      "ring": {
+        "css": "color-mix(in srgb, {themes.dark.border} 55%, {themes.dark.border-control})"
+      }
+    }
   },
   "border-readonly": {
     "$type": "color",

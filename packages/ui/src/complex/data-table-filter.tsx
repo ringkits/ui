@@ -346,7 +346,7 @@ function FilterEditor({
       {definition.options?.map((option) => (
         <label
           key={option.value}
-          className={`flex min-h-[var(--rui-control-height-sm)] cursor-pointer items-center gap-[var(--rui-content-gap)] rounded-md px-1.5 text-sm ${hoverSurfaceClassName}`}
+          className={`flex min-h-[var(--rui-control-height-sm)] cursor-pointer items-center gap-[var(--rui-content-gap)] rounded-[var(--rui-component-menu-item-radius)] px-1.5 text-sm ${hoverSurfaceClassName}`}
         >
           <Checkbox
             checked={value.values.includes(option.value)}

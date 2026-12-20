@@ -172,7 +172,7 @@ export function Kanban({
           <Input
             aria-label="筛选卡片"
             value={query}
-            controlSize="sm"
+            size="sm"
             className="ps-7"
             placeholder="搜索标题或描述"
             onChange={(event) => {

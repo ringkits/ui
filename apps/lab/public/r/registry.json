@@ -315,6 +315,7 @@
         "@ringkits/button",
         "@ringkits/field",
         "@ringkits/form-input",
+        "@ringkits/input",
         "@ringkits/popover",
         "@ringkits/ring-recipes",
         "@ringkits/ring-styles",
@@ -429,6 +430,7 @@
         "@ringkits/async-options-feedback",
         "@ringkits/button",
         "@ringkits/field",
+        "@ringkits/input",
         "@ringkits/input-group",
         "@ringkits/ring-recipes",
         "@ringkits/ring-styles",
@@ -1037,6 +1039,7 @@
       "registryDependencies": [
         "@ringkits/button",
         "@ringkits/field",
+        "@ringkits/input",
         "@ringkits/ring-recipes",
         "@ringkits/ring-styles",
         "@ringkits/ring-utils"
@@ -1126,6 +1129,7 @@
       ],
       "registryDependencies": [
         "@ringkits/field",
+        "@ringkits/input",
         "@ringkits/input-group",
         "@ringkits/ring-styles",
         "@ringkits/ring-utils"
@@ -1664,6 +1668,7 @@
         "@ringkits/button",
         "@ringkits/field",
         "@ringkits/form-input",
+        "@ringkits/input",
         "@ringkits/input-group",
         "@ringkits/popover",
         "@ringkits/ring-styles",

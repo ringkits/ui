@@ -88,7 +88,7 @@ function FileThumbnail({ file, enabled }: { file: File; enabled: boolean }) {
     <span
       data-slot="file-upload-preview"
       data-preview-state={state}
-      className="flex size-[var(--rui-control-height-sm)] shrink-0 items-center justify-center overflow-hidden rounded-sm border border-border bg-muted/40 text-muted-foreground"
+      className="flex size-[var(--rui-control-height-sm)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--rui-radius-surface-inset)] border border-border bg-muted/40 text-muted-foreground"
     >
       {state === 'image' && (
         <img
@@ -300,7 +300,7 @@ export function FileUpload({
           variant === 'compact'
             ? 'flex min-w-0 flex-wrap items-center gap-[var(--rui-content-gap-sm)]'
             : cx(
-                'group/drop flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--rui-border-strong)] bg-muted/30 px-4 py-6 text-center',
+                'group/drop flex flex-col items-center justify-center gap-2 rounded-surface border border-dashed border-[var(--rui-border-strong)] bg-muted/30 px-4 py-6 text-center',
                 fieldTransitionClassName,
                 'focus-within:border-ring',
                 hoverSurfaceSubtleClassName,

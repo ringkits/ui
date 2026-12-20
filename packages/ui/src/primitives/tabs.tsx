@@ -33,7 +33,7 @@ const tabsListVariants = cva(
     // Typography
     'text-muted-foreground',
     // Component state
-    'group-data-horizontal/tabs:h-[calc(var(--rui-button-height)+var(--rui-control-inset)*2)]',
+    'group-data-horizontal/tabs:h-[var(--rui-button-height)]',
     'group-data-horizontal/tabs:data-[variant=line]:h-[calc(var(--rui-button-height)+var(--rui-border-width))]',
     'data-[variant=line]:p-0 group-data-vertical/tabs:h-fit',
     'group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none',
@@ -90,7 +90,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
         className,
         [
           // Layout
-          'relative inline-flex h-[var(--rui-button-height)] flex-1 items-center justify-center',
+          'relative inline-flex group-data-horizontal/tabs:h-full group-data-vertical/tabs:h-[var(--rui-button-height)] flex-1 items-center justify-center',
           'group-data-[variant=line]/tabs-list:flex-none',
           // Spacing
           'gap-1.5',

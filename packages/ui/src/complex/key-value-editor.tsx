@@ -443,7 +443,7 @@ export function KeyValueEditor({
                   <div className="flex items-center gap-[var(--rui-space-1)]">
                     <Input
                       id={valueId}
-                      controlSize="sm"
+                      size="sm"
                       type={
                         entry.secret && !visible
                           ? 'password'
@@ -513,7 +513,7 @@ export function KeyValueEditor({
                     </FieldLabel>
                     <Input
                       id={keyId}
-                      controlSize="sm"
+                      size="sm"
                       autoFocus={newRowId === entry.id}
                       value={entry.key}
                       disabled={entryLocked}

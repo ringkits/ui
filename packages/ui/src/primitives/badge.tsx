@@ -21,7 +21,7 @@ const badgeVariants = cva(
     // Layout
     'overflow-hidden',
     // Surface
-    'rounded-4xl border border-transparent',
+    'border border-transparent',
     // Typography
     'font-medium whitespace-nowrap',
     // Motion
@@ -60,12 +60,17 @@ const badgeVariants = cva(
       },
       size: {
         default: 'h-[var(--rui-badge-height)] px-2 py-0.5 text-xs [&>svg]:size-3!',
-        xs: 'h-4 rounded-xs px-1 text-2xs [&>svg]:size-2.5!',
+        xs: 'h-4 px-1 text-2xs [&>svg]:size-2.5!',
+      },
+      shape: {
+        default: 'rounded-[var(--rui-radius-xs)]',
+        pill: 'rounded-full',
       },
     },
     defaultVariants: {
       variant: 'default',
       size: 'default',
+      shape: 'default',
     },
   },
 );
@@ -76,6 +81,7 @@ function Badge({
   style,
   variant = 'default',
   size = 'default',
+  shape = 'default',
   render,
   ...props
 }: Omit<useRender.ComponentProps<'span'>, 'color'> & { color?: ThemeColor } & VariantProps<
@@ -86,8 +92,13 @@ function Badge({
     defaultTagName: 'span',
     props: mergeProps<'span'>(
       {
-        className: cn(badgeVariants({ variant, size }), className),
-        ...{ 'data-rui-color': color, 'data-variant': variant, 'data-size': size },
+        className: cn(badgeVariants({ variant, size, shape }), className),
+        ...{
+          'data-rui-color': color,
+          'data-variant': variant,
+          'data-size': size,
+          'data-shape': shape,
+        },
         style: { ...colorStyle, ...style },
       },
       props,
@@ -97,6 +108,7 @@ function Badge({
       slot: 'badge',
       variant,
       size,
+      shape,
     },
   });
 }

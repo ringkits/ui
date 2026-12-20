@@ -24,7 +24,7 @@ export function TreeNavigation({
   const [internalExpanded, setExpanded] = useState(() => new Set(defaultExpanded));
   const expanded = controlledExpanded ? new Set(controlledExpanded) : internalExpanded;
   const selected = value ?? internalValue;
-  const rowClass = `rui-navigation-row flex min-h-[var(--rui-control-height-xs)] min-w-0 w-full items-center gap-1 rounded-sm px-1 text-left text-sm leading-5 outline-none ${hoverSurfaceClassName}`;
+  const rowClass = `rui-navigation-row flex min-h-[var(--rui-control-height-xs)] min-w-0 w-full items-center gap-1 rounded-[var(--rui-radius-surface-inset)] px-1 text-left text-sm leading-5 outline-none ${hoverSurfaceClassName}`;
   function select(id: string) {
     if (value === undefined) setInternalValue(id);
     onValueChange?.(id);

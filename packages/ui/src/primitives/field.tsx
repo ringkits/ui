@@ -62,17 +62,25 @@ const fieldVariants = cva(
     variants: {
       orientation: {
         vertical: 'flex-col *:w-full [&>.sr-only]:w-auto',
-        horizontal:
-          'flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px',
+        horizontal: [
+          'flex-row items-center gap-[var(--rui-space-2)]',
+          'has-[>[data-slot=field-content]>[data-slot=field-description]]:items-start',
+          'has-[>[data-slot=field-content]>[data-slot=field-error]]:items-start',
+          '*:data-[slot=field-label]:flex-auto',
+          'has-[>[data-slot=field-content]>[data-slot=field-description]]:[&>[role=checkbox],[role=radio]]:mt-px',
+        ],
         responsive: [
           // Layout
           'flex-col',
           // Child and composition rules
           '*:w-full',
           // Layout
-          '@md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto',
+          '@md/field-group:flex-row @md/field-group:items-center @md/field-group:gap-[var(--rui-space-2)] @md/field-group:*:w-auto',
+          '@md/field-group:has-[>[data-slot=field-content]>[data-slot=field-description]]:items-start',
+          '@md/field-group:has-[>[data-slot=field-content]>[data-slot=field-error]]:items-start',
+          '@md/field-group:*:data-[slot=field-label]:flex-auto',
           // Child and composition rules
-          '[&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px',
+          '[&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]>[data-slot=field-description]]:[&>[role=checkbox],[role=radio]]:mt-px',
         ],
       },
     },

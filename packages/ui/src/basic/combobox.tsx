@@ -15,6 +15,7 @@ import {
   MultiSelect as LocalMultiSelect,
   type MultiSelectProps as LocalMultiSelectProps,
 } from './combobox-multiple.js';
+import type { ControlSize } from '../primitives/input.js';
 import type { MultiSelectOption } from './combobox-options.js';
 
 type LocalSingle = Pick<
@@ -34,6 +35,7 @@ type LocalSingle = Pick<
 > & {
   multiple?: false;
   options: MultiSelectOption[];
+  size?: ControlSize;
 };
 export type ComboboxProps =
   | LocalSingle
@@ -53,6 +55,7 @@ function LocalSingleSelect({
   description,
   error,
   emptyMessage = '没有匹配的选项',
+  size = 'default',
   className,
 }: LocalSingle) {
   const id = useId();
@@ -71,6 +74,7 @@ function LocalSingleSelect({
       >
         <ComboboxInput
           id={id}
+          size={size}
           showClear
           disabled={disabled}
           aria-invalid={!!error || undefined}

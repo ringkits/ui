@@ -13,6 +13,7 @@ import { Combobox as ComboboxPrimitive } from '@base-ui/react';
 import { cn, mergeStateClassName } from '../lib/utils.js';
 
 import { Button } from './button.js';
+import type { ControlSize } from './input.js';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from './input-group.js';
 import { ChevronDownIcon, XIcon, CheckIcon } from 'lucide-react';
 
@@ -55,15 +56,20 @@ function ComboboxInput({
   disabled = false,
   showTrigger = true,
   showClear = false,
+  size = 'default',
   triggerLabel = 'Toggle options',
   ...props
-}: ComboboxPrimitive.Input.Props & {
+}: Omit<ComboboxPrimitive.Input.Props, 'size'> & {
   showTrigger?: boolean;
   showClear?: boolean;
+  size?: ControlSize;
   triggerLabel?: string;
 }) {
   return (
-    <InputGroup className={cn('w-auto', typeof className === 'string' ? className : undefined)}>
+    <InputGroup
+      size={size}
+      className={cn('w-auto', typeof className === 'string' ? className : undefined)}
+    >
       <ComboboxPrimitive.Input
         render={<InputGroupInput disabled={disabled} />}
         className={typeof className === 'function' ? className : undefined}
@@ -253,11 +259,11 @@ function ComboboxChips({
         // Spacing
         'gap-1',
         // Surface
-        'rounded-[var(--rui-component-input-radius)] border bg-transparent bg-clip-padding',
+        'rounded-[var(--rui-component-input-radius)] border bg-[var(--rui-component-input-bg-rest)] bg-clip-padding',
         fieldBorderClassName,
         fieldElevationClassName,
         // Spacing
-        'px-2.5 py-[calc(var(--rui-space-1)-var(--rui-border-width))]',
+        'px-2.5 py-[calc(var(--rui-control-inset)-var(--rui-border-width))]',
         // Typography
         'text-sm',
         // Motion
@@ -267,9 +273,7 @@ function ComboboxChips({
         // Validation state
         'rui-validation',
         // Child and composition rules
-        'has-data-[slot=combobox-chip]:px-1',
-        // Dark theme
-        'dark:bg-input/30',
+        'has-data-[slot=combobox-chip]:px-[calc(var(--rui-control-inset)-var(--rui-border-width))]',
         // Validation state
       ])}
       {...props}
@@ -290,7 +294,7 @@ function ComboboxChip({
       data-slot="combobox-chip"
       className={mergeStateClassName(className, [
         // Layout
-        'flex min-h-[var(--rui-control-height-xs)] w-fit items-center justify-center',
+        'flex min-h-[calc(var(--rui-component-input-height)-var(--rui-control-inset)*2)] w-fit items-center justify-center',
         // Spacing
         'gap-1',
         // Surface
@@ -310,7 +314,7 @@ function ComboboxChip({
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
           render={<Button variant="ghost" size="icon-xs" />}
-          className="-ml-1 opacity-50 hover:opacity-100"
+          className="-ml-1 rounded-[inherit] opacity-50 hover:opacity-100"
           data-slot="combobox-chip-remove"
         >
           <XIcon className="pointer-events-none" />
