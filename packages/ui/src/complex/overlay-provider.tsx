@@ -14,19 +14,23 @@ import {
 import { Button } from '../primitives/button.js';
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  type DialogSize,
 } from '../primitives/dialog.js';
 import {
   Drawer,
+  DrawerBody,
   DrawerContent,
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
+  type DrawerSize,
 } from '../primitives/drawer.js';
 
 export type OverlayKind = 'dialog' | 'drawer' | 'alert-dialog';
@@ -67,6 +71,7 @@ export interface OverlayOptions<Value = void> {
   destructive?: boolean;
   dismissible?: boolean;
   drawerSide?: OverlaySide;
+  size?: DialogSize;
   className?: string;
 }
 
@@ -267,7 +272,9 @@ function OverlayLayer({
       </AlertDialog>
     );
 
-  if (kind === 'drawer')
+  if (kind === 'drawer') {
+    const drawerSize: DrawerSize | undefined =
+      entry.options.size === 'full' ? 'xl' : entry.options.size;
     return (
       <Drawer
         open
@@ -276,6 +283,7 @@ function OverlayLayer({
         <DrawerContent
           data-overlay-id={entry.id}
           side={entry.options.drawerSide ?? 'right'}
+          size={drawerSize}
           showCloseButton={false}
           className={entry.options.className}
         >
@@ -286,15 +294,16 @@ function OverlayLayer({
             )}
           </DrawerHeader>
           {body && (
-            <div className="min-h-0 min-w-0 flex-1 overflow-y-auto px-[var(--rui-content-padding)] text-sm">
+            <DrawerBody flush className="px-[var(--rui-content-padding)] text-sm">
               {body}
-            </div>
+            </DrawerBody>
           )}
           <DrawerFooter>{footer}</DrawerFooter>
         </DrawerContent>
         {nested}
       </Drawer>
     );
+  }
 
   return (
     <Dialog
@@ -304,6 +313,7 @@ function OverlayLayer({
     >
       <DialogContent
         data-overlay-id={entry.id}
+        size={entry.options.size}
         showCloseButton={false}
         className={entry.options.className}
       >
@@ -313,7 +323,7 @@ function OverlayLayer({
             <DialogDescription>{entry.options.description}</DialogDescription>
           )}
         </DialogHeader>
-        {body && <div className="min-w-0 text-sm">{body}</div>}
+        {body && <DialogBody className="text-sm">{body}</DialogBody>}
         {footer}
       </DialogContent>
       {nested}

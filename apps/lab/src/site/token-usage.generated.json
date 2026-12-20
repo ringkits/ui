@@ -926,6 +926,7 @@
         "--rui-motion-easing",
         "--rui-overlay",
         "--rui-shadow-dialog",
+        "--rui-space-8",
         "--rui-surface-floating-edge",
         "--rui-text",
         "--rui-text-muted",
@@ -8473,6 +8474,10 @@
       {
         "id": "dialog",
         "name": "Dialog"
+      },
+      {
+        "id": "drawer",
+        "name": "Drawer"
       },
       {
         "id": "image-gallery",

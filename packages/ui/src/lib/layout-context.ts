@@ -18,8 +18,32 @@ export function useLayoutOwnership(): LayoutOwnership {
   return useContext(LayoutOwnershipContext);
 }
 
+export type OverlaySize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+
+export interface OverlayLayout {
+  /** Nearest enclosing modal overlay container within the current portal scope. */
+  kind: 'dialog' | 'drawer' | null;
+  /** Resolved width scale of the nearest enclosing DialogContent or DrawerContent. */
+  size: OverlaySize | null;
+}
+
+export const ROOT_OVERLAY_LAYOUT: OverlayLayout = {
+  kind: null,
+  size: null,
+};
+
+export const OverlayLayoutContext = createContext<OverlayLayout>(ROOT_OVERLAY_LAYOUT);
+
+export function useOverlayLayout(): OverlayLayout {
+  return useContext(OverlayLayoutContext);
+}
+
 export function LayoutOwnershipReset({ children }: { children: ReactNode }) {
-  return createElement(LayoutOwnershipContext.Provider, { value: ROOT_LAYOUT_OWNERSHIP }, children);
+  return createElement(
+    OverlayLayoutContext.Provider,
+    { value: ROOT_OVERLAY_LAYOUT },
+    createElement(LayoutOwnershipContext.Provider, { value: ROOT_LAYOUT_OWNERSHIP }, children),
+  );
 }
 
 const warnedKeys = new Set<string>();

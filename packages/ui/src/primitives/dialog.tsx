@@ -2,10 +2,21 @@ import { ThemePortalScope } from '../theme.js';
 import { popupSurfaceClassName } from '../recipes/index.js';
 import * as React from 'react';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
+import { OverlayLayoutContext } from '../lib/layout-context.js';
 import { cn, mergeStateClassName } from '../lib/utils.js';
 
 import { Button } from './button.js';
 import { XIcon } from 'lucide-react';
+
+export type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+
+const dialogSizeClassNames: Record<DialogSize, string> = {
+  sm: 'sm:max-w-sm',
+  md: 'sm:max-w-lg',
+  lg: 'sm:max-w-2xl',
+  xl: 'sm:max-w-4xl',
+  full: 'sm:max-w-6xl',
+};
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
@@ -46,23 +57,31 @@ function DialogContent({
   showCloseButton = true,
   keepMounted = false,
   variant = 'default',
+  size,
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean;
   keepMounted?: boolean;
   variant?: 'default' | 'compact';
+  size?: DialogSize;
 }) {
+  const resolvedSize: DialogSize = size ?? (variant === 'compact' ? 'md' : 'sm');
+  const overlayLayout = React.useMemo(
+    () => ({ kind: 'dialog' as const, size: resolvedSize }),
+    [resolvedSize],
+  );
   return (
     <DialogPortal keepMounted={keepMounted}>
       <DialogOverlay className={keepMounted ? 'data-closed:hidden' : undefined} />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         data-variant={variant}
+        data-size={resolvedSize}
         className={mergeStateClassName(
           className,
           [
             // Layout
-            'group/dialog-content fixed top-1/2 left-1/2 z-[var(--rui-z-dialog)] grid w-full max-w-[calc(100%-var(--rui-space-8))] -translate-x-1/2 -translate-y-1/2',
+            'group/dialog-content fixed top-1/2 left-1/2 z-[var(--rui-z-dialog)] flex w-full max-w-[calc(100%-var(--rui-space-8))] max-h-[calc(100dvh-var(--rui-space-8))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-y-auto has-[[data-slot=dialog-body]]:overflow-hidden',
             // Spacing
             'gap-4',
             // Surface
@@ -78,17 +97,18 @@ function DialogContent({
             // Surface
             'outline-none',
             // Layout
-            'sm:max-w-sm',
+            dialogSizeClassNames[resolvedSize],
             // Component state
             'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
           ],
           keepMounted && 'data-closed:hidden',
-          variant === 'compact' &&
-            'gap-0 rounded-surface p-0 shadow-[var(--rui-shadow-dialog)] sm:max-w-lg',
+          variant === 'compact' && 'gap-0 rounded-surface p-0 shadow-[var(--rui-shadow-dialog)]',
         )}
         {...props}
       >
-        {children}
+        <OverlayLayoutContext.Provider value={overlayLayout}>
+          {children}
+        </OverlayLayoutContext.Provider>
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
@@ -100,6 +120,28 @@ function DialogContent({
         )}
       </DialogPrimitive.Popup>
     </DialogPortal>
+  );
+}
+
+function DialogBody({
+  className,
+  flush = false,
+  ...props
+}: React.ComponentProps<'div'> & {
+  flush?: boolean;
+}) {
+  return (
+    <div
+      data-slot="dialog-body"
+      data-flush={flush || undefined}
+      className={cn(
+        'min-h-0 min-w-0 flex-1 overflow-auto',
+        !flush &&
+          'group-data-[variant=compact]/dialog-content:px-[var(--rui-compact-surface-padding-x)] group-data-[variant=compact]/dialog-content:py-[var(--rui-compact-surface-padding-y)]',
+        className,
+      )}
+      {...props}
+    />
   );
 }
 
@@ -115,7 +157,7 @@ function DialogHeader({
       data-slot="dialog-header"
       data-variant={variant}
       className={cn(
-        'flex flex-col gap-2 group-data-[variant=compact]/dialog-content:gap-[var(--rui-compact-surface-gap)] group-data-[variant=compact]/dialog-content:px-[var(--rui-compact-surface-padding-x)] group-data-[variant=compact]/dialog-content:py-[var(--rui-compact-surface-padding-y)]',
+        'flex shrink-0 flex-col gap-2 group-data-[variant=compact]/dialog-content:gap-[var(--rui-compact-surface-gap)] group-data-[variant=compact]/dialog-content:px-[var(--rui-compact-surface-padding-x)] group-data-[variant=compact]/dialog-content:py-[var(--rui-compact-surface-padding-y)]',
         variant === 'compact' &&
           'gap-[var(--rui-compact-surface-gap)] px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)]',
         className,
@@ -140,7 +182,7 @@ function DialogFooter({
       data-slot="dialog-footer"
       data-variant={variant}
       className={cn(
-        '-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 px-4 py-[var(--rui-action-footer-padding-y)] sm:flex-row sm:justify-end',
+        '-mx-4 -mb-4 flex shrink-0 flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 px-4 py-[var(--rui-action-footer-padding-y)] sm:flex-row sm:justify-end',
         variant === 'compact' &&
           'mx-0 mb-0 flex-row flex-wrap justify-end rounded-b-md bg-transparent px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)]',
         className,
@@ -183,6 +225,7 @@ function DialogDescription({ className, ...props }: DialogPrimitive.Description.
 
 export {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,

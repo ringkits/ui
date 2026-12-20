@@ -99,7 +99,7 @@ export const Loading: Story = {
   render: () => <ProjectDialog busy />,
 };
 
-type PlaygroundArgs = { open: boolean; showCloseButton: boolean; busy: boolean; title: string; description: string };
+type PlaygroundArgs = { open: boolean; size: 'sm' | 'md' | 'lg' | 'xl' | 'full'; showCloseButton: boolean; busy: boolean; title: string; description: string };
 export const CompactConfirmation: Story = {
   name: "布局 · 紧凑确认",
   render: function CompactConfirmation() {
@@ -108,17 +108,19 @@ export const CompactConfirmation: Story = {
 };
 export const Playground: StoryObj<PlaygroundArgs> = {
   name: "参数调试",
-  args: { open: false, showCloseButton: true, busy: false, title: "编辑项目", description: "更新本地示例的显示名称。" },
+  args: { open: false, size: "sm", showCloseButton: true, busy: false, title: "编辑项目", description: "更新本地示例的显示名称。" },
   argTypes: {
-    open: { control: "boolean" }, showCloseButton: { control: "boolean", description: "DialogContent.showCloseButton" },
+    open: { control: "boolean" },
+    size: { control: "select", options: ["sm", "md", "lg", "xl", "full"], description: "DialogContent.size" },
+    showCloseButton: { control: "boolean", description: "DialogContent.showCloseButton" },
     busy: { control: "boolean", table: { category: "组合示例" } },
     title: { control: "text", description: "DialogTitle.children", table: { category: "组合示例" } },
     description: { control: "text", description: "DialogDescription.children", table: { category: "组合示例" } },
   },
-  parameters: { controls: { include: ["open", "showCloseButton", "busy", "title", "description"] } },
+  parameters: { controls: { include: ["open", "size", "showCloseButton", "busy", "title", "description"] } },
   render: function PlaygroundRender(args) {
     const [, updateArgs] = useArgs<PlaygroundArgs>();
     const id = React.useId();
-    return <P.Dialog open={args.open} onOpenChange={(open) => updateArgs({ open })}><P.DialogTrigger render={<P.Button variant="outline" />}>编辑项目</P.DialogTrigger><P.DialogContent showCloseButton={args.showCloseButton}><P.DialogHeader><P.DialogTitle>{args.title}</P.DialogTitle><P.DialogDescription>{args.description}</P.DialogDescription></P.DialogHeader><P.Field><P.FieldLabel htmlFor={id}>项目名称</P.FieldLabel><P.Input id={id} defaultValue="研究工作台" disabled={args.busy} /></P.Field><P.DialogFooter><P.DialogClose render={<P.Button variant="outline" />}>取消</P.DialogClose><P.Button disabled={args.busy} aria-busy={args.busy} onClick={() => updateArgs({ open: false })}>{args.busy ? "保存中" : "确认保存"}</P.Button></P.DialogFooter></P.DialogContent></P.Dialog>;
+    return <P.Dialog open={args.open} onOpenChange={(open) => updateArgs({ open })}><P.DialogTrigger render={<P.Button variant="outline" />}>编辑项目</P.DialogTrigger><P.DialogContent size={args.size} showCloseButton={args.showCloseButton}><P.DialogHeader><P.DialogTitle>{args.title}</P.DialogTitle><P.DialogDescription>{args.description}</P.DialogDescription></P.DialogHeader><P.DialogBody><P.Field><P.FieldLabel htmlFor={id}>项目名称</P.FieldLabel><P.Input id={id} defaultValue="研究工作台" disabled={args.busy} /></P.Field></P.DialogBody><P.DialogFooter><P.DialogClose render={<P.Button variant="outline" />}>取消</P.DialogClose><P.Button disabled={args.busy} aria-busy={args.busy} onClick={() => updateArgs({ open: false })}>{args.busy ? "保存中" : "确认保存"}</P.Button></P.DialogFooter></P.DialogContent></P.Dialog>;
   },
 };

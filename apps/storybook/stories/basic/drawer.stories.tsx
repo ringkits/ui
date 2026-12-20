@@ -2,6 +2,7 @@ import { useArgs } from 'storybook/preview-api';
 import {
   Button,
   Drawer,
+  DrawerBody,
   DrawerClose,
   DrawerContent,
   DrawerDescription,
@@ -76,6 +77,7 @@ export const Bottom: Story = {
 export const Playground: StoryObj<{
   open: boolean;
   side: 'top' | 'right' | 'bottom' | 'left';
+  size: 'sm' | 'md' | 'lg' | 'xl';
   showCloseButton: boolean;
   title: string;
   description: string;
@@ -84,6 +86,7 @@ export const Playground: StoryObj<{
   args: {
     open: false,
     side: 'right',
+    size: 'sm',
     showCloseButton: true,
     title: '任务详情',
     description: '本地任务的辅助信息。',
@@ -93,6 +96,11 @@ export const Playground: StoryObj<{
     side: {
       control: 'select',
       options: ['top', 'right', 'bottom', 'left'],
+      table: { category: 'DrawerContent' },
+    },
+    size: {
+      control: 'select',
+      options: ['sm', 'md', 'lg', 'xl'],
       table: { category: 'DrawerContent' },
     },
     showCloseButton: { control: 'boolean', table: { category: 'DrawerContent' } },
@@ -108,7 +116,7 @@ export const Playground: StoryObj<{
     },
   },
   parameters: {
-    controls: { include: ['open', 'side', 'showCloseButton', 'title', 'description'] },
+    controls: { include: ['open', 'side', 'size', 'showCloseButton', 'title', 'description'] },
     docs: { story: { inline: false, height: 'var(--rui-container-lg)' } },
   },
   render: function Render(args) {
@@ -116,12 +124,14 @@ export const Playground: StoryObj<{
     return (
       <Drawer open={args.open} onOpenChange={(open) => updateArgs({ open })}>
         <DrawerTrigger render={<Button variant="outline" />}>打开任务详情</DrawerTrigger>
-        <DrawerContent side={args.side} showCloseButton={args.showCloseButton}>
+        <DrawerContent side={args.side} size={args.size} showCloseButton={args.showCloseButton}>
           <DrawerHeader>
             <DrawerTitle>{args.title}</DrawerTitle>
             <DrawerDescription>{args.description}</DrawerDescription>
           </DrawerHeader>
-          <p className="p-[var(--rui-content-padding)] text-sm">检查组件的主题、密度与交互状态。</p>
+          <DrawerBody>
+            <p className="text-sm">检查组件的主题、密度与交互状态。</p>
+          </DrawerBody>
           <DrawerFooter>
             <DrawerClose render={<Button variant="outline" />}>完成</DrawerClose>
           </DrawerFooter>

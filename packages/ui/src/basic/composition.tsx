@@ -130,23 +130,34 @@ const textTones = {
 };
 export type TextTone = keyof typeof textTones;
 
+const textWraps = {
+  normal: 'min-w-0 break-words',
+  nowrap: 'shrink-0 whitespace-nowrap',
+  truncate: 'min-w-0 truncate',
+};
+export type TextWrap = keyof typeof textWraps;
+
 /** Text roles are independent of HTML semantics and retain full content by default. */
 export function Text({
   as: Tag = 'p',
   variant = 'body',
   tone = 'default',
+  wrap = 'normal',
   className,
   ...props
 }: ComponentProps<'p'> & {
   as?: 'p' | 'span';
   variant?: keyof typeof textRoles;
   tone?: TextTone;
+  wrap?: TextWrap;
 }) {
   return (
     <Tag
       data-slot="text"
+      data-wrap={wrap === 'normal' ? undefined : wrap}
       className={cn(
-        'm-0 min-w-0 break-words font-normal',
+        'm-0 font-normal',
+        textWraps[wrap],
         textRoles[variant],
         textTones[tone],
         className,

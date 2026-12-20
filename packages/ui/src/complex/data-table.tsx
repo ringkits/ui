@@ -15,6 +15,7 @@ import {
   type ReactNode,
   type RefCallback,
 } from 'react';
+import { useOverlayLayout, warnLayoutMisuse } from '../lib/layout-context.js';
 import { isComposingKey } from '../lib/keyboard.js';
 import {
   Check,
@@ -238,6 +239,14 @@ export type DataTableBasicProps = React.ComponentProps<typeof Table> & { mode: '
 export type DataTableProps<TData> = DataTableBasicProps | DataTableDataProps<TData>;
 
 function DataTableRoot<TData>(props: DataTableProps<TData>) {
+  const overlay = useOverlayLayout();
+  if (overlay.size === 'sm' && overlay.kind) {
+    const host = overlay.kind === 'drawer' ? 'DrawerContent' : 'DialogContent';
+    warnLayoutMisuse(
+      `cramped-overlay-table:${overlay.kind}`,
+      `<DataTable> is rendered inside a narrow <${host}> (size="sm"). Pass size="lg" or size="xl" so table columns are not cramped.`,
+    );
+  }
   if (props.mode === 'basic') {
     const { mode, ...tableProps } = props;
     return <Table {...tableProps} data-mode={mode} />;

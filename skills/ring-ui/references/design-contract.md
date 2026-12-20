@@ -87,8 +87,15 @@ height with utilities.
 
 `Heading level` is document semantics, `size` is visual weight; choose them independently. Use
 `as="span"` for inline text inside `Inline`. Headings and text have no browser margins and wrap
-completely; explicit truncation must preserve access to the full content. Code keeps the shared
-monospace font.
+completely by default (`wrap="normal"`); pass `wrap="nowrap"` for short badges/tokens that must not
+split mid-word inside tight flex rows, or `wrap="truncate"` for single-line ellipsis while
+preserving access to full content. Code keeps the shared monospace font.
+
+## Overlay sizing and scroll containment
+
+- `DialogContent` supports `size="sm" | "md" | "lg" | "xl" | "full"` (default `sm`; `variant="compact"` defaults to `md`) backed by `--container-*` tokens and clamps viewport height automatically (`max-h-[calc(100dvh-var(--rui-space-8))]`). Place tall or wide content (`<pre>`, `CodeBlock`, `DataTable`, long forms) inside `DialogBody` so `DialogHeader` and `DialogFooter` stay pinned while only the body scrolls.
+- `DrawerContent` supports `size="sm" | "md" | "lg" | "xl"` (default `sm`) and `DrawerBody` for internal scrolling without hand-rolled `.dialog-wide` or `.drawer-panel` CSS overrides.
+- Avoid rendering `DataTable` inside a default `size="sm"` `DialogContent` or `DrawerContent` (both runtime dev warnings and `@ringkits/ui/eslint` `ring-ui/no-narrow-overlay-table` flag it); choose `size="lg"` or `size="xl"`.
 
 ## Inset ownership
 

@@ -42,7 +42,7 @@ export function SettingsDialogExample({
   return <>
     <Dialog open={open} onOpenChange={changeOpen}>
       <DialogTrigger render={<Button variant="outline" />}>打开提醒设置</DialogTrigger>
-      <DialogContent initialFocus={titleRef} className="sm:max-w-lg max-h-[calc(100dvh-var(--rui-space-8))] overflow-y-auto">
+      <DialogContent initialFocus={titleRef} size="md">
         <DialogHeader className="pr-8">
           <DialogTitle ref={titleRef} tabIndex={-1} className="outline-none">提醒设置</DialogTitle>
           <DialogDescription>设计讨论 · 本地组件示例</DialogDescription>

@@ -265,13 +265,51 @@ test('layout ownership guards neutralize double padding, auto-plain nested Setti
   await expect(page.getByTestId('nested-settings')).toHaveAttribute('data-variant', 'plain');
   await expect(page.getByTestId('standalone-settings')).toHaveAttribute('data-variant', 'outlined');
 
-  // Portal resets layout ownership so Stack inset inside Dialog keeps its padding.
+  // Portal resets layout ownership so Stack inset inside Dialog keeps its padding,
+  // and DataTable inside narrow default DialogContent warns in dev/test.
   await page.getByRole('button', { name: '打开弹层验证作用域' }).click();
   await expect(page.getByTestId('portal-stack-inset')).toHaveCSS('padding', '12px');
+  await page.keyboard.press('Escape');
+
+  // Wide DialogContent + DialogBody clamps height inside viewport and scrolls internally.
+  await page.getByRole('button', { name: '打开宽弹层与滚动正文' }).click();
+  const wideDialog = page.getByTestId('wide-scroll-dialog');
+  await expect(wideDialog).toHaveAttribute('data-size', 'lg');
+  const dialogMetrics = await wideDialog.evaluate((el) => {
+    const rect = el.getBoundingClientRect();
+    const body = el.querySelector('[data-slot=dialog-body]')!;
+    return {
+      width: rect.width,
+      height: rect.height,
+      viewportHeight: window.innerHeight,
+      bodyScrollable: body.scrollHeight > body.clientHeight,
+    };
+  });
+  expect(dialogMetrics.width).toBeGreaterThan(600);
+  expect(dialogMetrics.height).toBeLessThanOrEqual(dialogMetrics.viewportHeight);
+  expect(dialogMetrics.bodyScrollable).toBe(true);
+  await page.keyboard.press('Escape');
+
+  // Wide DrawerContent size="xl" applies container-4xl width and mounts DrawerBody.
+  await page.getByRole('button', { name: '打开宽抽屉' }).click();
+  const wideDrawer = page.getByTestId('wide-drawer');
+  await expect(wideDrawer).toHaveAttribute('data-size', 'xl');
+  const drawerWidth = await wideDrawer.evaluate((el) => el.getBoundingClientRect().width);
+  expect(drawerWidth).toBeGreaterThan(700);
+  await expect(page.getByTestId('wide-drawer-body')).toHaveAttribute('data-slot', 'drawer-body');
+  await page.keyboard.press('Escape');
+
+  // Text wrap modes prevent mid-word breaks on short labels and support single-line truncation.
+  await expect(page.getByTestId('text-nowrap')).toHaveCSS('white-space', 'nowrap');
+  await expect(page.getByTestId('text-nowrap')).toHaveCSS('flex-shrink', '0');
+  await expect(page.getByTestId('text-truncate')).toHaveCSS('text-overflow', 'ellipsis');
 
   expect(warnings.some((text) => text.includes('<Panel.Content> cannot be nested'))).toBe(true);
   expect(warnings.some((text) => text.includes('<Stack inset> is inside <Panel.Content>'))).toBe(
     true,
   );
+  expect(
+    warnings.some((text) => text.includes('<DataTable> is rendered inside a narrow <DialogContent>')),
+  ).toBe(true);
   expect(errors).toEqual([]);
 });
